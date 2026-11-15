@@ -234,8 +234,9 @@ function xlsxIraRothSheet(proj, i, isRoth, inAddr, T) {
     const gy = tg ? T.gVal(gKey, x.r.k) : g;
     const rmd = ownRmd(x.r, i),
       conv = (isRoth ? x.r.rothInByPerson[i] : ownConv(x.r, i)) || 0,
-      ex = isRoth ? x.r.rothExpByPerson[i] || 0 : x.r.iraExpByPerson[i] || 0;
-    return isRoth ? Math.max(0, prev + conv - ex) * (1 + gy) : Math.max(0, prev - rmd - conv - ex) * (1 + gy);
+      ex = isRoth ? x.r.rothExpByPerson[i] || 0 : x.r.iraExpByPerson[i] || 0,
+      dist = isRoth ? (x.r.rothDistByPerson || [])[i] || 0 : 0;
+    return isRoth ? Math.max(0, prev + conv - dist - ex) * (1 + gy) : Math.max(0, prev - rmd - conv - ex) * (1 + gy);
   });
   const cols = [
     {key: 'year', head: 'Year', fmt: XLSX_YEAR, v: x => THIS_YEAR + x.r.k},
@@ -246,6 +247,9 @@ function xlsxIraRothSheet(proj, i, isRoth, inAddr, T) {
       head: isRoth ? 'Converted in from pre-tax IRA (withdraws marked as Roth conversion)' : 'Pre-tax IRA annual withdraw',
       v: x => (x.heirs ? 0 : (isRoth ? x.r.rothInByPerson[i] : ownConv(x.r, i)) || 0)
     },
+    ...(isRoth
+      ? [{key: 'dist', head: 'Planned distribution (Roth IRA card; tax-free cash)', v: x => (x.heirs ? 0 : (x.r.rothDistByPerson || [])[i] || 0)}]
+      : []),
     {
       key: 'ex',
       head: isRoth ? 'Roth IRA sold for expenses' : 'Pre-tax IRA withdraw for expenses',
@@ -266,7 +270,7 @@ function xlsxIraRothSheet(proj, i, isRoth, inAddr, T) {
     {
       key: 'bal',
       head: isRoth
-        ? 'Roth IRA balance (EOY) = (prior EOY + converted in − sold) × (1 + growth)'
+        ? 'Roth IRA balance (EOY) = (prior EOY + converted in − planned distribution − sold) × (1 + growth)'
         : 'Pre-tax IRA balance (EOY) = (prior EOY − RMD − annual withdraw − expense draw) × (1 + growth)',
       kind: 'f',
       v: x => bal(x),
@@ -275,7 +279,7 @@ function xlsxIraRothSheet(proj, i, isRoth, inAddr, T) {
         const prev = idx === 0 ? '$B$3' : X('bal', -1);
         if (items[idx].heirs) return `${prev}*(1+$B$2)`;
         const gc = tg ? X('g') : '$B$2';
-        return isRoth ? `MAX(0,${prev}+${X('conv')}-${X('ex')})*(1+${gc})` : `MAX(0,${prev}-${X('rmd')}-${X('conv')}-${X('ex')})*(1+${gc})`;
+        return isRoth ? `MAX(0,${prev}+${X('conv')}-${X('dist')}-${X('ex')})*(1+${gc})` : `MAX(0,${prev}-${X('rmd')}-${X('conv')}-${X('ex')})*(1+${gc})`;
       }
     },
     {key: 'heirs', head: 'After last passing (heirs)', text: true, v: x => (x.heirs ? 'Yes' : '')}

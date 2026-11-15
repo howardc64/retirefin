@@ -55,6 +55,10 @@ const CI_INCOME = [
     /^Inherited Roth IRA withdraw/,
     'Withdrawal from a Roth IRA inherited through the Inheritance card. It must be emptied by the end of the 10th year after it was inherited. Tax-free, so it adds nothing to AGI or MAGI.'
   ],
+  [
+    /^Roth IRA distribution/,
+    'Planned distribution from a Roth IRA, set on the Roth IRA card (10-year complete steady distribution, or an annual withdraw %). Tax-free, so it adds nothing to AGI or MAGI; it is household cash income that pays expenses first.'
+  ],
   [/^Roth IRA withdraw/, 'Money withdrawn from a Roth IRA to pay household expenses. Tax-free, so it adds nothing to AGI.'],
   [
     /^Qual\. dividends/,
@@ -122,6 +126,7 @@ const VZ = {
   rmd: '#E85D9A',
   iraExp: '#8E3B5E',
   rothExp: '#5C6BC0',
+  rothDist: '#3F4BA8',
   inhIra: '#B03A8C',
   inhRoth: '#7E8CD8',
   rent: '#A0522D',
@@ -147,6 +152,7 @@ const INC_KEYS = [
   'rentDep',
   'te',
   'rothExp',
+  'rothDist',
   'inhIra',
   'inhRoth',
   'qdiv',
@@ -169,6 +175,7 @@ const INC_LABELS = {
   rentDep: 'Rental depreciation (non-cash, untaxed)',
   te: 'Tax-exempt income (untaxed)',
   rothExp: 'Roth IRA withdraw (tax-exempt, untaxed)',
+  rothDist: 'Roth IRA distribution (planned; tax-exempt, untaxed)',
   inhIra: 'Inherited IRA withdraw (10-year rule)',
   inhRoth: 'Inherited Roth IRA withdraw (10-year rule, untaxed)',
   qdiv: 'Qual. dividends (QDIV)',
@@ -191,6 +198,7 @@ const INC_COLORS = {
   rentDep: VZ.rentDep,
   te: VZ.te,
   rothExp: VZ.rothExp,
+  rothDist: VZ.rothDist,
   inhIra: VZ.inhIra,
   inhRoth: VZ.inhRoth,
   qdiv: VZ.qdiv,
@@ -215,6 +223,7 @@ const INC_BYPERSON_FIELD = {
   rentDep: 'rentalDepByPerson',
   te: 'teByPerson',
   rothExp: 'rothExpByPerson',
+  rothDist: 'rothDistByPerson',
   inhIra: 'inhIraWdByPerson',
   inhRoth: 'inhRothWdByPerson',
   qdiv: 'qdivByPerson',
@@ -291,6 +300,7 @@ function buildIncomeChart() {
     seriesByKey.rentDep.push(r.rentalDep || 0);
     seriesByKey.te.push(r.teIncome || 0);
     seriesByKey.rothExp.push(r.rothExpTotal || 0);
+    seriesByKey.rothDist.push(r.rothDist || 0);
     seriesByKey.qdiv.push(r.qdiv);
     seriesByKey.ltcg.push(r.ltcg);
     seriesByKey.odivNQ.push(r.odivNQ);
@@ -478,7 +488,7 @@ function buildIncomeChart() {
   // Single after), each labeled with the bracket's MAGI value and the Part B premium % over standard.
   // Beneficiary pays 25% of the Part B cost at the standard tier and 35/50/65/80/85% at IRMAA tiers 1–5,
   // so the Part B premium is 40/100/160/220/240% above standard.
-  const mKeys = keys.filter(k => k !== 'rentDep' && k !== 'rothExp' && k !== 'inhRoth'); // Roth IRA withdraw is untaxed and not part of MAGI, like untaxed rental depreciation
+  const mKeys = keys.filter(k => k !== 'rentDep' && k !== 'rothExp' && k !== 'rothDist' && k !== 'inhRoth'); // Roth IRA withdraw / distribution is untaxed and not part of MAGI, like untaxed rental depreciation
   const mSeries = {};
   mKeys.forEach(k => (mSeries[k] = []));
   const taxSSPart = (r, idx) => {

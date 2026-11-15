@@ -669,7 +669,8 @@ function buildInhIraCard(pid, i, p, married) {
               ${renderChangeRow(xp + '.growth', x.growth, 3)}
               ${conv}
               <div class="field full"><label>Required withdrawals (${roth ? 'tax-free' : 'taxed as ordinary income'})</label>
-                <div class="item-note" style="margin-top:2px">${roth ? 'A Roth IRA has no yearly requirement: the whole balance is withdrawn in year 10 after the start year.' : x.rmdStarted !== false ? "The original owner had already started RMDs, so an RMD is taken every year from year 1 on, by the age of whoever holds the account now (the spouse's age once a spouse takes it over), and whatever is left is withdrawn in year 10 after the start year." : 'The original owner had not started RMDs, so nothing is required until year 10 after the start year, when the whole balance is withdrawn.'} This is automatic. The 10 years never extend: if the holder passes, a spouse (below) takes over only what is left of them; otherwise the account ends.</div></div>
+                ${roth ? inhRothDistHtml(xp, x) : ''}
+                <div class="item-note" style="margin-top:2px">${roth ? 'With Distribution on None a Roth IRA has no yearly requirement: the whole balance is withdrawn in year 10 after the start year.' : x.rmdStarted !== false ? "The original owner had already started RMDs, so an RMD is taken every year from year 1 on, by the age of whoever holds the account now (the spouse's age once a spouse takes it over), and whatever is left is withdrawn in year 10 after the start year." : 'The original owner had not started RMDs, so nothing is required until year 10 after the start year, when the whole balance is withdrawn.'} This is automatic. The 10 years never extend: if the holder passes, a spouse (below) takes over only what is left of them; otherwise the account ends.</div></div>
               ${chk(x.aum, `onBeneToggle('${xp}.aum', this.checked)`, 'AUM (this balance counts toward the AUM balance the AUM fee is charged on)')}
               ${married ? chk(x.bene, `onBeneToggle('${xp}.bene', this.checked)`, 'Inherited by spouse') : ''}
             </div>
@@ -751,4 +752,43 @@ function initInheritedMarks(root) {
   const upd = () => markInheritedChanges(root);
   root.addEventListener('input', upd);
   root.addEventListener('change', upd);
+}
+
+// Inherited Roth IRA "Distribution" (same options as the Roth IRA card, minus the start: it begins the year after arrival and year 10 still empties it). Field: inhIras[ii].dist.
+function inhRothDistHtml(xp, x) {
+  const d = Object.assign(defaultRothDist(), x.dist || {}),
+    sel = (v, label) => `<option value="${v}" ${d.mode === v ? 'selected' : ''}>${label}</option>`;
+  return `<select onchange="onInhRothDistMode('${xp}', this.value)" style="margin-bottom:6px">
+      ${sel('none', 'Distribution: None (all in year 10)')}
+      ${sel('steady', 'Distribution: 10-year complete steady')}
+      ${sel('pct', 'Distribution: Annual withdraw %')}
+    </select>
+    ${
+      d.mode === 'pct'
+        ? `<div style="margin-bottom:6px"><label style="font-weight:400;font-size:11px">Withdraw each year (% of the balance)</label>
+             <input type="number" min="0" max="100" step="0.5" value="${Number(d.pct) || 0}" oninput="onInhRothDistPct('${xp}', this.value)"></div>`
+        : ''
+    }
+    ${d.mode === 'steady' ? `<div class="item-note" style="margin-bottom:6px">Equal yearly amounts in today's $ from year 1 to year 10 after the start year; the account ends at zero.</div>` : ''}`;
+}
+function inhRothItem(xp) {
+  const m = /^people\.(\d+)\.inhIras\.(\d+)$/.exec(xp),
+    it = m && state.people[+m[1]] && state.people[+m[1]].inhIras[+m[2]];
+  if (it && !it.dist) it.dist = defaultRothDist();
+  return it;
+}
+function onInhRothDistMode(xp, mode) {
+  const it = inhRothItem(xp);
+  if (!it) return;
+  it.dist.mode = mode;
+  renderIncomeForms();
+  recompute();
+  saveDebounced();
+}
+function onInhRothDistPct(xp, val) {
+  const it = inhRothItem(xp);
+  if (!it) return;
+  it.dist.pct = Math.min(100, Math.max(0, +val || 0));
+  recomputeDebounced();
+  saveDebounced();
 }

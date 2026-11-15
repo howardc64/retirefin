@@ -249,22 +249,60 @@ function projIraSims({inflation, married, people, curAges, passAges}) {
   return {iraW, iraBal, iraSim};
 }
 
+// Planned Roth distribution (Roth IRA card, "Distribution"): years of the "steady" schedule, and the amount taken in the year `n` years after it started.
+const ROTH_STEADY_YEARS = 10;
+// 'steady' = the 10-year complete steady distribution: equal yearly amounts in today's $ (at the account's expected real growth `g`) that leave exactly nothing after the 10th year. The
+//   amount is re-worked every year from the balance then left and the years remaining (growth is credited after the withdrawal, so each payment is an annuity-due of the balance), so a
+//   year of unexpected returns (Monte Carlo, stress tests) moves the later amounts instead of leaving money behind or running short; the 10th year takes whatever is left.
+// 'pct'    = a fixed share of the start-of-year balance each year (the account shrinks but never runs out by itself).
+function rothDistAmount(dist, g, n, bal) {
+  if (!(bal > 0)) return 0;
+  if (dist.mode === 'pct') return Math.min(bal, (bal * Math.min(100, Math.max(0, Number(dist.pct) || 0))) / 100);
+  if (dist.mode !== 'steady') return 0;
+  const left = ROTH_STEADY_YEARS - n; // years still to pay, this one included
+  if (left <= 1) return n < ROTH_STEADY_YEARS ? bal : 0;
+  if (!(g > -0.999) || Math.abs(g) < 1e-9) return bal / left;
+  const v = 1 / (1 + g);
+  return Math.min(bal, (bal * (1 - v)) / (1 - Math.pow(v, left)));
+}
+
 // Roth IRA simulators, one per person, stepped like the pre-tax IRA (pre(k) then post(k, conv, draw)).
 //
-// amount converted from the matching pre-tax IRA above this year. No RMDs are modeled; the only
-// withdrawal is the last-resort draw that pays household expenses once the portfolios and the
+// amount converted from the matching pre-tax IRA above this year. No RMDs are modeled. Two withdrawals come out: the owner's planned distribution (`roth.dist`, taken in pre(k) like an RMD;
+// tax-free household cash, see rothDistAmount) and the last-resort draw that pays household expenses once the portfolios and the
 // pre-tax IRA are exhausted. It otherwise grows until its owner (or, if "continues to spouse", the
 // surviving spouse) passes. Stepped like the pre-tax IRA: pre(k) then post(k, conv).
+// The distribution starts in the first year the owner's age reaches `dist.start` ('custom'; 'now' = this year) with a balance, and runs while the household holds the account (the owner, or the
+// spouse after a "continues to spouse" passing). It stops with the account when it ends at the passing, and is not taken from the heirs' IRA-stretch years. 'steady' ends after its 10th year.
 function projRothSims({inflation, married, people, curAges, passAges}) {
   const rothBal = people.map(() => ({}));
+  const rothW = people.map(() => ({})); // the planned distribution of each year, by person (row k)
   const rothSim = people.map((p, i) => {
-    const sim = {bal: 0, done: true, open: false, pre() {}, post() {}};
+    const sim = {bal: 0, done: true, open: false, wd: 0, pre() {}, post() {}};
     if (!(p.roth && p.roth.enabled)) return sim;
     sim.bal = Number(p.roth.balance) || 0;
     sim.done = false;
     const g = realGrowth(p.roth.growth, inflation);
+    const dist = Object.assign(defaultRothDist(), p.roth.dist || {});
+    const distOn = dist.mode === 'steady' || dist.mode === 'pct';
+    const distStartAge = dist.startMode === 'custom' ? Number(dist.start) || 0 : 0;
+    sim.dStartK = null; // the year the distribution began
+    // This year's planned distribution: taken from the start-of-year balance, before growth.
+    const distribute = (k, ownerAge) => {
+      if (!distOn || !(sim.bal > 0)) return;
+      if (sim.dStartK == null) {
+        if (ownerAge < distStartAge) return;
+        sim.dStartK = k;
+      }
+      const w = Math.min(sim.bal, rothDistAmount(dist, g, k - sim.dStartK, sim.bal));
+      sim.wd = w;
+      sim.bal -= w;
+      rothW[i][k] = w;
+    };
     sim.pre = function (k) {
       sim.open = false;
+      sim.wd = 0;
+      rothW[i][k] = 0;
       if (sim.done) return;
       const ownerAge = curAges[i] + k;
       const ownerAlive = ownerAge < passAges[i];
@@ -283,9 +321,11 @@ function projRothSims({inflation, married, people, curAges, passAges}) {
           rothBal[i][k] = sim.bal;
           return;
         }
+        distribute(k, ownerAge); // inherited by the living spouse: the schedule carries on
         sim.open = true; // inherited by the living spouse: growth is applied in post(), after any draw to pay household expenses
         return;
       }
+      distribute(k, ownerAge);
       sim.open = true;
     };
     sim.post = function (k, conv, draw) {
@@ -295,7 +335,7 @@ function projRothSims({inflation, married, people, curAges, passAges}) {
     };
     return sim;
   });
-  return {rothBal, rothSim};
+  return {rothBal, rothSim, rothW};
 }
 
 // Inherited pre-tax / Roth IRAs (Inheritance card): one simulator per inherited account, emptied by the 10th year after it arrives.
@@ -308,6 +348,8 @@ function projRothSims({inflation, married, people, curAges, passAges}) {
 //   • otherwise (RMDs not started, and always for a Roth IRA) nothing is forced until year 10, which takes all of it.
 // A pre-tax withdrawal is ordinary income (added to the person's IRA distributions, so it flows into AGI, tax and cash
 // income); a Roth withdrawal is untaxed household cash. The account ends with its heir's passing.
+// An inherited Roth IRA may also have a planned distribution (`dist`, as on the Roth IRA card): 'steady' pays 10 level yearly amounts (years 1–10 after arrival, so exactly empty at the
+// deadline), 'pct' pays that % of the balance each year with year 10 taking the rest; 'none' (default) keeps the old behaviour (everything in year 10).
 // It carries the same parameters as the Pre-tax IRA / Roth IRA cards:
 //   • (pre-tax, when the deceased had started RMDs) an RMD is taken every year from the year after arrival to year 10, by the holder's current age. There is no
 //     start / end age to choose: everything starts when it is inherited and is over by year 10.
@@ -326,6 +368,7 @@ function projInheritedIras({inflation, people}) {
         on: !!x && x.enabled !== false && bal0 > 0,
         kind,
         rmdOn: kind === 'ira' && !(x && x.rmdStarted === false),
+        dist: kind === 'roth' ? Object.assign(defaultRothDist(), (x && x.dist) || {}) : null, // Roth only: planned distribution (steady / pct), see rothDistAmount
         kS: inhStartRow(x || {inh: 1}),
         bal0,
         bal: 0,
@@ -640,7 +683,7 @@ function projWithdrawOrder({people}) {
 
 // Start of the year: the IRA / Roth / inherited-IRA simulators step to this year (RMDs, start-of-year balances, AUM balances, forced inherited withdrawals) and the invested balance the guardrail rate is measured against.
 function projYearAccounts(c, k, m, head) {
-  const {G, inhSim, iraSim, iraW, married, people, pfState, reState, rothSim} = c;
+  const {G, inhSim, iraSim, iraW, married, people, pfState, reState, rothSim, rothW} = c;
   const {ages, alive} = head;
   // Start-of-year IRA / Roth state (RMDs, AUM balances, room to convert); the conversion itself is decided below, after the year's other income is known.
   // AUM: the start-of-year balance (BEFORE this year's RMD) of a pre-tax / Roth IRA whose AUM box is checked and that the household still holds this year (`open` after pre()).
@@ -650,6 +693,9 @@ function projYearAccounts(c, k, m, head) {
     iraSim[i].pre(k);
     rothSim[i].pre(k);
   });
+  // The planned Roth IRA distribution (Roth IRA card, "Distribution"): taken from the start-of-year balance in rothSim.pre(); tax-free spendable household cash.
+  const rothDistByPerson = people.map((p, i) => rothW[i][k] || 0),
+    rothDist = rothDistByPerson.reduce((a, b) => a + b, 0);
   const aumIra = people.map((p, i) => (p.ira && p.ira.aum && iraSim[i].open && iraBal0[i] > 0 ? iraBal0[i] : 0));
   const aumRoth = people.map((p, i) => (p.roth && p.roth.aum && rothSim[i].open && rothBal0[i] > 0 ? rothBal0[i] : 0));
   // Inherited assets arriving this year (a portfolio / property that is not yet there has no balance).
@@ -703,7 +749,10 @@ function projYearAccounts(c, k, m, head) {
         const lastK = sm.kS + INH_IRA_YEARS;
         if (k >= lastK)
           w = sm.bal; // year 10: whatever is left
-        else if (sm.rmdOn && sm.bal > 0) {
+        else if (sm.dist && (sm.dist.mode === 'steady' || sm.dist.mode === 'pct')) {
+          // Roth IRA with a planned distribution (Inheritance card): from the year after arrival, same amounts as the Roth IRA card (rothDistAmount); year 10 still takes everything left
+          w = rothDistAmount(sm.dist, sm.g, k - sm.kS - 1, sm.bal);
+        } else if (sm.rmdOn && sm.bal > 0) {
           // RMDs had started: an annual RMD in years 1–9, by the Single Life Expectancy table (IRS Table I), not the owner's Uniform Lifetime Table
           // Fixed-term method (non-spouse beneficiary): look the factor up once, for the holder's age in the first RMD year, then subtract 1 each later year (never back to the table).
           // A spouse who takes over after the holder passes continues the same schedule (a successor beneficiary uses the remaining period of the original).
@@ -762,7 +811,7 @@ function projYearAccounts(c, k, m, head) {
       })
     );
   }
-  return {aumIra, aumRoth, inhIraWdByPerson, inhRothWdByPerson, inhRothWd, inhIraWd, iraStart, rothStart};
+  return {aumIra, aumRoth, inhIraWdByPerson, inhRothWdByPerson, inhRothWd, inhIraWd, iraStart, rothStart, rothDistByPerson, rothDist};
 }
 
 // This year's income sources per person: wages, Social Security, pension, rental (and its depreciation add-back, NIIT part) and annuity payouts.
@@ -1149,7 +1198,7 @@ function projYearIrmaaAum(c, k, head, acct, pfv) {
 // Household cash income and the per-portfolio working entries the expense waterfall uses (tax-exempt income, dividends, withdraw sizing).
 function projYearPools(c, k, m, acct, income, pfv, aumG) {
   const {inflation, iraW, people, pfState, sumArr} = c;
-  const {inhRothWd} = acct;
+  const {inhRothWd, rothDist} = acct;
   const {wageByPerson, totalSS, pension, rental, rentalDep, annuity, annuityTE} = income;
   const {pfBalNow, pfVals} = pfv;
   const {aumBase, aumBalance, aumFee} = aumG;
@@ -1161,7 +1210,7 @@ function projYearPools(c, k, m, acct, income, pfv, aumG) {
   // (4) pre-tax IRA withdraw (ordinary income, so it adds to the tax that is itself an expense) and (5) Roth IRA withdrawn (tax-free).
   // Circularity: tax ← LTCG ← asset sales ← expenses ← tax. It is resolved by fixed-point iteration (see the
   // solver below): guess the tax, run the waterfall, recompute the tax, repeat until it stops changing.
-  // Household cash income: wages, Social Security, pension, rental (+ its depreciation add-back), tax-exempt income and IRA RMDs. The Roth-conversion
+  // Household cash income: wages, Social Security, pension, rental (+ its depreciation add-back), tax-exempt income, IRA RMDs and the planned Roth IRA distribution (tax-free). The Roth-conversion
   // amount is excluded (it moves to the Roth IRA, it isn't spendable). Gross — the tax it triggers is itself
   // one of the expenses it pays for.
   // Tax-exempt income per person (portfolio `teYield` × start-of-year balance, capped at what the portfolio can pay out). It is
@@ -1186,6 +1235,7 @@ function projYearPools(c, k, m, acct, income, pfv, aumG) {
     annuity +
     annuityTE +
     inhRothWd +
+    rothDist +
     people.reduce((a, p, i) => a + (iraW[i][k] || 0), 0);
   m.cashIncome = cashBase; // + this year's brokerage withdraws and non-Roth pre-tax IRA annual withdraw (set at the top of every waterfall pass, see runWaterfall)
   m.convCash = 0; // this year's annual pre-tax IRA withdraw that is NOT a Roth conversion: taxed as ordinary income, spendable household cash (set by syncConv below)
@@ -2559,6 +2609,8 @@ function projYearRow(c, k, m, carry, head, acct, income, aumG, pools, taxInp, re
     inhIraWd: acct.inhIraWd,
     inhRothWdByPerson: acct.inhRothWdByPerson,
     inhRothWd: acct.inhRothWd,
+    rothDistByPerson: acct.rothDistByPerson,
+    rothDist: acct.rothDist,
     inhIraByPerson: inhSim.map(l => l.map(sm => ({balance: sm.live ? sm.eoy : 0, live: sm.live, wd: sm.wd, kind: sm.kind, name: sm.name}))),
     iraByPerson: taxInp.iraByPerson,
     iraTotal: taxInp.iraTotal,
@@ -2784,7 +2836,7 @@ function computeProjection() {
   const {iraW, iraBal, iraSim} = projIraSims({inflation, married, people, curAges, passAges});
 
   // ── Roth IRA: tax-free growth, funded by its starting balance plus any Roth conversion
-  const {rothBal, rothSim} = projRothSims({inflation, married, people, curAges, passAges});
+  const {rothBal, rothSim, rothW} = projRothSims({inflation, married, people, curAges, passAges});
 
   // ── Inherited IRAs (Inheritance card: pre-tax IRA / Roth IRA from another plan) ──
   const {inhSim} = projInheritedIras({inflation, people});
@@ -2840,6 +2892,7 @@ function computeProjection() {
     reState,
     rothBal,
     rothSim,
+    rothW,
     rows,
     ssMonthly,
     stockRel,

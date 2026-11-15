@@ -345,7 +345,7 @@ Three boxes above the charts set the vertical scale of a group of charts. Type t
 
 Each year's expenses are paid in this order:
 
-1. **Household income:** wages, Social Security, pension, rental income including depreciation, tax-exempt income and IRA required distributions.
+1. **Household income:** wages, Social Security, pension, rental income including depreciation, tax-exempt income, IRA required distributions and any planned Roth IRA distribution.
 2. **Dividends** (and any Distributed LTCG) of *Living expense & income* brokerage portfolios.
 3. **Sales** of those portfolios.
 4. **Pre-tax IRA** withdrawal for any shortfall, shared across the accounts in proportion to their balances. It counts as taxable income, so the tax on it is added to the expenses.
@@ -530,6 +530,22 @@ Run the parent plan in one browser tab and the heir plan in another. Changes in 
 | Second tab with a stored session | Asks **Restore previous 2nd app session?** (**Start fresh** is the default answer). Reloading the tab keeps its session without asking. |
 | `?plan=NAME` in the address | Still picks a named slot. |
 | Requirements | The page must be served (for example from `localhost`). It works only between tabs of the same browser. |
+
+## Roth IRA distribution
+
+The **Distribution** setting on the Roth IRA / 401(k) card takes planned money out of the Roth IRA each year. It is tax-free spendable household cash: it pays the year's expenses first, so portfolios and the last-resort IRA / Roth draws are used less. Pick one of:
+
+| Option | What it does |
+|---|---|
+| **None** (default) | No planned distribution. The Roth IRA only grows, and pays expenses as a last resort. |
+| **10-year complete steady distribution** | Empties the account in exactly 10 years. Equal yearly amounts in today's $ (at the growth rate you entered); the 10th year takes whatever is left, so it ends at zero. Money added later (Roth conversions, contributions) and years of unexpected returns (Monte Carlo, stress tests) change the later amounts rather than leaving money behind. |
+| **Annual withdraw %** | Each year takes the percentage you type (0-100) of the start-of-year balance. The account shrinks but never runs out on its own. |
+
+- **Distribution start:** *Now*, or *Custom age* (the owner's age; it begins the first year the owner reaches it).
+- It runs while the household holds the account: the owner's lifetime, or the surviving spouse's when **Inherited by spouse** is ticked. It stops when the account ends, and it is not taken during the IRA-stretch years.
+- It appears in the Annual Household Income chart as the **Roth IRA distribution (planned; tax-exempt, untaxed)** band, in the Roth sheet and main sheet of the Excel export, and in the chat snapshot (`roth_dist`). It is not in AGI, MAGI or Taxable income because it is untaxed.
+- The 59½ and 5-year rules are not modeled: every Roth distribution is treated as qualified.
+- **Inherited Roth IRAs** (Inheritance card) have the same Distribution setting (None, 10-year complete steady, Annual withdraw %), starting the year after the account arrives. The 10-year deadline never moves: with **None** the whole balance is still taken in year 10; *steady* pays 10 level yearly amounts (years 1-10); *%* pays that share each year and year 10 takes the rest.
 
 ## Annual withdraw and Roth conversions
 

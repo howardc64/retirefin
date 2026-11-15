@@ -34,6 +34,7 @@ function chartTotalIncome(r) {
     v(r.teIncome) +
     v(r.rothExpTotal) +
     v(r.inhRothWd) +
+    v(r.rothDist) +
     v(r.qdiv) +
     v(r.odivNQ) +
     v(r.ltcg) +

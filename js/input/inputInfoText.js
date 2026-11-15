@@ -307,6 +307,18 @@ const II_FIELDS = [
     'c',
     'Ticked: the annual withdraw moves into the Roth IRA (a Roth conversion; the Roth IRA must be enabled) and is not spendable. Unticked: it is an ordinary withdrawal, taxed the same way, that becomes household cash income.'
   ],
+  [
+    /^Distribution$/,
+    's',
+    'Planned withdrawals from this Roth IRA / 401(k). Tax-free spendable household cash that pays expenses first (so portfolios and other accounts are drawn less); leftover cash is treated like any other excess income. Left on None, the account only pays expenses as a last resort.'
+  ],
+  [
+    /^Withdraw each year/,
+    'n',
+    'Share of the start-of-year balance taken out each year (0-100%). The account shrinks every year but never runs out on its own.'
+  ],
+  [/^Distribution start$/, 's', 'When the Roth IRA distribution begins.'],
+  [/^Distribution start$/, 'n', "Age of this account's owner at which the distribution begins (the first year the owner reaches it)."],
   [/^IRA stretch/, 'c', 'Heirs keep the account growing and take it all within 10 years after the passing, instead of all at once.']
 ];
 
@@ -371,6 +383,15 @@ const II_OPTIONS = [
     /^Below IRMAA/,
     'Each year withdraw as much as fits below both the chosen ordinary income tax bracket and the chosen IRMAA tier.'
   ],
+  [/^Distribution$/, /^None/, 'No planned distribution: the Roth IRA only grows (and pays expenses as a last resort).'],
+  [
+    /^Distribution$/,
+    /^10-year/,
+    "Empties the Roth IRA in exactly 10 years with equal yearly amounts in today's dollars (at the growth rate entered); the 10th year takes whatever is left. Money added later (Roth conversions, contributions) raises the later amounts so it still ends at zero."
+  ],
+  [/^Distribution$/, /^Annual withdraw %/, 'Takes a fixed percentage of the start-of-year balance every year.'],
+  [/^Distribution start$/, /^Now/, 'The distribution begins this year.'],
+  [/^Distribution start$/, /^Custom age/, 'The distribution begins at the age you choose.'],
   [/^Withdraw start$/, /^RMD start/, 'The withdraw begins when required minimum distributions begin.'],
   [/^Withdraw start$/, /^Now/, 'The withdraw begins this year.'],
   [/^Withdraw start$/, /^Custom age/, 'The withdraw begins at the age you choose.'],

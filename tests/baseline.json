@@ -61,35 +61,35 @@
        "vzScenario": {
         "age": 64,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -339,35 +339,35 @@
        "vzScenario": {
         "age": 66,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -617,35 +617,35 @@
        "vzScenario": {
         "age": 68,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -895,35 +895,35 @@
        "vzScenario": {
         "age": 70,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -1176,35 +1176,35 @@
        "vzScenario": {
         "age": 67,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -1487,7 +1487,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -1647,6 +1647,7 @@
        "backgroundColor": "#D06A18bb",
        "borderColor": "#D06A18",
        "borderWidth": 1.6,
+       "ciKey": "pension",
        "data": [
         24000,
         24000,
@@ -1700,6 +1701,7 @@
        "backgroundColor": "#B8860Bbb",
        "borderColor": "#B8860B",
        "borderWidth": 1.6,
+       "ciKey": "annuity",
        "data": [
         0,
         0,
@@ -1753,6 +1755,7 @@
        "backgroundColor": "#8FBC8Fbb",
        "borderColor": "#8FBC8F",
        "borderWidth": 1.6,
+       "ciKey": "annuityTE",
        "data": [
         0,
         0,
@@ -1806,6 +1809,7 @@
        "backgroundColor": "#7B5EA7bb",
        "borderColor": "#7B5EA7",
        "borderWidth": 1.6,
+       "ciKey": "wageTotal",
        "data": [
         120000,
         120000,
@@ -1859,6 +1863,7 @@
        "backgroundColor": "#C0392Bbb",
        "borderColor": "#C0392B",
        "borderWidth": 1.6,
+       "ciKey": "stockWage",
        "data": [
         0,
         0,
@@ -1912,6 +1917,7 @@
        "backgroundColor": "#E07B00bb",
        "borderColor": "#E07B00",
        "borderWidth": 1.6,
+       "ciKey": "rothIn",
        "data": [
         0,
         0,
@@ -1965,6 +1971,7 @@
        "backgroundColor": "#C79A3Ebb",
        "borderColor": "#C79A3E",
        "borderWidth": 1.6,
+       "ciKey": "rothConv",
        "data": [
         0,
         0,
@@ -2018,6 +2025,7 @@
        "backgroundColor": "#E85D9Abb",
        "borderColor": "#E85D9A",
        "borderWidth": 1.6,
+       "ciKey": "iraTotal",
        "data": [
         0,
         0,
@@ -2071,6 +2079,7 @@
        "backgroundColor": "#8E3B5Ebb",
        "borderColor": "#8E3B5E",
        "borderWidth": 1.6,
+       "ciKey": "iraExp",
        "data": [
         0,
         0,
@@ -2124,6 +2133,7 @@
        "backgroundColor": "#A0522Dbb",
        "borderColor": "#A0522D",
        "borderWidth": 1.6,
+       "ciKey": "rental",
        "data": [
         18000,
         18000,
@@ -2177,6 +2187,7 @@
        "backgroundColor": "#D2A488bb",
        "borderColor": "#D2A488",
        "borderWidth": 1.6,
+       "ciKey": "rentDep",
        "data": [
         0,
         0,
@@ -2230,6 +2241,7 @@
        "backgroundColor": "#2A9D8Fbb",
        "borderColor": "#2A9D8F",
        "borderWidth": 1.6,
+       "ciKey": "te",
        "data": [
         0,
         0,
@@ -2283,6 +2295,7 @@
        "backgroundColor": "#5C6BC0bb",
        "borderColor": "#5C6BC0",
        "borderWidth": 1.6,
+       "ciKey": "rothExp",
        "data": [
         0,
         0,
@@ -2333,9 +2346,64 @@
        "tension": 0.25
       },
       {
+       "backgroundColor": "#3F4BA8bb",
+       "borderColor": "#3F4BA8",
+       "borderWidth": 1.6,
+       "ciKey": "rothDist",
+       "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "fill": true,
+       "info": "Planned distribution from a Roth IRA, set on the Roth IRA card (10-year complete steady distribution, or an annual withdraw %). Tax-free, so it adds nothing to AGI or MAGI; it is household cash income that pays expenses first.",
+       "label": "Roth IRA distribution (planned; tax-exempt, untaxed)",
+       "pointRadius": 0,
+       "spanGaps": false,
+       "stack": "inc",
+       "tension": 0.25
+      },
+      {
        "backgroundColor": "#B03A8Cbb",
        "borderColor": "#B03A8C",
        "borderWidth": 1.6,
+       "ciKey": "inhIra",
        "data": [
         0,
         0,
@@ -2389,6 +2457,7 @@
        "backgroundColor": "#7E8CD8bb",
        "borderColor": "#7E8CD8",
        "borderWidth": 1.6,
+       "ciKey": "inhRoth",
        "data": [
         0,
         0,
@@ -2442,6 +2511,7 @@
        "backgroundColor": "#2E86ABbb",
        "borderColor": "#2E86AB",
        "borderWidth": 1.6,
+       "ciKey": "qdiv",
        "data": [
         9450,
         10146.580041,
@@ -2495,6 +2565,7 @@
        "backgroundColor": "#1A5276bb",
        "borderColor": "#1A5276",
        "borderWidth": 1.6,
+       "ciKey": "odivNQ",
        "data": [
         4050,
         4348.534303,
@@ -2548,6 +2619,7 @@
        "backgroundColor": "#6C3483bb",
        "borderColor": "#6C3483",
        "borderWidth": 1.6,
+       "ciKey": "ltcg",
        "data": [
         0,
         0,
@@ -2601,6 +2673,7 @@
        "backgroundColor": "#0F6E56bb",
        "borderColor": "#0F6E56",
        "borderWidth": 1.6,
+       "ciKey": "ssP0",
        "data": [
         0,
         0,
@@ -2654,6 +2727,7 @@
        "backgroundColor": "#3DB08Abb",
        "borderColor": "#3DB08A",
        "borderWidth": 1.6,
+       "ciKey": "ssOther",
        "data": [
         0,
         0,
@@ -2855,7 +2929,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -2962,6 +3036,7 @@
       null,
       null,
       null,
+      null,
       [
        "  Qual. dividends (QDIV) — Person 1                     $6,300/yr",
        "  Qual. dividends (QDIV) — Person 2                     $3,150/yr"
@@ -2976,8 +3051,8 @@
       null
      ],
      "title": [
-      "Person 1                                        Age 63.8 · Living",
-      "Person 2                                        Age 61.8 · Living"
+      "Person 1  64                                                     ",
+      "Person 2  62                                                     "
      ]
     },
     {
@@ -3008,6 +3083,7 @@
       null,
       null,
       null,
+      null,
       [
        "  Qual. dividends (QDIV) — Person 1            $8,703/yr",
        "  Qual. dividends (QDIV) — Person 2            $4,351/yr"
@@ -3026,8 +3102,8 @@
       null
      ],
      "title": [
-      "Person 1                               Age 72.8 · Living",
-      "Person 2                               Age 70.8 · Living"
+      "Person 1  73                                            ",
+      "Person 2  71                                            "
      ]
     },
     {
@@ -3060,6 +3136,7 @@
       null,
       null,
       null,
+      null,
       [
        "  Qual. dividends (QDIV) — Person 1           $13,843/yr",
        "  Qual. dividends (QDIV) — Person 2            $6,921/yr"
@@ -3078,8 +3155,8 @@
       null
      ],
      "title": [
-      "Person 1                               Age 82.8 · Living",
-      "Person 2                               Age 80.8 · Living"
+      "Person 1  83                                            ",
+      "Person 2  81                                            "
      ]
     },
     {
@@ -3087,6 +3164,7 @@
      "footer": [],
      "idx": 29,
      "labels": [
+      null,
       null,
       null,
       null,
@@ -3136,6 +3214,7 @@
       null,
       null,
       null,
+      null,
       null
      ],
      "title": []
@@ -3151,6 +3230,7 @@
        "backgroundColor": "#D06A18bb",
        "borderColor": "#D06A18",
        "borderWidth": 1.6,
+       "ciKey": "pension",
        "data": [
         24000,
         24000,
@@ -3204,6 +3284,7 @@
        "backgroundColor": "#B8860Bbb",
        "borderColor": "#B8860B",
        "borderWidth": 1.6,
+       "ciKey": "annuity",
        "data": [
         0,
         0,
@@ -3257,6 +3338,7 @@
        "backgroundColor": "#8FBC8Fbb",
        "borderColor": "#8FBC8F",
        "borderWidth": 1.6,
+       "ciKey": "annuityTE",
        "data": [
         0,
         0,
@@ -3310,6 +3392,7 @@
        "backgroundColor": "#7B5EA7bb",
        "borderColor": "#7B5EA7",
        "borderWidth": 1.6,
+       "ciKey": "wageTotal",
        "data": [
         120000,
         120000,
@@ -3363,6 +3446,7 @@
        "backgroundColor": "#C0392Bbb",
        "borderColor": "#C0392B",
        "borderWidth": 1.6,
+       "ciKey": "stockWage",
        "data": [
         0,
         0,
@@ -3416,6 +3500,7 @@
        "backgroundColor": "#E07B00bb",
        "borderColor": "#E07B00",
        "borderWidth": 1.6,
+       "ciKey": "rothIn",
        "data": [
         0,
         0,
@@ -3469,6 +3554,7 @@
        "backgroundColor": "#C79A3Ebb",
        "borderColor": "#C79A3E",
        "borderWidth": 1.6,
+       "ciKey": "rothConv",
        "data": [
         0,
         0,
@@ -3522,6 +3608,7 @@
        "backgroundColor": "#E85D9Abb",
        "borderColor": "#E85D9A",
        "borderWidth": 1.6,
+       "ciKey": "iraTotal",
        "data": [
         0,
         0,
@@ -3575,6 +3662,7 @@
        "backgroundColor": "#8E3B5Ebb",
        "borderColor": "#8E3B5E",
        "borderWidth": 1.6,
+       "ciKey": "iraExp",
        "data": [
         0,
         0,
@@ -3628,6 +3716,7 @@
        "backgroundColor": "#A0522Dbb",
        "borderColor": "#A0522D",
        "borderWidth": 1.6,
+       "ciKey": "rental",
        "data": [
         18000,
         18000,
@@ -3681,6 +3770,7 @@
        "backgroundColor": "#2A9D8Fbb",
        "borderColor": "#2A9D8F",
        "borderWidth": 1.6,
+       "ciKey": "te",
        "data": [
         0,
         0,
@@ -3734,6 +3824,7 @@
        "backgroundColor": "#B03A8Cbb",
        "borderColor": "#B03A8C",
        "borderWidth": 1.6,
+       "ciKey": "inhIra",
        "data": [
         0,
         0,
@@ -3787,6 +3878,7 @@
        "backgroundColor": "#2E86ABbb",
        "borderColor": "#2E86AB",
        "borderWidth": 1.6,
+       "ciKey": "qdiv",
        "data": [
         9450,
         10146.580041,
@@ -3840,6 +3932,7 @@
        "backgroundColor": "#1A5276bb",
        "borderColor": "#1A5276",
        "borderWidth": 1.6,
+       "ciKey": "odivNQ",
        "data": [
         4050,
         4348.534303,
@@ -3893,6 +3986,7 @@
        "backgroundColor": "#6C3483bb",
        "borderColor": "#6C3483",
        "borderWidth": 1.6,
+       "ciKey": "ltcg",
        "data": [
         0,
         0,
@@ -3946,6 +4040,7 @@
        "backgroundColor": "#0F6E56bb",
        "borderColor": "#0F6E56",
        "borderWidth": 1.6,
+       "ciKey": "ssP0",
        "data": [
         0,
         0,
@@ -3999,6 +4094,7 @@
        "backgroundColor": "#3DB08Abb",
        "borderColor": "#3DB08A",
        "borderWidth": 1.6,
+       "ciKey": "ssOther",
        "data": [
         0,
         0,
@@ -4155,7 +4251,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -4234,7 +4330,7 @@
     {
      "afterBody": null,
      "footer": [
-      "MAGI            $175,500/yr"
+      "MAGI  $175,500/yr"
      ],
      "idx": 0,
      "labels": [
@@ -4257,14 +4353,14 @@
       null
      ],
      "title": [
-      "Person 1  Age 63.8 · Living",
-      "Person 2  Age 61.8 · Living"
+      "Person 1  64     ",
+      "Person 2  62     "
      ]
     },
     {
      "afterBody": null,
      "footer": [
-      "MAGI            $107,161/yr"
+      "MAGI  $107,161/yr"
      ],
      "idx": 9,
      "labels": [
@@ -4287,14 +4383,14 @@
       null
      ],
      "title": [
-      "Person 1  Age 72.8 · Living",
-      "Person 2  Age 70.8 · Living"
+      "Person 1  73     ",
+      "Person 2  71     "
      ]
     },
     {
      "afterBody": null,
      "footer": [
-      "MAGI            $178,641/yr"
+      "MAGI  $178,641/yr"
      ],
      "idx": 19,
      "labels": [
@@ -4317,8 +4413,8 @@
       null
      ],
      "title": [
-      "Person 1  Age 82.8 · Living",
-      "Person 2  Age 80.8 · Living"
+      "Person 1  83     ",
+      "Person 2  81     "
      ]
     },
     {
@@ -4382,6 +4478,7 @@
        "backgroundColor": "#D06A18bb",
        "borderColor": "#D06A18",
        "borderWidth": 1.6,
+       "ciKey": "pension",
        "data": [
         0,
         0,
@@ -4436,6 +4533,7 @@
        "backgroundColor": "#B8860Bbb",
        "borderColor": "#B8860B",
        "borderWidth": 1.6,
+       "ciKey": "annuity",
        "data": [
         0,
         0,
@@ -4490,6 +4588,7 @@
        "backgroundColor": "#7B5EA7bb",
        "borderColor": "#7B5EA7",
        "borderWidth": 1.6,
+       "ciKey": "wageTotal",
        "data": [
         111800,
         111800,
@@ -4544,6 +4643,7 @@
        "backgroundColor": "#C0392Bbb",
        "borderColor": "#C0392B",
        "borderWidth": 1.6,
+       "ciKey": "stockWage",
        "data": [
         0,
         0,
@@ -4598,6 +4698,7 @@
        "backgroundColor": "#E07B00bb",
        "borderColor": "#E07B00",
        "borderWidth": 1.6,
+       "ciKey": "rothIn",
        "data": [
         0,
         0,
@@ -4652,6 +4753,7 @@
        "backgroundColor": "#C79A3Ebb",
        "borderColor": "#C79A3E",
        "borderWidth": 1.6,
+       "ciKey": "rothConv",
        "data": [
         0,
         0,
@@ -4706,6 +4808,7 @@
        "backgroundColor": "#E85D9Abb",
        "borderColor": "#E85D9A",
        "borderWidth": 1.6,
+       "ciKey": "iraTotal",
        "data": [
         0,
         0,
@@ -4760,6 +4863,7 @@
        "backgroundColor": "#B03A8Cbb",
        "borderColor": "#B03A8C",
        "borderWidth": 1.6,
+       "ciKey": "inhIra",
        "data": [
         0,
         0,
@@ -4814,6 +4918,7 @@
        "backgroundColor": "#8E3B5Ebb",
        "borderColor": "#8E3B5E",
        "borderWidth": 1.6,
+       "ciKey": "iraExp",
        "data": [
         0,
         0,
@@ -4868,6 +4973,7 @@
        "backgroundColor": "#A0522Dbb",
        "borderColor": "#A0522D",
        "borderWidth": 1.6,
+       "ciKey": "rental",
        "data": [
         18000,
         18000,
@@ -4922,6 +5028,7 @@
        "backgroundColor": "#1A5276bb",
        "borderColor": "#1A5276",
        "borderWidth": 1.6,
+       "ciKey": "odivNQ",
        "data": [
         4050,
         4348.534303,
@@ -4976,6 +5083,7 @@
        "backgroundColor": "#0F6E56bb",
        "borderColor": "#0F6E56",
        "borderWidth": 1.6,
+       "ciKey": "ssP0",
        "data": [
         0,
         0,
@@ -5030,6 +5138,7 @@
        "backgroundColor": "#3DB08Abb",
        "borderColor": "#3DB08A",
        "borderWidth": 1.6,
+       "ciKey": "ssOther",
        "data": [
         0,
         0,
@@ -5604,7 +5713,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -5712,8 +5821,8 @@
       null
      ],
      "title": [
-      "Person 1                    Age 63.8 · Living",
-      "Person 2                    Age 61.8 · Living"
+      "Person 1  64                                 ",
+      "Person 2  62                                 "
      ]
     },
     {
@@ -5748,8 +5857,8 @@
       null
      ],
      "title": [
-      "Person 1                   Age 72.8 · Living",
-      "Person 2                   Age 70.8 · Living"
+      "Person 1  73                                ",
+      "Person 2  71                                "
      ]
     },
     {
@@ -5784,8 +5893,8 @@
       null
      ],
      "title": [
-      "Person 1                    Age 82.8 · Living",
-      "Person 2                    Age 80.8 · Living"
+      "Person 1  83                                 ",
+      "Person 2  81                                 "
      ]
     },
     {
@@ -5855,6 +5964,7 @@
        "backgroundColor": "#2E86ABbb",
        "borderColor": "#2E86AB",
        "borderWidth": 1.6,
+       "ciKey": "qdiv",
        "data": [
         9450,
         10146.580041,
@@ -5909,6 +6019,7 @@
        "backgroundColor": "#6C3483bb",
        "borderColor": "#6C3483",
        "borderWidth": 1.6,
+       "ciKey": "ltcg",
        "data": [
         0,
         0,
@@ -6259,7 +6370,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -6354,8 +6465,8 @@
       null
      ],
      "title": [
-      "Person 1                        Age 63.8 · Living",
-      "Person 2                        Age 61.8 · Living"
+      "Person 1  64                                     ",
+      "Person 2  62                                     "
      ]
     },
     {
@@ -6376,8 +6487,8 @@
       null
      ],
      "title": [
-      "Person 1                       Age 72.8 · Living",
-      "Person 2                       Age 70.8 · Living"
+      "Person 1  73                                    ",
+      "Person 2  71                                    "
      ]
     },
     {
@@ -6399,8 +6510,8 @@
       null
      ],
      "title": [
-      "Person 1                        Age 82.8 · Living",
-      "Person 2                        Age 80.8 · Living"
+      "Person 1  83                                     ",
+      "Person 2  81                                     "
      ]
     },
     {
@@ -6640,7 +6751,7 @@
        },
        "intersect": false,
        "mode": "index",
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -6730,8 +6841,8 @@
       null
      ],
      "title": [
-      "Person 1                    Age 63.8 · Living",
-      "Person 2                    Age 61.8 · Living"
+      "Person 1  64                                 ",
+      "Person 2  62                                 "
      ]
     },
     {
@@ -6748,8 +6859,8 @@
       null
      ],
      "title": [
-      "Person 1                    Age 72.8 · Living",
-      "Person 2                    Age 70.8 · Living"
+      "Person 1  73                                 ",
+      "Person 2  71                                 "
      ]
     },
     {
@@ -6766,8 +6877,8 @@
       null
      ],
      "title": [
-      "Person 1                     Age 82.8 · Living",
-      "Person 2                     Age 80.8 · Living"
+      "Person 1  83                                  ",
+      "Person 2  81                                  "
      ]
     },
     {
@@ -7496,7 +7607,7 @@
         null
        ],
        "fill": false,
-       "info": "Effective tax rate: total tax divided by AGI. Read it on the right-hand axis.",
+       "info": "Effective tax rate: federal total tax divided by AGI (state income tax is not in it; the dashed line adds it). Read it on the right-hand axis.",
        "label": "Effective tax rate",
        "order": 1,
        "pointHitRadius": 12,
@@ -7598,7 +7709,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -7738,8 +7849,8 @@
       null
      ],
      "title": [
-      "Person 1                                    Age 63.8 · Living",
-      "Person 2                                    Age 61.8 · Living"
+      "Person 1  64                                                 ",
+      "Person 2  62                                                 "
      ]
     },
     {
@@ -7771,8 +7882,8 @@
       null
      ],
      "title": [
-      "Person 1                 Age 72.8 · Living",
-      "Person 2                 Age 70.8 · Living"
+      "Person 1  73                              ",
+      "Person 2  71                              "
      ]
     },
     {
@@ -7806,8 +7917,8 @@
       null
      ],
      "title": [
-      "Person 1                 Age 82.8 · Living",
-      "Person 2                 Age 80.8 · Living"
+      "Person 1  83                              ",
+      "Person 2  81                              "
      ]
     },
     {
@@ -8005,7 +8116,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -8091,8 +8202,8 @@
       ]
      ],
      "title": [
-      "Person 1        Age 63.8 · Living",
-      "Person 2        Age 61.8 · Living"
+      "Person 1  64                     ",
+      "Person 2  62                     "
      ]
     },
     {
@@ -8105,8 +8216,8 @@
       ]
      ],
      "title": [
-      "Person 1       Age 72.8 · Living",
-      "Person 2       Age 70.8 · Living"
+      "Person 1  73                    ",
+      "Person 2  71                    "
      ]
     },
     {
@@ -8119,8 +8230,8 @@
       ]
      ],
      "title": [
-      "Person 1        Age 82.8 · Living",
-      "Person 2        Age 80.8 · Living"
+      "Person 1  83                     ",
+      "Person 2  81                     "
      ]
     },
     {
@@ -8618,7 +8729,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -8701,7 +8812,7 @@
      "labels": [
       null,
       [
-       "  QDIV 15% tax    $1,418/yr"
+       "  QDIV 15% tax  $1,418/yr"
       ],
       null,
       null,
@@ -8710,8 +8821,8 @@
       null
      ],
      "title": [
-      "Person 1  Age 63.8 · Living",
-      "Person 2  Age 61.8 · Living"
+      "Person 1  64             ",
+      "Person 2  62             "
      ]
     },
     {
@@ -8728,8 +8839,8 @@
       null
      ],
      "title": [
-      "Person 1  Age 72.8 · Living",
-      "Person 2  Age 70.8 · Living"
+      "Person 1  73",
+      "Person 2  71"
      ]
     },
     {
@@ -8739,7 +8850,7 @@
      "labels": [
       null,
       [
-       "  QDIV 15% tax    $3,115/yr"
+       "  QDIV 15% tax  $3,115/yr"
       ],
       null,
       null,
@@ -8748,8 +8859,8 @@
       null
      ],
      "title": [
-      "Person 1  Age 82.8 · Living",
-      "Person 2  Age 80.8 · Living"
+      "Person 1  83             ",
+      "Person 2  81             "
      ]
     },
     {
@@ -9313,7 +9424,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -9419,8 +9530,8 @@
       ]
      ],
      "title": [
-      "Person 1                        Age 63.8 · Living",
-      "Person 2                        Age 61.8 · Living"
+      "Person 1  64                                     ",
+      "Person 2  62                                     "
      ]
     },
     {
@@ -9450,8 +9561,8 @@
       ]
      ],
      "title": [
-      "Person 1                      Age 72.8 · Living",
-      "Person 2                      Age 70.8 · Living"
+      "Person 1  73                                   ",
+      "Person 2  71                                   "
      ]
     },
     {
@@ -9482,8 +9593,8 @@
       ]
      ],
      "title": [
-      "Person 1                        Age 82.8 · Living",
-      "Person 2                        Age 80.8 · Living"
+      "Person 1  83                                     ",
+      "Person 2  81                                     "
      ]
     },
     {
@@ -9908,7 +10019,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -10005,8 +10116,8 @@
       ]
      ],
      "title": [
-      "Person 1                                          Age 63.8 · Living",
-      "Person 2                                          Age 61.8 · Living"
+      "Person 1  64                                                       ",
+      "Person 2  62                                                       "
      ]
     },
     {
@@ -10031,8 +10142,8 @@
       ]
      ],
      "title": [
-      "Person 1                                          Age 72.8 · Living",
-      "Person 2                                          Age 70.8 · Living"
+      "Person 1  73                                                       ",
+      "Person 2  71                                                       "
      ]
     },
     {
@@ -10056,8 +10167,8 @@
       ]
      ],
      "title": [
-      "Person 1                                          Age 82.8 · Living",
-      "Person 2                                          Age 80.8 · Living"
+      "Person 1  83                                                       ",
+      "Person 2  81                                                       "
      ]
     },
     {
@@ -10075,8 +10186,8 @@
       null
      ],
      "title": [
-      "Person 1                                       Passed",
-      "Person 2                                       Passed",
+      "Person 1  Passed                                     ",
+      "Person 2  Passed                                     ",
       "Assets held by heirs  year 1 of 10 after last passing"
      ]
     },
@@ -10095,8 +10206,8 @@
       null
      ],
      "title": [
-      "Person 1                                        Passed",
-      "Person 2                                        Passed",
+      "Person 1  Passed                                      ",
+      "Person 2  Passed                                      ",
       "Assets held by heirs  year 10 of 10 after last passing"
      ]
     }
@@ -10366,7 +10477,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -10457,8 +10568,8 @@
       ]
      ],
      "title": [
-      "Person 1                                          Age 63.8 · Living",
-      "Person 2                                          Age 61.8 · Living"
+      "Person 1  64                                                       ",
+      "Person 2  62                                                       "
      ]
     },
     {
@@ -10477,8 +10588,8 @@
       ]
      ],
      "title": [
-      "Person 1                                           Age 72.8 · Living",
-      "Person 2                                           Age 70.8 · Living"
+      "Person 1  73                                                        ",
+      "Person 2  71                                                        "
      ]
     },
     {
@@ -10496,8 +10607,8 @@
       ]
      ],
      "title": [
-      "Person 1                                           Age 82.8 · Living",
-      "Person 2                                           Age 80.8 · Living"
+      "Person 1  83                                                        ",
+      "Person 2  81                                                        "
      ]
     },
     {
@@ -10787,7 +10898,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -10867,7 +10978,7 @@
      "afterBody": null,
      "footer": [
       "",
-      "Total out of IRAs     $0/yr"
+      "Total out of IRAs  $0/yr"
      ],
      "idx": 0,
      "labels": [
@@ -10876,15 +10987,15 @@
       null
      ],
      "title": [
-      "Person 1  Age 63.8 · Living",
-      "Person 2  Age 61.8 · Living"
+      "Person 1  64            ",
+      "Person 2  62            "
      ]
     },
     {
      "afterBody": null,
      "footer": [
       "",
-      "Total out of IRAs     $0/yr"
+      "Total out of IRAs  $0/yr"
      ],
      "idx": 9,
      "labels": [
@@ -10893,8 +11004,8 @@
       null
      ],
      "title": [
-      "Person 1  Age 72.8 · Living",
-      "Person 2  Age 70.8 · Living"
+      "Person 1  73            ",
+      "Person 2  71            "
      ]
     },
     {
@@ -10913,8 +11024,8 @@
       null
      ],
      "title": [
-      "Person 1    Age 82.8 · Living",
-      "Person 2    Age 80.8 · Living"
+      "Person 1  83                 ",
+      "Person 2  81                 "
      ]
     },
     {
@@ -11216,7 +11327,7 @@
         "family": "monospace",
         "size": 12
        },
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -11296,7 +11407,7 @@
      "afterBody": null,
      "footer": [
       "",
-      "Total LTCG realized   $0/yr"
+      "Total LTCG realized  $0/yr"
      ],
      "idx": 0,
      "labels": [
@@ -11305,15 +11416,15 @@
       null
      ],
      "title": [
-      "Person 1  Age 63.8 · Living",
-      "Person 2  Age 61.8 · Living"
+      "Person 1  64              ",
+      "Person 2  62              "
      ]
     },
     {
      "afterBody": null,
      "footer": [
       "",
-      "Total LTCG realized   $0/yr"
+      "Total LTCG realized  $0/yr"
      ],
      "idx": 9,
      "labels": [
@@ -11322,15 +11433,15 @@
       null
      ],
      "title": [
-      "Person 1  Age 72.8 · Living",
-      "Person 2  Age 70.8 · Living"
+      "Person 1  73              ",
+      "Person 2  71              "
      ]
     },
     {
      "afterBody": null,
      "footer": [
       "",
-      "Total LTCG realized   $0/yr"
+      "Total LTCG realized  $0/yr"
      ],
      "idx": 19,
      "labels": [
@@ -11339,8 +11450,8 @@
       null
      ],
      "title": [
-      "Person 1  Age 82.8 · Living",
-      "Person 2  Age 80.8 · Living"
+      "Person 1  83              ",
+      "Person 2  81              "
      ]
     },
     {
@@ -11532,7 +11643,7 @@
        },
        "intersect": false,
        "mode": "index",
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -11619,8 +11730,8 @@
       null
      ],
      "title": [
-      "Person 1       Age 63.8 · Living",
-      "Person 2       Age 61.8 · Living"
+      "Person 1  64                    ",
+      "Person 2  62                    "
      ]
     },
     {
@@ -11633,8 +11744,8 @@
       null
      ],
      "title": [
-      "Person 1       Age 72.8 · Living",
-      "Person 2       Age 70.8 · Living"
+      "Person 1  73                    ",
+      "Person 2  71                    "
      ]
     },
     {
@@ -11647,8 +11758,8 @@
       null
      ],
      "title": [
-      "Person 1       Age 82.8 · Living",
-      "Person 2       Age 80.8 · Living"
+      "Person 1  83                    ",
+      "Person 2  81                    "
      ]
     },
     {
@@ -11678,7 +11789,7 @@
      "datasets": [
       {
        "backgroundColor": "transparent",
-       "borderColor": "#3B6FA0",
+       "borderColor": "#007aff",
        "borderWidth": 3.6,
        "data": [
         7,
@@ -11734,7 +11845,7 @@
       },
       {
        "backgroundColor": "transparent",
-       "borderColor": "#0f6e56",
+       "borderColor": "#34c759",
        "borderWidth": 3.6,
        "data": [
         7,
@@ -11994,7 +12105,7 @@
        },
        "intersect": false,
        "mode": "index",
-       "titleAlign": "right",
+       "titleAlign": "left",
        "titleColor": "[fn]",
        "titleFont": {
         "family": "monospace",
@@ -12089,8 +12200,8 @@
       null
      ],
      "title": [
-      "Person 1                 Age 63.8 · Living",
-      "Person 2                 Age 61.8 · Living"
+      "Person 1  64                              ",
+      "Person 2  62                              "
      ]
     },
     {
@@ -12111,8 +12222,8 @@
       null
      ],
      "title": [
-      "Person 1                 Age 72.8 · Living",
-      "Person 2                 Age 70.8 · Living"
+      "Person 1  73                              ",
+      "Person 2  71                              "
      ]
     },
     {
@@ -12133,8 +12244,8 @@
       null
      ],
      "title": [
-      "Person 1                 Age 82.8 · Living",
-      "Person 2                 Age 80.8 · Living"
+      "Person 1  83                              ",
+      "Person 2  81                              "
      ]
     },
     {
@@ -12187,11 +12298,11 @@
  },
  "proj": [
   {
-   "age0": 63.75,
+   "age0": 63.833333,
    "age65Eligible": 0,
    "ages": [
-    63.75,
-    61.75
+    63.833333,
+    61.833333
    ],
    "agi": 175500,
    "agiFloor": 13162.5,
@@ -12466,6 +12577,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -12529,11 +12645,11 @@
    "wageTotal": 120000
   },
   {
-   "age0": 64.75,
+   "age0": 64.833333,
    "age65Eligible": 0,
    "ages": [
-    64.75,
-    62.75
+    64.833333,
+    62.833333
    ],
    "agi": 176495.114345,
    "agiFloor": 13237.133576,
@@ -12808,6 +12924,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -12871,11 +12992,11 @@
    "wageTotal": 120000
   },
   {
-   "age0": 65.75,
+   "age0": 65.833333,
    "age65Eligible": 1,
    "ages": [
-    65.75,
-    63.75
+    65.833333,
+    63.833333
    ],
    "agi": 177518.581039,
    "agiFloor": 13313.893578,
@@ -13150,6 +13271,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -13213,11 +13339,11 @@
    "wageTotal": 120000
   },
   {
-   "age0": 66.75,
+   "age0": 66.833333,
    "age65Eligible": 1,
    "ages": [
-    66.75,
-    64.75
+    66.833333,
+    64.833333
    ],
    "agi": 62928.489768,
    "agiFloor": 4719.636733,
@@ -13492,6 +13618,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -13555,11 +13686,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 67.75,
+   "age0": 67.833333,
    "age65Eligible": 2,
    "ages": [
-    67.75,
-    65.75
+    67.833333,
+    65.833333
    ],
    "agi": 103216.460343,
    "agiFloor": 7741.234526,
@@ -13834,6 +13965,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -13897,11 +14033,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 68.75,
+   "age0": 68.833333,
    "age65Eligible": 2,
    "ages": [
-    68.75,
-    66.75
+    68.833333,
+    66.833333
    ],
    "agi": 104857.132124,
    "agiFloor": 7864.284909,
@@ -14176,6 +14312,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -14239,11 +14380,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 69.75,
+   "age0": 69.833333,
    "age65Eligible": 2,
    "ages": [
-    69.75,
-    67.75
+    69.833333,
+    67.833333
    ],
    "agi": 105718.89683,
    "agiFloor": 7928.917262,
@@ -14518,6 +14659,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -14581,11 +14727,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 70.75,
+   "age0": 70.833333,
    "age65Eligible": 2,
    "ages": [
-    70.75,
-    68.75
+    70.833333,
+    68.833333
    ],
    "agi": 106187.202114,
    "agiFloor": 7964.040159,
@@ -14860,6 +15006,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -14923,11 +15074,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 71.75,
+   "age0": 71.833333,
    "age65Eligible": 2,
    "ages": [
-    71.75,
-    69.75
+    71.833333,
+    69.833333
    ],
    "agi": 106667.674241,
    "agiFloor": 8000.075568,
@@ -15202,6 +15353,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -15265,11 +15421,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 72.75,
+   "age0": 72.833333,
    "age65Eligible": 2,
    "ages": [
-    72.75,
-    70.75
+    72.833333,
+    70.833333
    ],
    "agi": 107160.618293,
    "agiFloor": 8037.046372,
@@ -15544,6 +15700,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -15607,11 +15768,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 73.75,
+   "age0": 73.833333,
    "age65Eligible": 2,
    "ages": [
-    73.75,
-    71.75
+    73.833333,
+    71.833333
    ],
    "agi": 107666.346586,
    "agiFloor": 8074.975994,
@@ -15886,6 +16047,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -15949,11 +16115,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 74.75,
+   "age0": 74.833333,
    "age65Eligible": 2,
    "ages": [
-    74.75,
-    72.75
+    74.833333,
+    72.833333
    ],
    "agi": 108185.178831,
    "agiFloor": 8113.888412,
@@ -16228,6 +16394,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -16291,11 +16462,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 75.75,
+   "age0": 75.833333,
    "age65Eligible": 2,
    "ages": [
-    75.75,
-    73.75
+    75.833333,
+    73.833333
    ],
    "agi": 160350.885715,
    "agiFloor": 12026.316429,
@@ -16570,6 +16741,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -16633,11 +16809,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 76.75,
+   "age0": 76.833333,
    "age65Eligible": 2,
    "ages": [
-    76.75,
-    74.75
+    76.833333,
+    74.833333
    ],
    "agi": 162811.471179,
    "agiFloor": 12210.860338,
@@ -16912,6 +17088,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -16975,11 +17156,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 77.75,
+   "age0": 77.833333,
    "age65Eligible": 2,
    "ages": [
-    77.75,
-    75.75
+    77.833333,
+    75.833333
    ],
    "agi": 165111.865641,
    "agiFloor": 12383.389923,
@@ -17254,6 +17435,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -17317,11 +17503,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 78.75,
+   "age0": 78.833333,
    "age65Eligible": 2,
    "ages": [
-    78.75,
-    76.75
+    78.833333,
+    76.833333
    ],
    "agi": 167719.678223,
    "agiFloor": 12578.975867,
@@ -17596,6 +17782,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -17659,11 +17850,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 79.75,
+   "age0": 79.833333,
    "age65Eligible": 2,
    "ages": [
-    79.75,
-    77.75
+    79.833333,
+    77.833333
    ],
    "agi": 170406.855141,
    "agiFloor": 12780.514136,
@@ -17938,6 +18129,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -18001,11 +18197,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 80.75,
+   "age0": 80.833333,
    "age65Eligible": 2,
    "ages": [
-    80.75,
-    78.75
+    80.833333,
+    78.833333
    ],
    "agi": 173174.666077,
    "agiFloor": 12988.099956,
@@ -18280,6 +18476,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -18343,11 +18544,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 81.75,
+   "age0": 81.833333,
    "age65Eligible": 2,
    "ages": [
-    81.75,
-    79.75
+    81.833333,
+    79.833333
    ],
    "agi": 175718.110563,
    "agiFloor": 13178.858292,
@@ -18622,6 +18823,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -18685,11 +18891,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 82.75,
+   "age0": 82.833333,
    "age65Eligible": 2,
    "ages": [
-    82.75,
-    80.75
+    82.833333,
+    80.833333
    ],
    "agi": 178641.209328,
    "agiFloor": 13398.0907,
@@ -18964,6 +19170,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -19027,11 +19238,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 83.75,
+   "age0": 83.833333,
    "age65Eligible": 2,
    "ages": [
-    83.75,
-    81.75
+    83.833333,
+    81.833333
    ],
    "agi": 181297.840335,
    "agiFloor": 13597.338025,
@@ -19306,6 +19517,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -19369,11 +19585,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 84.75,
+   "age0": 84.833333,
    "age65Eligible": 2,
    "ages": [
-    84.75,
-    82.75
+    84.833333,
+    82.833333
    ],
    "agi": 184377.509394,
    "agiFloor": 13828.313205,
@@ -19648,6 +19864,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -19711,11 +19932,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 85.75,
+   "age0": 85.833333,
    "age65Eligible": 1,
    "ages": [
-    85.75,
-    83.75
+    85.833333,
+    83.833333
    ],
    "agi": 81326.58375,
    "agiFloor": 6099.493781,
@@ -19987,6 +20208,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -20050,11 +20276,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 86.75,
+   "age0": 86.833333,
    "age65Eligible": 1,
    "ages": [
-    86.75,
-    84.75
+    86.833333,
+    84.833333
    ],
    "agi": 81803.531938,
    "agiFloor": 6135.264895,
@@ -20326,6 +20552,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -20389,11 +20620,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 87.75,
+   "age0": 87.833333,
    "age65Eligible": 1,
    "ages": [
-    87.75,
-    85.75
+    87.833333,
+    85.833333
    ],
    "agi": 82257.84766,
    "agiFloor": 6169.338574,
@@ -20665,6 +20896,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -20728,11 +20964,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 88.75,
+   "age0": 88.833333,
    "age65Eligible": 1,
    "ages": [
-    88.75,
-    86.75
+    88.833333,
+    86.833333
    ],
    "agi": 82690.486578,
    "agiFloor": 6201.786493,
@@ -21004,6 +21240,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -21067,11 +21308,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 89.75,
+   "age0": 89.833333,
    "age65Eligible": 1,
    "ages": [
-    89.75,
-    87.75
+    89.833333,
+    87.833333
    ],
    "agi": 83102.373182,
    "agiFloor": 6232.677989,
@@ -21343,6 +21584,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -21406,11 +21652,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 90.75,
+   "age0": 90.833333,
    "age65Eligible": 1,
    "ages": [
-    90.75,
-    88.75
+    90.833333,
+    88.833333
    ],
    "agi": 83494.399045,
    "agiFloor": 6262.079928,
@@ -21682,6 +21928,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -21745,11 +21996,11 @@
    "wageTotal": 0
   },
   {
-   "age0": 91.75,
+   "age0": 91.833333,
    "age65Eligible": 1,
    "ages": [
-    91.75,
-    89.75
+    91.833333,
+    89.833333
    ],
    "agi": 83867.423212,
    "agiFloor": 6290.056741,
@@ -22021,6 +22272,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -22147,35 +22403,35 @@
        "vzScenario": {
         "age": 64,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -22425,35 +22681,35 @@
        "vzScenario": {
         "age": 66,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -22703,35 +22959,35 @@
        "vzScenario": {
         "age": 68,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -22984,35 +23240,35 @@
        "vzScenario": {
         "age": 70,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -23265,35 +23521,35 @@
        "vzScenario": {
         "age": 70,
         "ages": [
-         63.75,
-         64.75,
-         65.75,
-         66.75,
-         67.75,
-         68.75,
-         69.75,
-         70.75,
-         71.75,
-         72.75,
-         73.75,
-         74.75,
-         75.75,
-         76.75,
-         77.75,
-         78.75,
-         79.75,
-         80.75,
-         81.75,
-         82.75,
-         83.75,
-         84.75,
-         85.75,
-         86.75,
-         87.75,
-         88.75,
-         89.75,
-         90.75,
-         91.75
+         63.833333,
+         64.833333,
+         65.833333,
+         66.833333,
+         67.833333,
+         68.833333,
+         69.833333,
+         70.833333,
+         71.833333,
+         72.833333,
+         73.833333,
+         74.833333,
+         75.833333,
+         76.833333,
+         77.833333,
+         78.833333,
+         79.833333,
+         80.833333,
+         81.833333,
+         82.833333,
+         83.833333,
+         84.833333,
+         85.833333,
+         86.833333,
+         87.833333,
+         88.833333,
+         89.833333,
+         90.833333,
+         91.833333
         ],
         "cumulative": [
          0,
@@ -23540,6 +23796,7 @@
        "backgroundColor": "#D06A18bb",
        "borderColor": "#D06A18",
        "borderWidth": 1.6,
+       "ciKey": "pension",
        "data": [
         24000,
         24000,
@@ -23593,6 +23850,7 @@
        "backgroundColor": "#B8860Bbb",
        "borderColor": "#B8860B",
        "borderWidth": 1.6,
+       "ciKey": "annuity",
        "data": [
         0,
         0,
@@ -23646,6 +23904,7 @@
        "backgroundColor": "#8FBC8Fbb",
        "borderColor": "#8FBC8F",
        "borderWidth": 1.6,
+       "ciKey": "annuityTE",
        "data": [
         0,
         0,
@@ -23699,6 +23958,7 @@
        "backgroundColor": "#7B5EA7bb",
        "borderColor": "#7B5EA7",
        "borderWidth": 1.6,
+       "ciKey": "wageTotal",
        "data": [
         120000,
         120000,
@@ -23752,6 +24012,7 @@
        "backgroundColor": "#C0392Bbb",
        "borderColor": "#C0392B",
        "borderWidth": 1.6,
+       "ciKey": "stockWage",
        "data": [
         0,
         0,
@@ -23805,6 +24066,7 @@
        "backgroundColor": "#E07B00bb",
        "borderColor": "#E07B00",
        "borderWidth": 1.6,
+       "ciKey": "rothIn",
        "data": [
         0,
         0,
@@ -23858,6 +24120,7 @@
        "backgroundColor": "#C79A3Ebb",
        "borderColor": "#C79A3E",
        "borderWidth": 1.6,
+       "ciKey": "rothConv",
        "data": [
         0,
         0,
@@ -23911,6 +24174,7 @@
        "backgroundColor": "#E85D9Abb",
        "borderColor": "#E85D9A",
        "borderWidth": 1.6,
+       "ciKey": "iraTotal",
        "data": [
         0,
         0,
@@ -23964,6 +24228,7 @@
        "backgroundColor": "#8E3B5Ebb",
        "borderColor": "#8E3B5E",
        "borderWidth": 1.6,
+       "ciKey": "iraExp",
        "data": [
         0,
         0,
@@ -24017,6 +24282,7 @@
        "backgroundColor": "#A0522Dbb",
        "borderColor": "#A0522D",
        "borderWidth": 1.6,
+       "ciKey": "rental",
        "data": [
         18000,
         18000,
@@ -24070,6 +24336,7 @@
        "backgroundColor": "#D2A488bb",
        "borderColor": "#D2A488",
        "borderWidth": 1.6,
+       "ciKey": "rentDep",
        "data": [
         0,
         0,
@@ -24123,6 +24390,7 @@
        "backgroundColor": "#2A9D8Fbb",
        "borderColor": "#2A9D8F",
        "borderWidth": 1.6,
+       "ciKey": "te",
        "data": [
         0,
         0,
@@ -24176,6 +24444,7 @@
        "backgroundColor": "#5C6BC0bb",
        "borderColor": "#5C6BC0",
        "borderWidth": 1.6,
+       "ciKey": "rothExp",
        "data": [
         0,
         0,
@@ -24226,9 +24495,64 @@
        "tension": 0.25
       },
       {
+       "backgroundColor": "#3F4BA8bb",
+       "borderColor": "#3F4BA8",
+       "borderWidth": 1.6,
+       "ciKey": "rothDist",
+       "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "fill": true,
+       "info": "Planned distribution from a Roth IRA, set on the Roth IRA card (10-year complete steady distribution, or an annual withdraw %). Tax-free, so it adds nothing to AGI or MAGI; it is household cash income that pays expenses first.",
+       "label": "Roth IRA distribution (planned; tax-exempt, untaxed)",
+       "pointRadius": 0,
+       "spanGaps": false,
+       "stack": "inc",
+       "tension": 0.25
+      },
+      {
        "backgroundColor": "#B03A8Cbb",
        "borderColor": "#B03A8C",
        "borderWidth": 1.6,
+       "ciKey": "inhIra",
        "data": [
         0,
         0,
@@ -24282,6 +24606,7 @@
        "backgroundColor": "#7E8CD8bb",
        "borderColor": "#7E8CD8",
        "borderWidth": 1.6,
+       "ciKey": "inhRoth",
        "data": [
         0,
         0,
@@ -24335,6 +24660,7 @@
        "backgroundColor": "#2E86ABbb",
        "borderColor": "#2E86AB",
        "borderWidth": 1.6,
+       "ciKey": "qdiv",
        "data": [
         9450,
         10461.580041,
@@ -24388,6 +24714,7 @@
        "backgroundColor": "#1A5276bb",
        "borderColor": "#1A5276",
        "borderWidth": 1.6,
+       "ciKey": "odivNQ",
        "data": [
         4050,
         4483.534303,
@@ -24441,6 +24768,7 @@
        "backgroundColor": "#6C3483bb",
        "borderColor": "#6C3483",
        "borderWidth": 1.6,
+       "ciKey": "ltcg",
        "data": [
         0,
         0,
@@ -24494,6 +24822,7 @@
        "backgroundColor": "#0F6E56bb",
        "borderColor": "#0F6E56",
        "borderWidth": 1.6,
+       "ciKey": "ssP0",
        "data": [
         0,
         0,
@@ -24547,6 +24876,7 @@
        "backgroundColor": "#3DB08Abb",
        "borderColor": "#3DB08A",
        "borderWidth": 1.6,
+       "ciKey": "ssOther",
        "data": [
         0,
         0,
@@ -24709,6 +25039,7 @@
        "backgroundColor": "#D06A18bb",
        "borderColor": "#D06A18",
        "borderWidth": 1.6,
+       "ciKey": "pension",
        "data": [
         24000,
         24000,
@@ -24762,6 +25093,7 @@
        "backgroundColor": "#B8860Bbb",
        "borderColor": "#B8860B",
        "borderWidth": 1.6,
+       "ciKey": "annuity",
        "data": [
         0,
         0,
@@ -24815,6 +25147,7 @@
        "backgroundColor": "#8FBC8Fbb",
        "borderColor": "#8FBC8F",
        "borderWidth": 1.6,
+       "ciKey": "annuityTE",
        "data": [
         0,
         0,
@@ -24868,6 +25201,7 @@
        "backgroundColor": "#7B5EA7bb",
        "borderColor": "#7B5EA7",
        "borderWidth": 1.6,
+       "ciKey": "wageTotal",
        "data": [
         120000,
         120000,
@@ -24921,6 +25255,7 @@
        "backgroundColor": "#C0392Bbb",
        "borderColor": "#C0392B",
        "borderWidth": 1.6,
+       "ciKey": "stockWage",
        "data": [
         0,
         0,
@@ -24974,6 +25309,7 @@
        "backgroundColor": "#E07B00bb",
        "borderColor": "#E07B00",
        "borderWidth": 1.6,
+       "ciKey": "rothIn",
        "data": [
         0,
         0,
@@ -25027,6 +25363,7 @@
        "backgroundColor": "#C79A3Ebb",
        "borderColor": "#C79A3E",
        "borderWidth": 1.6,
+       "ciKey": "rothConv",
        "data": [
         0,
         0,
@@ -25080,6 +25417,7 @@
        "backgroundColor": "#E85D9Abb",
        "borderColor": "#E85D9A",
        "borderWidth": 1.6,
+       "ciKey": "iraTotal",
        "data": [
         0,
         0,
@@ -25133,6 +25471,7 @@
        "backgroundColor": "#8E3B5Ebb",
        "borderColor": "#8E3B5E",
        "borderWidth": 1.6,
+       "ciKey": "iraExp",
        "data": [
         0,
         0,
@@ -25186,6 +25525,7 @@
        "backgroundColor": "#A0522Dbb",
        "borderColor": "#A0522D",
        "borderWidth": 1.6,
+       "ciKey": "rental",
        "data": [
         18000,
         18000,
@@ -25239,6 +25579,7 @@
        "backgroundColor": "#2A9D8Fbb",
        "borderColor": "#2A9D8F",
        "borderWidth": 1.6,
+       "ciKey": "te",
        "data": [
         0,
         0,
@@ -25292,6 +25633,7 @@
        "backgroundColor": "#B03A8Cbb",
        "borderColor": "#B03A8C",
        "borderWidth": 1.6,
+       "ciKey": "inhIra",
        "data": [
         0,
         0,
@@ -25345,6 +25687,7 @@
        "backgroundColor": "#2E86ABbb",
        "borderColor": "#2E86AB",
        "borderWidth": 1.6,
+       "ciKey": "qdiv",
        "data": [
         9450,
         10461.580041,
@@ -25398,6 +25741,7 @@
        "backgroundColor": "#1A5276bb",
        "borderColor": "#1A5276",
        "borderWidth": 1.6,
+       "ciKey": "odivNQ",
        "data": [
         4050,
         4483.534303,
@@ -25451,6 +25795,7 @@
        "backgroundColor": "#6C3483bb",
        "borderColor": "#6C3483",
        "borderWidth": 1.6,
+       "ciKey": "ltcg",
        "data": [
         0,
         0,
@@ -25504,6 +25849,7 @@
        "backgroundColor": "#0F6E56bb",
        "borderColor": "#0F6E56",
        "borderWidth": 1.6,
+       "ciKey": "ssP0",
        "data": [
         0,
         0,
@@ -25557,6 +25903,7 @@
        "backgroundColor": "#3DB08Abb",
        "borderColor": "#3DB08A",
        "borderWidth": 1.6,
+       "ciKey": "ssOther",
        "data": [
         0,
         0,
@@ -25659,6 +26006,7 @@
        "backgroundColor": "#D06A18bb",
        "borderColor": "#D06A18",
        "borderWidth": 1.6,
+       "ciKey": "pension",
        "data": [
         0,
         0,
@@ -25713,6 +26061,7 @@
        "backgroundColor": "#B8860Bbb",
        "borderColor": "#B8860B",
        "borderWidth": 1.6,
+       "ciKey": "annuity",
        "data": [
         0,
         0,
@@ -25767,6 +26116,7 @@
        "backgroundColor": "#7B5EA7bb",
        "borderColor": "#7B5EA7",
        "borderWidth": 1.6,
+       "ciKey": "wageTotal",
        "data": [
         111800,
         111800,
@@ -25821,6 +26171,7 @@
        "backgroundColor": "#C0392Bbb",
        "borderColor": "#C0392B",
        "borderWidth": 1.6,
+       "ciKey": "stockWage",
        "data": [
         0,
         0,
@@ -25875,6 +26226,7 @@
        "backgroundColor": "#E07B00bb",
        "borderColor": "#E07B00",
        "borderWidth": 1.6,
+       "ciKey": "rothIn",
        "data": [
         0,
         0,
@@ -25929,6 +26281,7 @@
        "backgroundColor": "#C79A3Ebb",
        "borderColor": "#C79A3E",
        "borderWidth": 1.6,
+       "ciKey": "rothConv",
        "data": [
         0,
         0,
@@ -25983,6 +26336,7 @@
        "backgroundColor": "#E85D9Abb",
        "borderColor": "#E85D9A",
        "borderWidth": 1.6,
+       "ciKey": "iraTotal",
        "data": [
         0,
         0,
@@ -26037,6 +26391,7 @@
        "backgroundColor": "#B03A8Cbb",
        "borderColor": "#B03A8C",
        "borderWidth": 1.6,
+       "ciKey": "inhIra",
        "data": [
         0,
         0,
@@ -26091,6 +26446,7 @@
        "backgroundColor": "#8E3B5Ebb",
        "borderColor": "#8E3B5E",
        "borderWidth": 1.6,
+       "ciKey": "iraExp",
        "data": [
         0,
         0,
@@ -26145,6 +26501,7 @@
        "backgroundColor": "#A0522Dbb",
        "borderColor": "#A0522D",
        "borderWidth": 1.6,
+       "ciKey": "rental",
        "data": [
         18000,
         18000,
@@ -26199,6 +26556,7 @@
        "backgroundColor": "#1A5276bb",
        "borderColor": "#1A5276",
        "borderWidth": 1.6,
+       "ciKey": "odivNQ",
        "data": [
         4050,
         4483.534303,
@@ -26253,6 +26611,7 @@
        "backgroundColor": "#0F6E56bb",
        "borderColor": "#0F6E56",
        "borderWidth": 1.6,
+       "ciKey": "ssP0",
        "data": [
         0,
         0,
@@ -26307,6 +26666,7 @@
        "backgroundColor": "#3DB08Abb",
        "borderColor": "#3DB08A",
        "borderWidth": 1.6,
+       "ciKey": "ssOther",
        "data": [
         0,
         0,
@@ -26842,6 +27202,7 @@
        "backgroundColor": "#2E86ABbb",
        "borderColor": "#2E86AB",
        "borderWidth": 1.6,
+       "ciKey": "qdiv",
        "data": [
         9450,
         10461.580041,
@@ -26896,6 +27257,7 @@
        "backgroundColor": "#6C3483bb",
        "borderColor": "#6C3483",
        "borderWidth": 1.6,
+       "ciKey": "ltcg",
        "data": [
         0,
         0,
@@ -28061,7 +28423,7 @@
         null
        ],
        "fill": false,
-       "info": "Effective tax rate: total tax divided by AGI. Read it on the right-hand axis.",
+       "info": "Effective tax rate: federal total tax divided by AGI (state income tax is not in it; the dashed line adds it). Read it on the right-hand axis.",
        "label": "Effective tax rate",
        "order": 1,
        "pointHitRadius": 12,
@@ -30229,7 +30591,7 @@
      "datasets": [
       {
        "backgroundColor": "transparent",
-       "borderColor": "#3B6FA0",
+       "borderColor": "#007aff",
        "borderWidth": 3.6,
        "data": [
         7,
@@ -30285,7 +30647,7 @@
       },
       {
        "backgroundColor": "transparent",
-       "borderColor": "#0f6e56",
+       "borderColor": "#34c759",
        "borderWidth": 3.6,
        "data": [
         7,

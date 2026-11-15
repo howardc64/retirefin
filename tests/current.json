@@ -2346,6 +2346,60 @@
        "tension": 0.25
       },
       {
+       "backgroundColor": "#3F4BA8bb",
+       "borderColor": "#3F4BA8",
+       "borderWidth": 1.6,
+       "ciKey": "rothDist",
+       "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "fill": true,
+       "info": "Planned distribution from a Roth IRA, set on the Roth IRA card (10-year complete steady distribution, or an annual withdraw %). Tax-free, so it adds nothing to AGI or MAGI; it is household cash income that pays expenses first.",
+       "label": "Roth IRA distribution (planned; tax-exempt, untaxed)",
+       "pointRadius": 0,
+       "spanGaps": false,
+       "stack": "inc",
+       "tension": 0.25
+      },
+      {
        "backgroundColor": "#B03A8Cbb",
        "borderColor": "#B03A8C",
        "borderWidth": 1.6,
@@ -2982,6 +3036,7 @@
       null,
       null,
       null,
+      null,
       [
        "  Qual. dividends (QDIV) — Person 1                     $6,300/yr",
        "  Qual. dividends (QDIV) — Person 2                     $3,150/yr"
@@ -3023,6 +3078,7 @@
       [
        "  Rental income — Person 2                    $18,000/yr"
       ],
+      null,
       null,
       null,
       null,
@@ -3080,6 +3136,7 @@
       null,
       null,
       null,
+      null,
       [
        "  Qual. dividends (QDIV) — Person 1           $13,843/yr",
        "  Qual. dividends (QDIV) — Person 2            $6,921/yr"
@@ -3127,6 +3184,7 @@
       null,
       null,
       null,
+      null,
       null
      ],
      "title": []
@@ -3136,6 +3194,7 @@
      "footer": [],
      "idx": 38,
      "labels": [
+      null,
       null,
       null,
       null,
@@ -12518,6 +12577,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -12860,6 +12924,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -13202,6 +13271,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -13544,6 +13618,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -13886,6 +13965,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -14228,6 +14312,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -14570,6 +14659,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -14912,6 +15006,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -15254,6 +15353,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -15596,6 +15700,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -15938,6 +16047,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -16280,6 +16394,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -16622,6 +16741,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -16964,6 +17088,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -17306,6 +17435,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -17648,6 +17782,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -17990,6 +18129,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -18332,6 +18476,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -18674,6 +18823,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -19016,6 +19170,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -19358,6 +19517,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -19700,6 +19864,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -20039,6 +20208,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -20378,6 +20552,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -20717,6 +20896,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -21056,6 +21240,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -21395,6 +21584,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -21734,6 +21928,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -22073,6 +22272,11 @@
     0
    ],
    "rothConvTotal": 0,
+   "rothDist": 0,
+   "rothDistByPerson": [
+    0,
+    0
+   ],
    "rothExpByPerson": [
     0,
     0
@@ -24285,6 +24489,60 @@
        "fill": true,
        "info": "Money withdrawn from a Roth IRA to pay household expenses. Tax-free, so it adds nothing to AGI.",
        "label": "Roth IRA withdraw (tax-exempt, untaxed)",
+       "pointRadius": 0,
+       "spanGaps": false,
+       "stack": "inc",
+       "tension": 0.25
+      },
+      {
+       "backgroundColor": "#3F4BA8bb",
+       "borderColor": "#3F4BA8",
+       "borderWidth": 1.6,
+       "ciKey": "rothDist",
+       "data": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+       ],
+       "fill": true,
+       "info": "Planned distribution from a Roth IRA, set on the Roth IRA card (10-year complete steady distribution, or an annual withdraw %). Tax-free, so it adds nothing to AGI or MAGI; it is household cash income that pays expenses first.",
+       "label": "Roth IRA distribution (planned; tax-exempt, untaxed)",
        "pointRadius": 0,
        "spanGaps": false,
        "stack": "inc",

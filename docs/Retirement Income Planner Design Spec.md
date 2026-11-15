@@ -78,7 +78,7 @@ The system shall support modeling of:
 
 ### Retirement accounts
 - Traditional IRA / 401(k)-type pre-tax assets
-- Roth IRA assets
+- Roth IRA assets, with an optional planned distribution (10-year complete steady, or an annual withdraw %), also available on inherited Roth IRAs
 - Required minimum distributions
 - Voluntary withdrawals
 - Roth conversions

@@ -153,6 +153,11 @@ function defaultRental(n) {
     niitStatus: 'passive'
   });
 }
+// Planned distribution from a Roth IRA / 401(k) (Roth IRA card, "Distribution"). See projRothSims in compute/projection.js for the rules.
+function defaultRothDist() {
+  return {mode: 'none', pct: 4, startMode: 'now', start: 0};
+}
+
 // Inherited IRA (Inheritance card, js/input/inheritance.js): a pre-tax ('ira') or Roth ('roth') IRA inherited from another plan. `balance` = value when it
 // arrives (today's $), `startYear` = calendar year it arrives (the last passing in the source plan), `growth` = annual change. It is always empty by the end of the
 // 10th year after arrival. There is no withdraw option: `rmdStarted` (set automatically from the source plan on import; true = the deceased had already started RMDs)
@@ -186,6 +191,7 @@ function defaultInheritedIra() {
     convStart: 0,
     convStartBracket: 24,
     convStartItemized: 35000,
+    dist: defaultRothDist(), // Roth only: the planned distribution (mode 'none' | 'steady' | 'pct' + pct; startMode/start are not used: it begins the year after arrival), see defaultRothDist
     inh: null
   };
 }
@@ -250,7 +256,16 @@ function defaultPerson(idx) {
       stretch: false,
       aum: false
     }, // aum: the balance counts toward the AUM fee base (like a portfolio's AUM box). conv* = the ANNUAL WITHDRAW from this pre-tax IRA (formerly "annual Roth conversion"); convToRoth: true (default) = the withdraw is a Roth conversion (goes into the Roth IRA), false = an ordinary withdrawal (taxed, spendable cash). convMode: 'fixed' ($/yr, today's $ = conv) or 'bracket' (convert as much as fits BELOW the IRMAA bracket and the ordinary bracket chosen with the sliders; stops in CONV_*_STOPS, null = no limit); convStartMode: 'rmd' (conversions begin at the IRA's Start / RMD age), 'now', 'custom' (uses convStart), or a trigger that starts conversions the first year it is met and keeps them going: 'bracket' (taxable ordinary income before any conversion is below the convStartBracket % bracket), 'itemized' (itemized deductions before any conversion exceed convStartItemized, today's $) or 'ltc' (the first LTC start)
-    roth: {enabled: false, hidden: true, balance: 0, growth: defaultChange('offset', 3), bene: false, stretch: false, aum: false}
+    roth: {
+      enabled: false,
+      hidden: true,
+      balance: 0,
+      growth: defaultChange('offset', 3),
+      bene: false,
+      stretch: false,
+      aum: false,
+      dist: defaultRothDist()
+    } // dist = the planned DISTRIBUTION from this Roth IRA (tax-free, spendable household cash): mode 'none' (default; the account is only drawn for expenses as a last resort), 'steady' (10-year complete steady distribution: equal yearly amounts in today's $ that empty the account in exactly 10 years) or 'pct' (each year `pct` % of the start-of-year balance); startMode 'now' or 'custom' (the owner's age `start`)
   };
 }
 // Chart panels. Every chart lives in its own panel on a 2- or 3-column grid (display/chartPanels.js). Display-only settings are part of `state.ui`, so they are

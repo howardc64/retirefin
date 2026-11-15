@@ -148,6 +148,7 @@ function xlsxMainColumns(proj, acctSheets, T) {
   );
   V('inhIra', 'Inherited IRA withdraw (pre-tax, 10-year rule + RMD; taxed as ordinary income)', r => v(r.inhIraWd));
   V('inhRoth', 'Inherited Roth IRA withdraw (10-year rule; untaxed, not in MAGI)', r => v(r.inhRothWd));
+  V('rothDist', 'Roth IRA planned distribution (Roth IRA card: 10-year steady or annual %; untaxed, not in MAGI, household cash income)', r => v(r.rothDist));
   per('iraExpByPerson', 'Pre-tax IRA withdraw (for expenses)', 'iraEx');
   F(
     'iraExT',
@@ -669,9 +670,9 @@ function xlsxMainColumns(proj, acctSheets, T) {
     'Total income (as on Annual Household Income chart: every band incl. dividends, LTCG, IRA/Roth withdraws, depreciation)',
     r => chartTotalIncome(r),
     X =>
-      `${X('penT')}+${X('annT')}+${X('annTET')}+${X('wageT')}+${X('convT')}+${X('rmdT')}+${X('inhIra')}+${X('inhRoth')}+${X('iraExT')}+${X('rentT')}+${X('rentDep')}+${X('teT')}+${X('expFromRoth')}+${X('qdiv')}+${X('odivNQ')}+${X('ltcg')}+${X('ssT')}`
+      `${X('penT')}+${X('annT')}+${X('annTET')}+${X('wageT')}+${X('convT')}+${X('rmdT')}+${X('inhIra')}+${X('inhRoth')}+${X('rothDist')}+${X('iraExT')}+${X('rentT')}+${X('rentDep')}+${X('teT')}+${X('expFromRoth')}+${X('qdiv')}+${X('odivNQ')}+${X('ltcg')}+${X('ssT')}`
   );
-  V('cash', 'Household cash income (wage+SS+pension+rental+depreciation+tax-exempt+annuity+RMD+portfolio withdraw)', r => v(r.cashIncome));
+  V('cash', 'Household cash income (wage+SS+pension+rental+depreciation+tax-exempt+annuity+RMD+Roth distribution+portfolio withdraw)', r => v(r.cashIncome));
   F(
     'expFromInc',
     'Expenses paid by household income',
