@@ -33,8 +33,7 @@ function chartTotalIncome(r) {
     v(r.rentalDep) +
     v(r.teIncome) +
     v(r.rothExpTotal) +
-    v(r.inhRothWd) +
-    v(r.rothDist) +
+    rothCashOf(r) +
     v(r.qdiv) +
     v(r.odivNQ) +
     v(r.ltcg) +

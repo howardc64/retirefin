@@ -5,7 +5,7 @@ Built on `Archive_updated_v33` (the folder inside your v40 zip). No plan data of
 ## Changes to existing files
 | File | Change |
 |---|---|
-| `js/compute/projection.js` | `MC_HOOK` + `gk()` at 9 growth sites; `MC_INFL` + `cpiAt()/infAt()/growIdx()` replacing every constant-rate inflation formula. Both null in normal use: output identical to the original engine (compared row by row). |
+| `js/compute/projectionCore.js` (+ the `projection*.js` files that call it) | `MC_HOOK` + `gk()` at 9 growth sites; `MC_INFL` + `cpiAt()/infAt()/growIdx()` replacing every constant-rate inflation formula. Both null in normal use: output identical to the original engine (compared row by row). |
 | `js/input/inheritance.js` | `inhExtractFromProj` also returns `donor` (see below); `inhApplySource` stores it on the source. |
 | `js/input/liveLink.js` | The live snapshot carries `donor`; the subscriber validates it with `sanitizeDonorBlock` before storing it. The body is cached per projection (the donor table costs one extra projection). |
 | `index.html`, `js/app.js`, `css/styles.css` | Card markup, two script tags, one `mcMarkStale()` call, `.mc-*` rules. |
@@ -37,8 +37,8 @@ Social Security / pension amounts, tax law, LTC cost inflation above CPI, who re
 
 ## Tests (run from the app folder)
 ```
-PLAN=your-plan.json node tests/mc_test.js
-HEIR=heir-plan.json DONOR=donor-plan.json node tests/mc_inherit_test.js
+PLANNER_ROOT=. PLAN=your-plan.json node tests/mc/mc_test.js
+PLANNER_ROOT=. HEIR=heir-plan.json DONOR=donor-plan.json node tests/mc/mc_inherit_test.js
 ```
 `mc_test`: randomness off == deterministic; return factor mean 1; inflation; reproducibility. `mc_inherit_test` (16 checks): table equals the importer's value to the dollar at the planned last-passing row; save/load round trip; validator rejects malformed blocks; all-off == deterministic; old sources unchanged; early/late donor passing moves the arrival; haircut exact; more care means less; returns mean-preserving; same seed same result. Also passes with a married two-person donor.
 The card itself was exercised with a stub page and Chart.js, not a real browser.

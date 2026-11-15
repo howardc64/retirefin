@@ -70,8 +70,17 @@ for(const planFile of ['Couple_Heir.json','Widow.json']){
     'annuity':`const [a,b]=state.people; const an=defaultAnnuity(); an.value=250000; an.premium=150000; an.payout=15000; a.annuities=[an]; const an2=defaultAnnuity(); an2.value=100000; an2.payoutMode='pct'; an2.tax='exclusion'; an2.bene=true; b.annuities=[an2];`,
     'real estate sold at LTC':`const [a,b]=state.people; const re=defaultRealEstate(); re.balance=500000; re.basis=200000; re.exempt=250000; re.sellMode='ltc'; re.bene=true; a.realEstate=[re]; state.ltc.enabled=true; const re2=defaultRealEstate(); re2.balance=300000; re2.sellMode='age'; re2.sellAge=78; b.realEstate=[re2];`,
     'inherited IRAs':`const [a,b]=state.people; const i1=defaultInheritedIra(); i1.balance=200000; i1.startYear=THIS_YEAR+3; a.inhIras=[i1]; const i2=defaultInheritedIra(); i2.kind='roth'; i2.balance=100000; i2.startYear=THIS_YEAR+1; i2.bene=true; b.inhIras=[i2];`,
+    // The next two carry Roth cash income (planned Roth distribution; with the inherited Roth withdraw as well). Added with the combined rothCash (projYearAccounts): the old code added the two terms one after the other,
+    // the new code adds their sum, so the original archive differs from this entry only in the last 1-3 bits of some floats (max relative 6e-16); every other entry here is bit-identical on both.
+    'Roth distribution':`const [a,b]=state.people; b.roth.dist.mode='steady';`,
+    'Roth distribution + inherited Roth':`const [a,b]=state.people; b.roth.dist.mode='pct'; b.roth.dist.pct=8; const x=defaultInheritedIra(); x.kind='roth'; x.balance=300000; x.dist.mode='pct'; x.dist.pct=10; b.inhIras=[x]; a.roth.enabled=true; a.roth.balance=400000; a.roth.dist.mode='steady';`,
     'single filer':`state.filingStatus='single';`,
     'IRA stretch heirs + passing ages':`state.passing[state.people[0].id]=80; state.passing[state.people[1].id]=92;`,
+    // Who holds a pre-tax IRA / Roth IRA after the owner's passing (acctHolderIn, compute/projection.js): the spouse, the heirs (IRA stretch) or nobody (the account ends).
+    'IRA + Roth inherited by spouse':`const [a,b]=state.people; state.passing[a.id]=75; state.passing[b.id]=92; a.ira.bene=true; a.ira.stretch=false; b.ira.bene=true; a.roth.enabled=true; a.roth.balance=150000; a.roth.bene=true; a.roth.dist.mode='pct'; a.roth.dist.pct=6; b.roth.bene=true; b.roth.dist.mode='steady';`,
+    'IRA + Roth inherited by spouse, spouse passes first':`const [a,b]=state.people; state.passing[a.id]=92; state.passing[b.id]=76; a.ira.bene=true; b.ira.bene=true; a.roth.enabled=true; a.roth.balance=150000; a.roth.bene=true; b.roth.bene=true;`,
+    'IRA + Roth stretch to heirs, no spouse':`const [a,b]=state.people; state.passing[a.id]=78; state.passing[b.id]=88; a.ira.bene=false; a.ira.stretch=true; b.ira.stretch=true; a.roth.enabled=true; a.roth.balance=150000; a.roth.stretch=true; b.roth.stretch=true;`,
+    'IRA + Roth end at the passing':`const [a,b]=state.people; state.passing[a.id]=78; state.passing[b.id]=88; a.ira.stretch=false; b.ira.stretch=false; a.roth.enabled=true; a.roth.balance=150000; a.roth.stretch=false; b.roth.stretch=false;`,
     'withdraw order':`state.withdrawOrder={enabled:true,steps:[]};`,
     'portfolio sell':`p1.sells=[{id:'s1',pct:8,years:2},{id:'s2',pct:20,years:6}]; p3.sells=[{id:'s3',pct:15,years:0}]; p2.sells=[{id:'s4',pct:10,years:1}];`,
     'high inflation':`state.inflation=0.06;`,

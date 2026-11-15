@@ -95,6 +95,10 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .item-body.open{display:grid;}
 .item-body .full{grid-column:1/-1;}
 .item-body .field label{font-size:11px;text-transform:none;letter-spacing:0;}
+/* check box row (checkLabel / checkField in js/input/controls.js); the selectors out-rank .field label and .item-body .field label */
+label.chk-row,.field label.chk-row,.item-body .field label.chk-row{display:flex;align-items:center;gap:7px;cursor:pointer;font-size:12px;font-weight:400;line-height:1.4;text-transform:none;letter-spacing:normal;}
+label.chk-row input[type=checkbox]{flex:0 0 auto;}
+label.chk-row.chk-top{margin-top:8px;}
 .item-note{grid-column:1/-1;font-size:10.5px;color:var(--text-faint);line-height:1.5;}
 /* Brokerage portfolio and rental cards sit two levels deep (married two-col layout > item-body > portfolio
    card), so a rigid 1fr/1fr grid squeezed every field to ~50px and clipped inputs/labels.

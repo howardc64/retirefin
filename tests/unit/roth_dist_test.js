@@ -131,5 +131,25 @@ I = inhFresh({mode: 'pct', pct: 20, startMode: 'now', start: 0});
 nz = I.filter(r => r.w > 0);
 ok(nz.length === 10 && near(nz[0].w, 60000, 0.01) && nz[9].k === kArr && near(nz[9].bal, 0, 0.01), 'inherited Roth, 20%: 20% of the balance a year from year 1, year 10 takes the rest');
 
+
+// inherited Roth IRA with a custom start age: steady payments begin when the holder reaches it and still end at the year-10 deadline
+{
+  const age0 = J('Math.floor(currentAge(state.people[0]))');
+  I = inhFresh({mode: 'steady', pct: 4, startMode: 'custom', start: age0 + 5});
+  nz = I.filter(r => r.w > 0);
+  ok(nz.length >= 2 && nz.length < 10 && nz.every(r => near(r.w, nz[0].w, 0.01)) && nz[nz.length - 1].k === kArr && near(nz[nz.length - 1].bal, 0, 0.01) && near(nz.reduce((a, r) => a + r.w, 0), 300000, 0.01),
+    'inherited Roth, steady from a custom age: fewer, larger equal payments that still empty it at the deadline (' + nz.length + ' payments of $' + Math.round(nz[0] && nz[0].w) + ')');
+  I = inhFresh({mode: 'pct', pct: 10, startMode: 'custom', start: age0 + 5});
+  nz = I.filter(r => r.w > 0);
+  ok(nz.length >= 2 && nz[nz.length - 1].k === kArr && near(nz[nz.length - 1].bal, 0, 0.01) && near(nz[0].w, 30000, 0.01), 'inherited Roth, 10% from a custom age: 10% of the balance from that age, year 10 takes the rest');
+}
+// an inherited item saved before the setting (no `dist`) behaves as None
+{
+  loadPlan(ctx, plan);
+  S(`state.people.forEach(p=>{ p.inhIras=[]; }); const x=defaultInheritedIra(); x.kind='roth'; x.balance=300000; x.startYear=THIS_YEAR+1; x.growth=defaultChange('inflation',0); delete x.dist; state.people[0].inhIras=[x];`);
+  const old = JSON.parse(J(`JSON.stringify(computeProjection().rows.map(r=>r.inhRothWd))`)).filter(w => w > 0);
+  ok(old.length === 1 && near(old[0], 300000, 0.01), 'inherited Roth saved without dist: everything in year 10 (None)');
+}
+
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');
 process.exit(fails ? 1 : 0);

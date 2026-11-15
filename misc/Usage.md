@@ -545,7 +545,7 @@ The **Distribution** setting on the Roth IRA / 401(k) card takes planned money o
 - It runs while the household holds the account: the owner's lifetime, or the surviving spouse's when **Inherited by spouse** is ticked. It stops when the account ends, and it is not taken during the IRA-stretch years.
 - It appears in the Annual Household Income chart as the **Roth IRA distribution (planned; tax-exempt, untaxed)** band, in the Roth sheet and main sheet of the Excel export, and in the chat snapshot (`roth_dist`). It is not in AGI, MAGI or Taxable income because it is untaxed.
 - The 59½ and 5-year rules are not modeled: every Roth distribution is treated as qualified.
-- **Inherited Roth IRAs** (Inheritance card) have the same Distribution setting (None, 10-year complete steady, Annual withdraw %), starting the year after the account arrives. The 10-year deadline never moves: with **None** the whole balance is still taken in year 10; *steady* pays 10 level yearly amounts (years 1-10); *%* pays that share each year and year 10 takes the rest.
+- **Inherited Roth IRAs** (Inheritance card) have the same Distribution setting (None, 10-year complete steady, Annual withdraw %), starting the year after the account arrives, or at a custom age of its holder (**Distribution start**: *When inherited* / *Custom age*). The 10-year deadline never moves: with **None** the whole balance is still taken in year 10; *steady* pays 10 level yearly amounts (years 1-10); *%* pays that share each year and year 10 takes the rest.
 
 ## Annual withdraw and Roth conversions
 

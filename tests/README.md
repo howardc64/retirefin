@@ -22,9 +22,13 @@ Random IDs are seeded, so two runs on the same code are byte-identical.
 ## Usage
 
 ```
+node tests/run_all.js            # every Node suite (snapshot, golden, unit, charts, mc, llm, market, chat, scenarios), one line each; exit 1 on a failure
+node tests/run_all.js --only=unit/ --verbose   # a subset (name contains the text); --list shows the suites
 node tests/check.js            # snapshot the current code and compare with tests/baseline.json
 node tests/check.js --update   # accept the current output as the new baseline
 ```
+
+`run_all.js` gives each suite its environment (`PLANNER_ROOT`, `PLAN=Samples/Couple_Heir.json` for tests/mc, `HEIR` / `DONOR` for mc_inherit_test). Two suites are listed as *known* failing (`mc/mc_ui_test.js`, `llm/jobs_test.js`; same on the original archive): reported, not counted as failures. Browser (playwright) and LibreOffice suites are not run by it. The snapshot freezes "today" to 2026-06-15 (like the golden test), so `baseline.json` does not drift with the date.
 
 Exit code `0` = identical, `1` = differences (listed), `2` = could not run.
 
@@ -67,7 +71,7 @@ For an end-to-end check, write the workbook with the real SheetJS (`npm i xlsx`)
 
 `tests/chart_big_test.js` checks the Enlarge-a-chart layout model in 3×N (`node tests/chart_big_test.js`, no browser): 2×2 footprint, displaced charts, refusing overlapping blocks, drag clamping, row compaction, 2×N round trip, and that save → load keeps the flag. CSS sizing is not covered (check it in a browser).
 
-`tests/projection_golden_test.js` hashes the output of 77 projections (sample plans and variants) against `tests/projection_golden.json` and fails on any difference; run it (`PLANNER_ROOT=. node tests/projection_golden_test.js`) after any change to `projection.js`. Regenerate the file only for an intended change in results. The test freezes "today" (15 June 2026): the engine ages people in whole months, so without that every projection changed from month to month and the golden file could only match in the month it was made.
+`tests/projection_golden_test.js` hashes the output of 84 projections (sample plans and variants) against `tests/projection_golden.json` and fails on any difference; run it (`PLANNER_ROOT=. node tests/projection_golden_test.js`) after any change to the projection engine (`compute/projection*.js`). Regenerate the file only for an intended change in results. The test freezes "today" (15 June 2026): the engine ages people in whole months, so without that every projection changed from month to month and the golden file could only match in the month it was made.
 
 `tests/unit/rmd_niit_test.js` (RMD start age, NIIT on rentals and property sales) and `tests/unit/ca_credit_phaseout_test.js` (California exemption-credit phase-out) need only Node: `node tests/unit/<file>`.
 

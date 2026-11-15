@@ -153,6 +153,23 @@ function defaultRental(n) {
     niitStatus: 'passive'
   });
 }
+// The "Annual withdraw" fields shared by the Pre-tax IRA card and the inherited pre-tax IRAs (conv = $/yr in today's $; see the `ira` comment below for the rest). `startMode` is where
+// the two differ ('rmd' = the IRA's Start / RMD age, 'now' = when inherited), and `toRoth` (true on the Pre-tax IRA card, false for an inherited IRA, which cannot be converted).
+// Same key order as before, so saved plans and their JSON are unchanged. The inputs for them are drawn by acctAnnualWithdrawField / acctWithdrawStartField (input/accountFields.js).
+function defaultAnnualWithdraw(startMode, toRoth) {
+  return {
+    conv: 0,
+    convToRoth: toRoth,
+    convMode: 'fixed',
+    convIrmaaPct: 40,
+    convOrdPct: 32,
+    convStartMode: startMode,
+    convStart: 0,
+    convStartBracket: 24,
+    convStartItemized: 35000
+  };
+}
+
 // Planned distribution from a Roth IRA / 401(k) (Roth IRA card, "Distribution"). See projRothSims in compute/projection.js for the rules.
 function defaultRothDist() {
   return {mode: 'none', pct: 4, startMode: 'now', start: 0};
@@ -182,15 +199,7 @@ function defaultInheritedIra() {
     rmdStarted: true,
     aum: false,
     bene: false,
-    conv: 0,
-    convToRoth: false,
-    convMode: 'fixed',
-    convIrmaaPct: 40,
-    convOrdPct: 32,
-    convStartMode: 'now',
-    convStart: 0,
-    convStartBracket: 24,
-    convStartItemized: 35000,
+    ...defaultAnnualWithdraw('now', false),
     dist: defaultRothDist(), // Roth only: the planned distribution (mode 'none' | 'steady' | 'pct' + pct; startMode/start are not used: it begins the year after arrival), see defaultRothDist
     inh: null
   };
@@ -244,15 +253,7 @@ function defaultPerson(idx) {
       growth: defaultChange('offset', 3),
       ar: defaultAgeRange('rmd', 0, 'passing', 0),
       bene: false,
-      conv: 0,
-      convToRoth: true,
-      convMode: 'fixed',
-      convIrmaaPct: 40,
-      convOrdPct: 32,
-      convStartMode: 'rmd',
-      convStart: 0,
-      convStartBracket: 24,
-      convStartItemized: 35000,
+      ...defaultAnnualWithdraw('rmd', true),
       stretch: false,
       aum: false
     }, // aum: the balance counts toward the AUM fee base (like a portfolio's AUM box). conv* = the ANNUAL WITHDRAW from this pre-tax IRA (formerly "annual Roth conversion"); convToRoth: true (default) = the withdraw is a Roth conversion (goes into the Roth IRA), false = an ordinary withdrawal (taxed, spendable cash). convMode: 'fixed' ($/yr, today's $ = conv) or 'bracket' (convert as much as fits BELOW the IRMAA bracket and the ordinary bracket chosen with the sliders; stops in CONV_*_STOPS, null = no limit); convStartMode: 'rmd' (conversions begin at the IRA's Start / RMD age), 'now', 'custom' (uses convStart), or a trigger that starts conversions the first year it is met and keeps them going: 'bracket' (taxable ordinary income before any conversion is below the convStartBracket % bracket), 'itemized' (itemized deductions before any conversion exceed convStartItemized, today's $) or 'ltc' (the first LTC start)
