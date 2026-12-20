@@ -409,6 +409,22 @@ function onAnnuitySelect(path, val) {
   recompute();
   saveDebounced();
 }
+// Check boxes / menus of the Annuity card that change which fields are shown: store the value, redraw the cards.
+function onAnnuityToggle(path, checked) {
+  setPath(path, !!checked);
+  renderIncomeForms();
+  recompute();
+  saveDebounced();
+}
+function onAnnuityBool(path, val) {
+  onAnnuityToggle(path, val === "true");
+}
+function onAnnuityNumSelect(path, val) {
+  setPath(path, +val);
+  renderIncomeForms();
+  recompute();
+  saveDebounced();
+}
 // Real estate cards: cost basis in $ (blank = null = no unrealized gain), live-updating card title, add / remove.
 function onRealEstateBasis(pid, ri, val) {
   setPath(

@@ -115,7 +115,7 @@ function reBasisEntered(r) {
 // Annuity (per person, any number): `value` = current account value (today's $), `premium` = cost basis / premium paid ($, blank = value,
 // i.e. no gain), `growth` = credited rate, NET of all fees (an annual-change spec), `ar` = payout Start–End age,
 // `payoutMode` ('fixed' = fixed nominal $ `payout`, no inflation/COLA | 'pct' = `payoutPct` % of the account value each year),
-// `tax` = payout tax treatment ('taxable' | 'lifo' | 'exclusion' | 'exempt'; see compute/projection.js simulateAnnuity) with `exemptPct` for 'exempt',
+// `tax` = payout tax treatment ('taxable' | 'lifo' | 'exclusion' | 'exempt'; see compute/annuitySim.js simulateAnnuity) with `exemptPct` for 'exempt',
 // `pb` = passing (death) benefit ('fixed' = fixed nominal $ `pbFixed` | 'initial' = initial account value, nominal | 'value' = account value at passing)
 // and `bene` (contract continues to the surviving spouse).
 function defaultAnnuity(n) {
@@ -135,7 +135,23 @@ function defaultAnnuity(n) {
     exemptPct: 100,
     pb: 'value',
     pbFixed: 0,
-    bene: false
+    bene: false,
+    // Contract type (docs/ANNUITY_DESIGN.md): 'custom' (everything above, as always) | 'spia' / 'dia' (income annuity: premium → payout for life or a term; terms in `inc`) | 'myga' (fixed deferred: `growth` for `acc.guaranteeYears`, then `acc.renew`).
+    type: 'custom',
+    marketLinked: false, // custom only: the account value follows the market scenario (stress test, market path, Monte Carlo) like any portfolio
+    funding: 'aftertax', // non-custom types: 'aftertax' | 'ira' | 'roth' → the payout tax treatment (unless `taxOverride`: then the `tax` menu above is used)
+    taxOverride: false,
+    inc: {
+      amount: 0, // annual payout at the FIRST payment, quoted nominal $
+      esc: defaultChange('fixed', 0), // payout change after the first payment: fixed = level, inflation = CPI-linked, custom = x % a year
+      lifeContingent: true, // false = term certain: pays `certainYears` payments then stops
+      jointAnnuitant: false, // married only: the spouse is the joint annuitant
+      survivorPct: 100, // % of the payout that continues to the survivor of a joint-life contract
+      certainYears: 0, // payments guaranteed to the heirs if the annuitant(s) pass sooner (the term when not life contingent)
+      refund: 'none', // 'none' | 'cash' | 'installment': unpaid premium goes to the heirs
+      commuteRate: 3 // % used to turn remaining certain payments into the lump sum paid to the heirs
+    },
+    acc: {guaranteeYears: 5, renew: defaultChange('custom', 3)}
   };
 }
 // One rental property: `amount` = TAXABLE (net, after depreciation) rental income, today's $; `depreciation` = annual non-cash

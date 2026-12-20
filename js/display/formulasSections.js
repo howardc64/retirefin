@@ -118,6 +118,17 @@ ${fpEq(
   `V<sub>next</sub> = ( V − Payout ) × ( 1 + real credited growth )`
 )}
 ${fpWhere("Payouts stop when the account is empty. The fixed amount is not adjusted for inflation, so in today's dollars it shrinks each year.")}
+<p><strong>Contract types.</strong> <em>Custom</em> is the account-value contract above; with <em>Market-linked</em> its real growth is the market scenario&#39;s return for the year (stress test, saved market path or Monte Carlo) instead of the constant credited rate. <em>MYGA</em> credits the guaranteed rate for the years left in the guarantee, then the renewal rate. <em>SPIA / DIA</em> have no account: from the first payment the nominal payout is</p>
+${fpEq(
+  `Payout<sub>j</sub> = quoted payout × escalator<sub>j</sub> × survivor factor`,
+  `Today&#39;s $ = ${fpFr('Payout<sub>j</sub>', '( 1 + inflation )<sup>k</sup>')}`
+)}
+${fpPw('escalator<sub>j</sub>', [
+  ['1', 'level payout'],
+  ['( 1 + x )<sup>j</sup>', 'x % a year'],
+  [fpFr('price level', 'price level at the first payment'), 'CPI-linked']
+])}
+${fpWhere("The payout continues for as long as an annuitant lives, even though no account value backs it. A joint-life contract pays the survivor % after the first death and ends with the second; a term-certain contract stops after its term. For heirs: the larger of the unpaid premium (cash / installment refund) and the remaining certain payments discounted at the heirs' lump-sum rate. Funded with after-tax money, the tax-free part of each payout follows the exclusion ratio below; with IRA money everything is taxable; with a Roth nothing is.")}
 <p><strong>Tax treatment of each payout</strong> (premium = the premium / cost basis entered, blank = account value; bookkeeping is done in nominal dollars and converted back):</p>
 ${fpEq(
   `Qualified: Taxable = Payout`,

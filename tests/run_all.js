@@ -3,7 +3,7 @@
 // Runs each suite in its own process with the environment it needs (PLANNER_ROOT, PLAN, HEIR / DONOR), prints one line per suite and a summary, and exits 1 if any suite that is
 // expected to pass fails (or 0 when all do). `known` suites are failing now for a reason that is not understood / fixed yet: they are reported, they do not fail the run, and
 // when one starts passing the runner says so (remove it from the list then).
-// Not run here (they need more than Node): tests/scenarios/e2e_browser.js, tests/stock/e2e_browser.js and tests/chat/e2e_browser.js (playwright + Chromium), tests/xlsx_e2e (LibreOffice), see tests/README.md.
+// Not run here (they need more than Node): tests/scenarios/e2e_browser.js, tests/stock/e2e_browser.js, tests/annuity/e2e_browser.js and tests/chat/e2e_browser.js (playwright + Chromium), tests/xlsx_e2e (LibreOffice), see tests/README.md.
 const { spawnSync } = require("child_process"),
   path = require("path"),
   fs = require("fs");

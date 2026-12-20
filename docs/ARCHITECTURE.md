@@ -122,18 +122,23 @@ css/
 tests/
   check.js  snapshot.js  compare.js  baseline.json  README.md   (Node regression harness; not loaded by the app)
   chart_big_test.js   (enlarged-chart layout model: footprint, displacement, row compaction, 2×N round trip, save/load)
+  run_all.js  projection_golden_test.js  projection_golden.json  inplace_update_test.js   (`node tests/run_all.js` runs every Node suite; 84 golden projection hashes, §4.6)
+  unit/         annuity_types_test.js  payroll_ny_stock_test.js  roth_cash_test.js  roth_dist_test.js  rmd_niit_test.js  ca_credit_phaseout_test.js   (single calculation rules: annuity contract types §5.4a, payroll / NY tax / stock options §4.3 and §4.5a, Roth, RMD, NIIT, CA credit)
+  annuity/ stock/  e2e_browser.js   (the Annuity and Stock options cards in Chromium; need playwright, not run by run_all.js)
+  scenarios/    scenario_store_test.js  scenario_tools_test.js  chart_scale_test.js  e2e_browser.js   (master scenario list and its tools; docs/SCENARIO_STORE_DESIGN.md)
+  charts/       stack_zero_test.js  tween_test.js  theme_test.js   (stacked-chart zero rule, glide between datasets, light / dark theme)
   market/       market_test.js  market_ui_test.js   (market path model, tool API, MCP shapes; chat tool → D view → Stress card, §13)
   llm/          runs_test.js  llm_ui_test.js  jobs_test.js  mcp_test.js  bridge_test.js  bridge_mcp_test.js  bridge_ui_test.js  openai_test.js  wsclient.js   (LLM integration, §13.5–13.7)
   mc/           mc_harness.js  mc_test.js  mc_inherit_test.js  mc_replay_test.js  mc_ui_test.js  mc_runplan.js  mc_sweep.js  mc_infl_cmp.js  stress_test.js  stress_mc_test.js  guardrail_test.js  guardrail_ui_test.js  panic_test.js  medshock_test.js  medshock_ui_test.js  xlsx_trial_test.js  xlsx_guardrail_test.js   (Monte Carlo tests, §10; stress tests, §11; guardrails §4.6a; panic §10.6; medical shock §4.6b)
   xlsx_e2e/     write_workbook.js  compare_recalc.py  README.md   (Excel export recalculated in LibreOffice, §6.11)
-docs/           ARCHITECTURE.md  (this file)  MONTE_CARLO.md  (what the Monte Carlo add-on changed, how it works, how to test it)  LLM_INTEGRATION_DESIGN.md  + design spec and slide decks
+docs/           ARCHITECTURE.md  (this file)  MONTE_CARLO.md  (what the Monte Carlo add-on changed, how it works, how to test it)  LLM_INTEGRATION_DESIGN.md  SCENARIO_STORE_DESIGN.md  ANNUITY_DESIGN.md  (annuity contract types; phase 1 built, §5.4a)  ChangeLog_archive.md  (change-log entries 1–323)  + design spec and slide decks
 js/
   core/         constants.js  helpers.js  markdown.js  planSlots.js  defaults.js  state.js  persistence.js
-  compute/      socialSecurityCalc.js  rmd.js  tax.js  dates.js  ageRange.js
-                projectionCore.js  projectionSims.js  projectionYear.js  projectionTax.js  projectionClose.js  projection.js  whatIf.js  donorTraj.js  monteCarlo.js  stressTest.js  marketScenario.js  scenarioSpec.js  scenarioApi.js  runRegistry.js
+  compute/      socialSecurityCalc.js  rmd.js  tax.js  dates.js  stockOptions.js  ageRange.js
+                projectionCore.js  projectionSims.js  annuitySim.js  projectionYear.js  projectionTax.js  projectionClose.js  projection.js  whatIf.js  donorTraj.js  monteCarlo.js  stressTest.js  marketScenario.js  scenarioSpec.js  scenarioApi.js  runRegistry.js
   input/        controls.js  household.js  assumptions.js  loadMenu.js
-                wage.js  socialSecurity.js  pension.js  rental.js
-                brokerage.js  realEstate.js  accountFields.js  ira.js  roth.js  inheritance.js  liveLink.js  incomeForms.js
+                wage.js  stock.js  socialSecurity.js  pension.js  rental.js
+                brokerage.js  realEstate.js  annuity.js  accountFields.js  ira.js  roth.js  inheritance.js  liveLink.js  incomeForms.js
   display/      trialView.js  chartHelpers.js  chartPanels.js  chartInfo.js  overlayPlugin.js
                 ssChart.js  incomeChart.js  tssChart.js  taxChart.js  expenseChart.js  assetChart.js  iraLtcgChart.js  inhIncomeChart.js  inflationChart.js  marketChart.js  footer.js  print.js
                 formulasPage.js  formulasCss.js  formulasSections.js  mdPage.js  excelWorkbook.js  excelTaxSheet.js  excelInputsSheet.js  excelAccountSheets.js  excelMainSheet.js  excelExport.js  scenarios.js  userNotes.js  chatTools.js  chatCharts.js  chatSnapshot.js  chatProviders.js  chat.js  llmPanel.js  llmBridge.js  scenarioView.js  mcPanel.js  stressPanel.js  cardStack.js  llmPanel.js  llmBridge.js
@@ -214,7 +219,8 @@ Person = {
   id: 'p1' | 'p2',
   name: string,
   birthYear: number, birthMonth: 1-12,
-  wage:    { enabled, hidden, amount, ar: AgeRange, change: Change },
+  wage:    { enabled, hidden, amount /* GROSS wage, today's $ */, pretax /* pre-tax IRA/401(k) contribution out of it */, roth /* Roth IRA/401(k) contribution, after-tax */, ar: AgeRange, change: Change },
+  stock:   { enabled, hidden, grants: [ { id, name, type: 'rsu'|'sar', shares, grantPrice, marketPrice, marketFuture, vestQ, vestY, vestIv: [{p,n,r}], excSame, excQ, excY, excIv: [{p,n}], wage, showAll } ] },   // Stock options card (§5.4d); older grants are migrated by `migrateStockGrant`
   ss:      { enabled, hidden, pia, fra, started: boolean, claimAge },
   pension: { enabled, hidden, amount, ar: AgeRange, change: Change, bene: boolean },
   rentals: [ { id, enabled, hidden, name, amount /* TAXABLE (net of depreciation) rental income, today's $ */, depreciation: number /* annual non-cash depreciation, today's $; fixed nominal, so it shrinks by inflation */, ar: AgeRange, change: Change, bene: boolean } ],   // any number per person (Add/Remove); older saves' single `rental` object becomes rentals[0] in hydrateState (only if it was enabled or had an amount/depreciation)
@@ -344,6 +350,8 @@ Nothing in this part touches the DOM. Every function here is a pure function of 
 | `qualTaxTiers(ordTI, qualIncome, qBrackets)` | Same as above but returns the per-tier dollar amounts (0%/15%/20% bands), for the tax chart's stacked segments |
 | `computeTaxableSS(nonSS, totalSS, filing, f)` | Provisional-income formula → taxable SS dollar amount. `f` deflates the un-indexed $25k/$32k/$34k/$44k thresholds since everything else here is in today's $ |
 | `computeSSTAndMarginal(...)` | **SST** = the incremental tax caused by taxable SS (actual total tax minus a hypothetical with no SS taxed) — not the taxable-SS dollar amount itself. **marginalRate** = true marginal rate on the next dollar of ordinary income, via a $100 numerical derivative — this is what captures the "torpedo effect" (an extra dollar pushing more SS into taxability, taxed on top of itself) |
+| `computePayrollTax(base, filing, f, st)` | Employee-side payroll tax on each living person's payroll wage (`base` = gross wage − pre-tax IRA/401(k) contribution + stock-option gains counted as wage): Social Security 6.2% to the wage base (indexed, flat in today's $), Medicare 1.45%, Additional Medicare 0.9% over $250k MFJ / $200k single (household total, shared pro rata; un-indexed, so deflated by `f`), FUTA 0.6% of the first $7,000 (deflated), and when State income tax is on, CA SDI 1.3% or WA PFML (1.13% × 71.43% to the SS base) + WA Cares 0.58% (skipped when `st.waLtcExempt`). Returns `{ss, med, fica, addlMedicare, futa, caSdi, waPfml, waCares, stateTotal, total, byPerson}`. Constants: `PAYROLL_*`, `FUTA_*`, `CA_SDI_RATE`, `WA_*` in `constants.js` |
+| `computeStateTax(code, p)` / `nyTax(ti, nyagi, married)` | State income tax for `'CA'`, `'WA'`, `'NY'`, `'NYC'`. NY / NYC: NY AGI = federal AGI − taxable SS − the $20,000 pension / annuity exclusion (`nyPensionExclusion`, `projectionTax.js`); deduction = larger of the NY standard deduction and the medical itemized deduction; tax from the NY schedule plus the high-income recapture (`nyTax`); NYC adds its resident rates on the same taxable income. NY does not index, so amounts are taxed in nominal dollars (scaled by 1/`f`, then back). Constants `NY_*`, `NYC_ORD_*` in `constants.js` |
 | `computeNIIT(nii, magi, filing, f, futureTax, year)` | 3.8% of lesser of net investment income or MAGI-over-threshold. If `futureTax.enabled` and `year >= futureTax.niitStartYear`, uses the configured today's-$ threshold instead of the statutory (deflated) one |
 
 **Design note:** foreign tax credit (from brokerage portfolios) is *not* computed here — it's computed
@@ -356,6 +364,15 @@ Total Tax there, not folded into any of these functions.
 | `currentAge(person)` | From `birthYear`/`birthMonth` and `THIS_YEAR`/`THIS_MONTH` |
 | `olderPersonIndex()` | Which person is P0 — married households only; anchors every chart's X axis |
 
+### 4.4a `stockOptions.js`
+Pure functions behind the Stock options card (loaded after `dates.js`; used by `projectionYear.js`, the Excel export and the Formulas page).
+
+| Export | Rule |
+|---|---|
+| `stockVests(g)` / `stockSchedule(g, today)` | The vest dates and amounts of a grant (start quarter + intervals `{p, n, r}`: n vests, one every p quarters, each r % of the grant, the first p quarters after the start; each dated the last day of its quarter) and the exercises (the same start + intervals, or `excSame`: each vest exercised in its own quarter). An exercise delivers every share vested and not yet exercised |
+| `stockReleasesByRow(person, today)` | The exercises per projection row; those dated before today are skipped |
+| `stockGain(rel, cpi)` / `stockBasis(rel, cpi)` | Value of an exercise in today's $: RSU = shares × market price, SAR = shares × max(0, market − grant price). The market price is flat in today's $, or flat in nominal $ when `marketFuture` (÷ price level); the grant price is a fixed nominal amount. An RSU's basis is shares × grant price (capped at the value). `projectionYear.js` counts a gain flagged `wage` as wage (ordinary income + payroll tax); otherwise it is a long-term capital gain of value − basis |
+
 ### 4.5 `ageRange.js`
 | Export | Rule |
 |---|---|
@@ -363,7 +380,7 @@ Total Tax there, not folded into any of these functions.
 
 ### 4.6 `projection.js`
 
-**Files.** The projection engine is split over six scripts, loaded in this order (all `data-engine="base"` in `index.html`; plain global scripts, so functions and top-level `let` / `const` are shared): `projectionCore.js` (growth helpers, `MC_HOOK` / `MC_INFL` / `withEngineHooks`, constants), `projectionSims.js` (Social Security, IRA / Roth / inherited-IRA / annuity simulators, portfolio state, withdraw order), `projectionYear.js` (`projYearAccounts` … `projYearPropertySales`), `projectionTax.js` (`projYearSolveTax`), `projectionClose.js` (`projYearTaxResult` … `projYearRow`) and `projection.js` (`projStretch`, `computeProjection()`, age-axis names). Other docs and comments that say `projection.js` mean this group; `grep` for the function name to find the file.
+**Files.** The projection engine is split over seven scripts, loaded in this order (all `data-engine="base"` in `index.html`; plain global scripts, so functions and top-level `let` / `const` are shared): `projectionCore.js` (growth helpers, `MC_HOOK` / `MC_INFL` / `withEngineHooks`, constants), `projectionSims.js` (Social Security, IRA / Roth / inherited-IRA simulators, portfolio state, withdraw order), `annuitySim.js` (`projAnnuities`, `simulateAnnuity`, `annuityTaxTreatment`: every annuity contract simulated up front, §5.4a), `projectionYear.js` (`projYearAccounts` … `projYearPropertySales`), `projectionTax.js` (`projYearSolveTax`), `projectionClose.js` (`projYearTaxResult` … `projYearRow`) and `projection.js` (`projStretch`, `computeProjection()`, age-axis names). Other docs and comments that say `projection.js` mean this group; `grep` for the function name to find the file.
 **Purpose:** the core year-by-year model. `computeProjection()` takes no arguments (reads `state`
 directly) and returns `{ rows, stretch, people, idxP0, married }` (`stretch`: the 10 post-passing legacy years — non-IDGT brokerage and stretch-flagged IRAs — see §6.7). **This is the contract every Display file
 consumes — nothing in `js/display/` should recompute anything listed in the row schema below.**
@@ -553,7 +570,10 @@ The IRMAA surcharge uses the MAGI (AGI + tax-exempt income) from two years earli
 |---|---|
 | `k`, `age0`, `ages`, `alive` | Year index, P0's age this row, each person's age, each person's alive flag |
 | `filing` | `'married'` or `'single'` for this year |
-| `wageByPerson`, `wageTotal` | Wage income |
+| `wageByPerson`, `wageTotal` | Wage income paid in cash: gross wage − pre-tax contribution + stock-option wage gains (it is the whole income-tax wage) |
+| `grossWageTotal`, `pretaxContribTotal`, `rothContribTotal` | The gross wage, the pre-tax IRA/401(k) contribution out of it (added to the Pre-tax IRA/401(k) account) and the Roth IRA/401(k) contribution (an after-tax expense paid into the Roth account, `expRoth`) |
+| `wageTaxableTotal`, `stockWageByPerson`, `stockWageTotal` | The wage taxed as ordinary income (gross − pre-tax + stock-option wage gains; payroll tax does not reduce it), and the stock-option gains counted as wage (other grants are long-term capital gains) |
+| `payrollTax`, `payrollTaxByPerson`, `payrollBaseByPerson`, `payrollSS`, `payrollMedicare`, `payrollFica`, `payrollAddlMedicare`, `payrollFuta`, `payrollState`, `payrollCaSdi`, `payrollWaPfml`, `payrollWaCares` | Payroll tax from `computePayrollTax` and its parts. It is a household expense, `expPayroll` (part of `expTotal`), funded by the waterfall like any expense |
 | `ssByPerson`, `totalSS` | Social Security income |
 | `pension`, `pensionByPerson`, `rental`, `rentalByPerson` | Pension/rental income (rental = taxable amount) |
 | `rentalDep`, `rentalDepByPerson` | Rental depreciation: non-cash, in `cashIncome`, untaxed |
@@ -711,7 +731,9 @@ for the whole "Brokerage portfolio income" card.
 
 ### 5.4a `annuity.js` — Annuity card
 
-`buildAnnuityCard(pid,i,p,married)` renders one card per `person.annuities[]` entry (same Enable/Hide/Remove header as portfolios): name, `value`, optional `premium` (null = value), `growth` (annual-change spec, default custom 4% nominal, **net of fees**), `ar` (payout Start–End, default custom 67 → passing), `payoutMode` (`'fixed'` nominal $ `payout` | `'pct'` `payoutPct` of account value), `tax` (`'lifo'` default | `'exclusion'` | `'taxable'` | `'exempt'`, with `exemptPct`), `pb` passing benefit (`'value'` default | `'fixed'` with `pbFixed` | `'initial'`) and `bene`. Handlers (`addAnnuity`, `removeAnnuity`, `onAnnuityName`, `onAnnuityOptional`, `onAnnuitySelect`) live in `incomeForms.js`. The model is `simulateAnnuity` in `projection.js` (run once up front per annuity; independent of tax). Row outputs: `annuity` / `annuityTE` (+ `ByPerson`), `annuityBalance`, `annuitiesByPerson[i][ai]` = `{balance, payout, taxable, taxFree, taxableEmbedded, passing:{amount,taxable,taxFree,option}|null, nonQual, live}` (`passing` is set on the contract's last live year). `cashIncome` gets taxable + tax-exempt payouts; taxable goes into `nonSSOrdinary` (non-qualified also into NII); tax-exempt joins provisional income, MAGI and the IRMAA look-back. The passing benefit is informational (not household cash flow). The asset chart plots `balance` as an `'annuity'` series on the main chart, haircut by the ordinary-income withdraw cost on `taxableEmbedded`.
+`buildAnnuityCard(pid,i,p,married)` renders one card per `person.annuities[]` entry (same Enable/Hide/Remove header as portfolios): name, `value`, optional `premium` (null = value), `growth` (annual-change spec, default custom 4% nominal, **net of fees**), `ar` (payout Start–End, default custom 67 → passing), `payoutMode` (`'fixed'` nominal $ `payout` | `'pct'` `payoutPct` of account value), `tax` (`'lifo'` default | `'exclusion'` | `'taxable'` | `'exempt'`, with `exemptPct`), `pb` passing benefit (`'value'` default | `'fixed'` with `pbFixed` | `'initial'`) and `bene`. Handlers (`addAnnuity`, `removeAnnuity`, `onAnnuityName`, `onAnnuityOptional`, `onAnnuitySelect`, `onAnnuityToggle`, `onAnnuityBool`, `onAnnuityNumSelect`) live in `incomeForms.js`.
+
+**Contract types** (`docs/ANNUITY_DESIGN.md`, phase 1 built). `a.type` (missing = `'custom'`) picks which fields the card shows; switching never clears a value. `'custom'` is everything above, unchanged; with `marketLinked` its account value is an ordinary market asset (`gk(…, 'ann:<id>', k, growth)`, so stress tests, saved market paths and Monte Carlo shock it; the Market return chart labels the key). `'myga'` is the same account engine with `growth` for `acc.guaranteeYears`, then `acc.renew`. `'spia'` / `'dia'` are income annuities: no account value, `premium` is only the tax basis, and `inc` holds the terms: `amount` (first payment, quoted nominal $), `esc` (a Change spec counted from the first payment: fixed = level, inflation = CPI-linked, custom = x %), `lifeContingent` / `certainYears` (term certain, or years guaranteed to heirs), `jointAnnuitant` + `survivorPct`, `refund`, `commuteRate`. The payout continues for as long as an annuitant lives (`guaranteed` in the row), whatever an account would hold. Heirs get the larger of the unpaid premium (cash / installment refund) and the remaining certain payments commuted at `commuteRate`, as the passing benefit (a lump sum: an approximation). The tax treatment of the non-Custom types comes from `funding` (`annuityTaxTreatment`): after-tax → exclusion ratio (income) or LIFO (MYGA), `'ira'` → taxable, `'roth'` → exempt; `taxOverride` brings back the `tax` menu. The simulation is `simulateAnnuity` in `compute/annuitySim.js` (split out of `projectionSims.js`; same result row shape, plus `guaranteed` on income rows). It runs once up front per annuity (`projAnnuities` builds `annuityRun[person][index]`), independent of tax. Row outputs: `annuity` / `annuityTE` (+ `ByPerson`), `annuityBalance`, `annuitiesByPerson[i][ai]` = `{balance, payout, taxable, taxFree, taxableEmbedded, passing:{amount,taxable,taxFree,option}|null, nonQual, live}` (`passing` is set on the contract's last live year). `cashIncome` gets taxable + tax-exempt payouts; taxable goes into `nonSSOrdinary` (non-qualified also into NII); tax-exempt joins provisional income, MAGI and the IRMAA look-back. The passing benefit is informational (not household cash flow). The asset chart plots `balance` as an `'annuity'` series on the main chart, haircut by the ordinary-income withdraw cost on `taxableEmbedded`.
 
 ### 5.4b `inheritance.js`
 
@@ -740,6 +762,10 @@ Two tabs of the same page, each its own plan, linked through a `BroadcastChannel
 - **One-way guarantee.** A snapshot carries `chain` (the publisher's id plus its own live upstream ids); a scenario refuses a snapshot whose chain holds its own `liveId` (an A ← B ← A loop). B can itself publish to a third scenario (C), because every scenario can publish.
 - **UI.** Each source: its own row below the source title (`liveSourceHtml`, class `.live-src`; the status text wraps inside the card): status (`● Live from …` / `○ Waiting for …` / off), **Live** checkbox, **Link…** button. **Live bar** `#liveBar` (index.html, a row of its own under the top buttons, so it is always in the same place; `liveChip()` fills it): hidden without a live link, green while receiving / sending, amber while every source waits for its scenario. Becoming active runs a few pulses (`.attn`, ~6 s); every update sent or received flashes it (`liveFlash`); `prefers-reduced-motion` gets a static outline. The tab title gets a 🔗 prefix while connected (visible from the other tab) and the slot name.
 - **Not done.** B → A information (B's `%`) and a remote transport (WebSocket/WebRTC behind `liveSend`/`liveOnMessage`).
+
+### 5.4d `stock.js` — Stock options card
+
+`buildStockCard(pid, i, p, married)` renders `person.stock.grants[]` (any number; Add / Remove). Each grant is two rows of compact controls (`.stk-*` block in `css/styles.css`, widths from `--stk-w-*` variables): *Grant name* and *Type* (RSU / SAR); *Shares*, *Grant ($/share)*, *Market ($/share)* and *Market $ in* (Today's $ / Future $, `marketFuture`); a vest start (year, quarter) with its list of intervals `every [n] qtrs [n] vests [r] %`; an exercise start and intervals (or *Exercise on the vest schedule*, `excSame`); *gains count as wage*; and an optional complete schedule (`showAll`). Edits that only change numbers or text rewrite the summary and schedule in place (focus and scroll are kept: `stkEdit`, `stkUpdateText`); adding / removing an interval or changing the type redraws just that grant (`stkRerenderGrant`). The schedule and value rules are in `compute/stockOptions.js` (§4.4a). The editor has no separate window. Test: `tests/stock/e2e_browser.js` (layout and every handler, Chromium), `tests/unit/payroll_ny_stock_test.js`.
 
 ### 5.5 `incomeForms.js`
 
@@ -996,6 +1022,7 @@ formula described in §4 (including the Long Term Care expense, the living-expen
 Equations are set as centered **display equations**, one per line, like a math textbook (helpers `fpEq`, `fpFr`
 for stacked fractions, `fpPw` for piecewise definitions, `fpWhere` for a small "where …" caption); prose sentences
 introduce each equation but never carry the math inline.
+**Every division is a stacked fraction** (`fpFr(numerator, denominator)`): the page has no `÷` and no `a / b` division inside an equation (a `/` is kept only for "or" in prose and for unit-like labels). Fractions inside exponents and in running text are set smaller by `formulasCss.js`.
 
 **Rule — this file must never hardcode a number Compute already owns.** Every reference-data table
 on the page (`fpBracketTable`, `fpIrmaaTable`, `fpRmdTable`) is built at open-time directly from the
@@ -1176,7 +1203,7 @@ flowchart LR
   this list):
   `core/constants → core/helpers → core/markdown → compute/socialSecurityCalc → compute/rmd → compute/tax → core/planSlots → core/defaults →
   core/state → core/persistence → compute/dates → compute/stockOptions → compute/ageRange → compute/projectionCore → compute/projectionSims →
-  compute/projectionYear → compute/projectionTax → compute/projectionClose → compute/projection → compute/whatIf → compute/donorTraj →
+  compute/annuitySim → compute/projectionYear → compute/projectionTax → compute/projectionClose → compute/projection → compute/whatIf → compute/donorTraj →
   compute/monteCarlo → compute/stressTest → compute/marketScenario → compute/scenarioSpec → compute/scenarioApi → compute/runRegistry →
   compute/runJobs → scenarios/scenarioRecord → scenarios/scenarioStore → scenarios/scenarioSetProducer → scenarios/stressProducer →
   scenarios/monteCarloProducer → scenarios/marketProducer → scenarios/leverProducer → scenarios/jobsProducer → scenarios/scenarioTools →

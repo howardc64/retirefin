@@ -405,7 +405,7 @@ function xlsxAccountSheets(proj, inAddr, T) {
       out.push(sh);
     });
     (p.annuities || []).forEach((a, ai) => {
-      if (a.enabled === false || !(Number(a.value) > 0)) return;
+      if (!annuityActive(a)) return;
       out.push({
         type: 'annuity',
         name: xlsxSheetName(`${person} - ${(a.name && a.name.trim()) || 'Annuity ' + (ai + 1)} (annuity)`, used),

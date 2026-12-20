@@ -33,6 +33,14 @@ function marketAssetLabel(proj, key) {
     const p = proj.people.find(x => x.id === id);
     return (kind === 'ira' ? 'Pre-tax IRA' : 'Roth IRA') + (p ? who(p) : '');
   }
+  if (kind === 'ann') {
+    for (let i = 0; i < proj.people.length; i++) {
+      const L = proj.people[i].annuities || [];
+      const ai = L.findIndex(x => x.id === id);
+      if (ai >= 0) return ((L[ai].name && L[ai].name.trim()) || 'Annuity ' + (ai + 1)) + who(proj.people[i]);
+    }
+    return 'Annuity';
+  }
   if (kind === 'inh') {
     const m = /^([^:]*):(.*)$/.exec(id);
     const p = m && proj.people.find(x => x.id === m[1]);
