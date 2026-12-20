@@ -12542,6 +12542,11 @@
     3150
    ],
    "qdivT": 9450,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 9450,
    "qualTax": 1417.5,
    "qualTaxable": 9450,
@@ -12891,6 +12896,11 @@
     3382.193347
    ],
    "qdivT": 10146.580041,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 10146.580041,
    "qualTax": 1521.987006,
    "qualTaxable": 10146.580041,
@@ -13240,6 +13250,11 @@
     3621.002243
    ],
    "qdivT": 10863.006728,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 10863.006728,
    "qualTax": 1629.451009,
    "qualTaxable": 10863.006728,
@@ -13589,6 +13604,11 @@
     3870.570614
    ],
    "qdivT": 11611.711843,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 15952.041835,
    "qualTax": 0,
    "qualTaxable": 15952.041835,
@@ -13938,6 +13958,11 @@
     3803.831992
    ],
    "qdivT": 11411.495975,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 11411.495975,
    "qualTax": 0,
    "qualTaxable": 11411.495975,
@@ -14287,6 +14312,11 @@
     3908.276319
    ],
    "qdivT": 11724.828956,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 11724.828956,
    "qualTax": 0,
    "qualTaxable": 11724.828956,
@@ -14636,6 +14666,11 @@
     4014.942594
    ],
    "qdivT": 12044.827781,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 12044.827781,
    "qualTax": 0,
    "qualTaxable": 12044.827781,
@@ -14985,6 +15020,11 @@
     4124.213827
    ],
    "qdivT": 12372.64148,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 12372.64148,
    "qualTax": 0,
    "qualTaxable": 12372.64148,
@@ -15334,6 +15374,11 @@
     4236.32399
    ],
    "qdivT": 12708.971969,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 12708.971969,
    "qualTax": 0,
    "qualTaxable": 12708.971969,
@@ -15683,6 +15728,11 @@
     4351.344268
    ],
    "qdivT": 13054.032805,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 13054.032805,
    "qualTax": 0,
    "qualTaxable": 13054.032805,
@@ -16032,6 +16082,11 @@
     4469.347537
    ],
    "qdivT": 13408.04261,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 13408.04261,
    "qualTax": 0,
    "qualTaxable": 13408.04261,
@@ -16381,6 +16436,11 @@
     4590.408394
    ],
    "qdivT": 13771.225182,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 13771.225182,
    "qualTax": 0,
    "qualTaxable": 13771.225182,
@@ -16730,6 +16790,11 @@
     4714.6032
    ],
    "qdivT": 14143.809601,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 14143.809601,
    "qualTax": 2121.57144,
    "qualTaxable": 14143.809601,
@@ -17079,6 +17144,11 @@
     4990.148145
    ],
    "qdivT": 14970.444436,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 14970.444436,
    "qualTax": 2245.566665,
    "qualTaxable": 14970.444436,
@@ -17428,6 +17498,11 @@
     5278.272534
    ],
    "qdivT": 15834.817602,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 15834.817602,
    "qualTax": 2375.22264,
    "qualTaxable": 15834.817602,
@@ -17777,6 +17852,11 @@
     5578.834232
    ],
    "qdivT": 16736.502695,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 16736.502695,
    "qualTax": 2510.475404,
    "qualTaxable": 16736.502695,
@@ -18126,6 +18206,11 @@
     5892.960455
    ],
    "qdivT": 17678.881364,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 17678.881364,
    "qualTax": 2651.832205,
    "qualTaxable": 17678.881364,
@@ -18475,6 +18560,11 @@
     6221.186181
    ],
    "qdivT": 18663.558544,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 18663.558544,
    "qualTax": 2799.533782,
    "qualTaxable": 18663.558544,
@@ -18824,6 +18914,11 @@
     6564.062463
    ],
    "qdivT": 19692.187388,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 19692.187388,
    "qualTax": 2953.828108,
    "qualTaxable": 19692.187388,
@@ -19173,6 +19268,11 @@
     6921.320653
    ],
    "qdivT": 20763.961959,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 20763.961959,
    "qualTax": 3114.594294,
    "qualTaxable": 20763.961959,
@@ -19522,6 +19622,11 @@
     7294.329619
    ],
    "qdivT": 21882.988856,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 21882.988856,
    "qualTax": 3282.448328,
    "qualTaxable": 21882.988856,
@@ -19871,6 +19976,11 @@
     7682.731334
    ],
    "qdivT": 23048.194001,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 23048.194001,
    "qualTax": 3457.2291,
    "qualTaxable": 23048.194001,
@@ -20217,6 +20327,11 @@
     8088.035741
    ],
    "qdivT": 8088.035741,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 29260.282718,
    "qualTax": 2058.987563,
    "qualTaxable": 29260.282718,
@@ -20563,6 +20678,11 @@
     7962.384289
    ],
    "qdivT": 7962.384289,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 29791.081529,
    "qualTax": 2130.529791,
    "qualTaxable": 29791.081529,
@@ -20909,6 +21029,11 @@
     7831.169855
    ],
    "qdivT": 7831.169855,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 30301.632008,
    "qualTax": 2198.677149,
    "qualTaxable": 30301.632008,
@@ -21255,6 +21380,11 @@
     7694.215023
    ],
    "qdivT": 7694.215023,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 30792.965854,
    "qualTax": 2263.572987,
    "qualTaxable": 30792.965854,
@@ -21601,6 +21731,11 @@
     7551.334107
    ],
    "qdivT": 7551.334107,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 31266.087136,
    "qualTax": 2325.355977,
    "qualTaxable": 31266.087136,
@@ -21947,6 +22082,11 @@
     7402.332852
    ],
    "qdivT": 7402.332852,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 31721.97068,
    "qualTax": 2384.159857,
    "qualTaxable": 31721.97068,
@@ -22293,6 +22433,11 @@
     7247.00816
    ],
    "qdivT": 7247.00816,
+   "qlacByPerson": [
+    0,
+    0
+   ],
+   "qlacTotal": 0,
    "qualIncome": 32161.562572,
    "qualTax": 2440.113482,
    "qualTaxable": 32161.562572,

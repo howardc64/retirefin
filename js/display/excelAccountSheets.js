@@ -227,6 +227,9 @@ function xlsxIraRothSheet(proj, i, isRoth, inAddr, T) {
   const tail = stretchOn ? (proj.stretch || []).map(r => ({r, heirs: true})) : [];
   const items = main.concat(tail);
   const bal = x => (isRoth ? x.r.rothBalByPerson[i] || 0 : x.r.iraBalByPerson[i] || 0);
+  // QLAC premium that left this pre-tax IRA (a transfer to a QLAC, not income): a column only when there is one.
+  const qlac = x => (x.heirs || isRoth ? 0 : (x.r.qlacByPerson || [])[i] || 0);
+  const hasQlac = !isRoth && items.some(x => qlac(x) > 0);
   // A roll-forward formula is written only where it reproduces the app's balance (an account that ends at death, or other special rules, stay values).
   const predicted = items.map((x, idx) => {
     const prev = idx === 0 ? Number(acct.balance) || 0 : bal(items[idx - 1]);
@@ -236,12 +239,13 @@ function xlsxIraRothSheet(proj, i, isRoth, inAddr, T) {
       conv = (isRoth ? x.r.rothInByPerson[i] : ownConv(x.r, i)) || 0,
       ex = isRoth ? x.r.rothExpByPerson[i] || 0 : x.r.iraExpByPerson[i] || 0,
       dist = isRoth ? (x.r.rothDistByPerson || [])[i] || 0 : 0;
-    return isRoth ? Math.max(0, prev + conv - dist - ex) * (1 + gy) : Math.max(0, prev - rmd - conv - ex) * (1 + gy);
+    return isRoth ? Math.max(0, prev + conv - dist - ex) * (1 + gy) : Math.max(0, prev - rmd - qlac(x) - conv - ex) * (1 + gy);
   });
   const cols = [
     {key: 'year', head: 'Year', fmt: XLSX_YEAR, v: x => THIS_YEAR + x.r.k},
     {key: 'age', head: `${person} age`, fmt: XLSX_AGE, v: x => x.r.ages[i]},
     ...(isRoth ? [] : [{key: 'rmd', head: 'RMD', v: x => (x.heirs ? 0 : ownRmd(x.r, i))}]),
+    ...(hasQlac ? [{key: 'qlac', head: 'QLAC premium (moved to a QLAC, after the RMD; not income)', v: x => qlac(x)}] : []),
     {
       key: 'conv',
       head: isRoth ? 'Converted in from pre-tax IRA (withdraws marked as Roth conversion)' : 'Pre-tax IRA annual withdraw',
@@ -271,7 +275,9 @@ function xlsxIraRothSheet(proj, i, isRoth, inAddr, T) {
       key: 'bal',
       head: isRoth
         ? 'Roth IRA balance (EOY) = (prior EOY + converted in − planned distribution − sold) × (1 + growth)'
-        : 'Pre-tax IRA balance (EOY) = (prior EOY − RMD − annual withdraw − expense draw) × (1 + growth)',
+        : hasQlac
+          ? 'Pre-tax IRA balance (EOY) = (prior EOY − RMD − QLAC premium − annual withdraw − expense draw) × (1 + growth)'
+          : 'Pre-tax IRA balance (EOY) = (prior EOY − RMD − annual withdraw − expense draw) × (1 + growth)',
       kind: 'f',
       v: x => bal(x),
       f: (X, idx) => {
@@ -279,7 +285,7 @@ function xlsxIraRothSheet(proj, i, isRoth, inAddr, T) {
         const prev = idx === 0 ? '$B$3' : X('bal', -1);
         if (items[idx].heirs) return `${prev}*(1+$B$2)`;
         const gc = tg ? X('g') : '$B$2';
-        return isRoth ? `MAX(0,${prev}+${X('conv')}-${X('dist')}-${X('ex')})*(1+${gc})` : `MAX(0,${prev}-${X('rmd')}-${X('conv')}-${X('ex')})*(1+${gc})`;
+        return isRoth ? `MAX(0,${prev}+${X('conv')}-${X('dist')}-${X('ex')})*(1+${gc})` : `MAX(0,${prev}-${X('rmd')}${hasQlac ? '-' + X('qlac') : ''}-${X('conv')}-${X('ex')})*(1+${gc})`;
       }
     },
     {key: 'heirs', head: 'After last passing (heirs)', text: true, v: x => (x.heirs ? 'Yes' : '')}
@@ -315,9 +321,11 @@ function xlsxInheritedIraSheet(proj, i, ii, inAddr, T) {
     Number(x.balance) || 0
   );
   const wd = y => ent(y.r).wd || 0,
-    bal = y => ent(y.r).balance || 0;
+    bal = y => ent(y.r).balance || 0,
+    qlac = y => ent(y.r).qlac || 0; // QLAC premium that left this account (after the year's withdraw)
+  const hasQlac = items.some(y => qlac(y) > 0);
   const predicted = items.map(
-    (y, idx) => Math.max(0, (idx === 0 ? Number(x.balance) || 0 : bal(items[idx - 1])) - wd(y)) * (1 + (tg ? T.gVal(gKey, y.r.k) : g))
+    (y, idx) => Math.max(0, (idx === 0 ? Number(x.balance) || 0 : bal(items[idx - 1])) - wd(y) - qlac(y)) * (1 + (tg ? T.gVal(gKey, y.r.k) : g))
   );
   const cols = [
     {key: 'year', head: 'Year', fmt: XLSX_YEAR, v: y => THIS_YEAR + y.r.k},
@@ -327,6 +335,7 @@ function xlsxInheritedIraSheet(proj, i, ii, inAddr, T) {
       head: isRoth ? 'Withdraw (Roth: untaxed household cash)' : 'Withdraw (RMD / 10-year schedule; ordinary income)',
       v: y => wd(y)
     },
+    ...(hasQlac ? [{key: 'qlac', head: 'QLAC premium (moved to a QLAC, after the withdraw; not income)', v: y => qlac(y)}] : []),
     ...(tg
       ? [
           {
@@ -341,13 +350,13 @@ function xlsxInheritedIraSheet(proj, i, ii, inAddr, T) {
       : []),
     {
       key: 'bal',
-      head: 'Balance (EOY) = (prior EOY − withdraw) × (1 + growth)',
+      head: hasQlac ? 'Balance (EOY) = (prior EOY − withdraw − QLAC premium) × (1 + growth)' : 'Balance (EOY) = (prior EOY − withdraw) × (1 + growth)',
       kind: 'f',
       v: y => bal(y),
       f: (X, idx) => {
         if (Math.abs(predicted[idx] - bal(items[idx])) > 1) return null;
         const prev = idx === 0 ? '$B$3' : X('bal', -1);
-        return `MAX(0,${prev}-${X('wd')})*(1+${tg ? X('g') : '$B$2'})`;
+        return `MAX(0,${prev}-${X('wd')}${hasQlac ? '-' + X('qlac') : ''})*(1+${tg ? X('g') : '$B$2'})`;
       }
     }
   ];

@@ -128,7 +128,7 @@ function computeProjection() {
   const {inhSim} = projInheritedIras({inflation, people});
 
   // ── Annuities (per person, any number) ──
-  const {annuityRun} = projAnnuities({inflation, married, people, curAges, passAges, yearsToProject});
+  const {annuityRun, qlacStart, qlacUsed, qlacRoom} = projAnnuities({inflation, married, people, curAges, passAges, yearsToProject});
 
   // ── Pension / rental: always per-person ──
   const {personAgedItemActive} = projPersonAgedItemActive({inflation, married, people, curAges, passAges});
@@ -160,6 +160,9 @@ function computeProjection() {
   carry.gCutYears = 0;
   const c = {
     annuityRun,
+    qlacStart,
+    qlacUsed,
+    qlacRoom,
     curAges,
     G,
     idxP0,

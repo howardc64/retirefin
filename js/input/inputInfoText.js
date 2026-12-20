@@ -410,6 +410,19 @@ const II_FIELDS = [
     "n",
     "Non-cash depreciation. It is cash to the household but not taxed. Fixed in dollars, so it shrinks in today's dollars.",
   ],
+  // ── Annuity: QLAC
+  [/^Bought$/, "s", "When the QLAC is bought: now, or when the owner reaches an age. The premium leaves the account in the first year it is held, after that year's RMD."],
+  [/^Age when bought$/, "n", "Owner's age when the QLAC is bought (the first year the owner reaches it). Not at 85 or later."],
+  [
+    /^Premium \(today's/,
+    "n",
+    "Amount moved from the IRA into the QLAC, in today's dollars. Limited by the lifetime QLAC limit and by what the account holds; a smaller premium buys a proportionally smaller payout.",
+  ],
+  [
+    /^Premium paid from$/,
+    "s",
+    "The account the premium leaves: the owner's pre-tax IRA / 401(k) or one of the owner's inherited pre-tax IRAs. A non-spouse inherited IRA cannot actually buy a QLAC; that choice is for what-if use.",
+  ],
   // ── Annuity
   [
     /^Annuity name$/,

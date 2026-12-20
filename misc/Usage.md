@@ -406,6 +406,13 @@ Each contract has:
 - Tax-exempt payouts are never in AGI but count toward Social Security taxation and MAGI (IRMAA).
 - All payouts are household cash income that pays expenses.
 
+**QLAC (a DIA bought with IRA money)**
+- Choose the contract type **Qualifying longevity annuity (QLAC)**. It has the DIA's fields in the same places; the **premium** (today's dollars) is where the DIA's premium is, and *Premium paid from* (your pre-tax IRA / 401(k), or one of your inherited pre-tax IRAs) and *Bought* (now, or at an age) are where the DIA has *Funded with*. Each person's QLAC comes from that person's own accounts.
+- The premium leaves the account in the first year it is held, **after that year's RMD**, so it is not income and later RMDs (and Roth-conversion room) are smaller.
+- The premium is limited by the lifetime QLAC limit **per person**, so a couple can each buy one: $210,000 each in 2026 ($420,000 together), $220,000 each in 2027 ($440,000), then indexed with inflation in $10,000 steps. The limit of the purchase year applies to everything that person has paid so far. It is also limited to what the account holds; a smaller premium buys a proportionally smaller payout. Never bought at age 85 or later.
+- Set the contract's **Start** age to when payments begin (at the latest 85, a later age is treated as 85) and enter the payout the insurer quotes for that date. Payouts are fully taxable.
+- A non-spouse inherited IRA cannot actually buy a QLAC; the choice is there for what-if use.
+
 **Passing benefit (paid to heirs)**
 - Choices: *Fixed $* or *Initial account value* (both not adjusted for inflation), or *Account value at passing*.
 - It is paid when the contract ends (the owner's passing, or the spouse's if the contract continues).

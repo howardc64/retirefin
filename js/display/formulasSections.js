@@ -129,6 +129,13 @@ ${fpPw('escalator<sub>j</sub>', [
   [fpFr('price level', 'price level at the first payment'), 'CPI-linked']
 ])}
 ${fpWhere("The payout continues for as long as an annuitant lives, even though no account value backs it. A joint-life contract pays the survivor % after the first death and ends with the second; a term-certain contract stops after its term. For heirs: the larger of the unpaid premium (cash / installment refund) and the remaining certain payments discounted at the heirs' lump-sum rate. Funded with after-tax money, the tax-free part of each payout follows the exclusion ratio below; with IRA money everything is taxable; with a Roth nothing is.")}
+<p><strong>QLAC (a DIA bought later with pre-tax IRA money).</strong> A <em>Qualifying Longevity Annuity Contract</em> is bought in the first year its source account — the owner\'s pre-tax IRA / 401(k), or one of the owner\'s inherited pre-tax IRAs — is held and has a balance (at the chosen age, or now), and never at 85 or later. The year\'s RMD is taken first; the premium then leaves the account, before any conversion, withdraw or growth:</p>
+${fpEq(
+  `Premium = min( requested premium, QLAC limit that year − QLAC premiums already paid by this person, account balance after the RMD )`,
+  `Balance<sub>end</sub> = ( Balance − RMD − Premium − withdraws and conversions ) × ( 1 + real growth )`,
+  `Payout = quoted payout × ${fpFr('Premium paid', 'requested premium')}`
+)}
+${fpWhere(`The premium is a direct transfer: it is not income, adds nothing to AGI, MAGI or tax, and is not household cash. It is out of the account for every later year, so the RMD base (and the Roth-conversion room) is smaller. The limit is the lifetime QLAC limit <em>per person</em> (a couple can each buy one): ${Object.keys(QLAC_LIMITS).map(y => y + ': $' + QLAC_LIMITS[y].toLocaleString('en-US')).join(', ')}, then indexed with inflation in $10,000 steps; the limit of the purchase year applies to all that person's premiums so far. Payments begin in the first year after the purchase at or after the Start age, and no later than age 85 (a later Start age is treated as 85). With IRA money every payout is fully taxable. A non-spouse inherited IRA cannot buy a QLAC in practice; the card allows it for what-if use only.`)}
 <p><strong>Tax treatment of each payout</strong> (premium = the premium / cost basis entered, blank = account value; bookkeeping is done in nominal dollars and converted back):</p>
 ${fpEq(
   `Qualified: Taxable = Payout`,

@@ -12,6 +12,7 @@ const ANN_TYPES = [
   ["custom", "Custom (account value)"],
   ["spia", "Immediate income annuity (SPIA)"],
   ["dia", "Deferred income annuity (DIA)"],
+  ["qlac", "Qualifying longevity annuity (QLAC)"],
   ["myga", "Fixed deferred (MYGA)"],
 ];
 const annOpt = (v, cur, t) => `<option value="${v}" ${String(v) === String(cur) ? "selected" : ""}>${t}</option>`;
@@ -102,12 +103,46 @@ function annMygaFields(ap, a, married) {
     ${annFunding(ap, a)}
     ${annPassing(ap, a, married)}`;
 }
-function annIncomeFields(ap, a, married, type) {
+// QLAC (a DIA bought later with pre-tax IRA money; contract type "QLAC"): the QLAC-only inputs sit where the DIA's "Funded with" menu is: the account the premium leaves (the same width as the premium field),
+// when it is bought, and the QLAC note. The premium itself is in the DIA's Premium paid slot and every other field is the DIA's. The purchase is in compute/annuitySim.js projQlacPurchases.
+// The accounts a QLAC premium can leave: the owner's own pre-tax IRA / 401(k) and each of the owner's inherited pre-tax IRAs ([value, name]; the menu shows the whole name when opened, the closed menu is only as wide as the premium field).
+function annQlacSources(p) {
+  const inh = (Array.isArray(p.inhIras) ? p.inhIras : []).filter(x => x && x.kind !== "roth");
+  return [["ira", "Own IRA / 401(k)"]].concat(inh.map((x, ii) => [x.id, (x.name && x.name.trim()) || "Inherited IRA " + (ii + 1)]));
+}
+const annQlac = a => Object.assign({ buyMode: "now", buyAge: 70, premium: 0, from: "ira" }, a.qlac || {});
+function annQlacSource(ap, a, p) {
+  const q = annQlac(a);
+  const inh = (Array.isArray(p.inhIras) ? p.inhIras : []).filter(x => x && x.kind !== "roth");
+  const from = annQlacSources(p);
+  const fromOk = from.some(f => f[0] === q.from) ? q.from : "ira";
+  const fromName = (from.find(f => f[0] === fromOk) || ["", ""])[1];
+  // grid-column:1 starts a new row at the left edge, where the DIA's full-width "Funded with" menu is
+  return `${annSelect("Premium paid from", ap + ".qlac.from", fromOk, from).replace('<div class="field">', '<div class="field" style="grid-column:1">').replace("<select ", `<select title="${escAttr(fromName)}" `)}
+    ${annSelect("Bought", ap + ".qlac.buyMode", q.buyMode === "age" ? "age" : "now", [["now", "Now"], ["age", "At age"]])}
+    ${q.buyMode === "age" ? annNum("Age when bought", ap + ".qlac.buyAge", q.buyAge, { max: 84 }) : ""}`;
+}
+function annQlacNote(a, p) {
+  const q = annQlac(a);
+  const src = annQlacSources(p).find(f => f[0] === q.from) || annQlacSources(p)[0],
+    inhX = (Array.isArray(p.inhIras) ? p.inhIras : []).find(x => x && x.id === src[0]);
+  const srcNote = inhX
+    ? `The premium leaves <strong>${escHtml(src[1])}</strong>${Number(inhX.startYear) > THIS_YEAR ? ` (inherited in ${inhX.startYear}: the QLAC is bought then, not before)` : ""}.`
+    : p.ira && p.ira.enabled
+      ? "The premium leaves <strong>your own pre-tax IRA / 401(k)</strong>."
+      : `<strong>Your own pre-tax IRA / 401(k) is not enabled, so nothing is bought:</strong> turn it on, or pick an inherited IRA.`;
+  const lim = Math.max(...Object.values(QLAC_LIMITS)),
+    over = Number(q.premium) > lim,
+    inhPick = q.from !== "ira" && (Array.isArray(p.inhIras) ? p.inhIras : []).some(x => x && x.id === q.from);
+  return `<div class="item-note${over ? " warn" : ""}">${srcNote} ${over ? `The premium is above the lifetime QLAC limit per person (${Object.keys(QLAC_LIMITS).map(y => y + ": $" + QLAC_LIMITS[y].toLocaleString("en-US")).join(", ")}, indexed after that; a couple can each buy one): only the limit is bought. ` : ""}A QLAC is bought with pre-tax IRA money. The premium leaves that account in the first year it is held (after that year's RMD), so it is not income and later RMDs are smaller. Payments must start by age ${QLAC_MAX_START_AGE} (a later Start age is treated as ${QLAC_MAX_START_AGE}) and are fully taxable. Set <em>Start</em> to the age the income begins and enter the payout the insurer quotes for it (as of that date). If the account holds less than the premium, a smaller contract is bought with a proportionally smaller payout.${inhPick ? " <strong>A non-spouse inherited IRA cannot actually buy a QLAC</strong> (only an IRA the owner holds as their own); this choice is for what-if use." : ""}</div>`;
+}
+function annIncomeFields(ap, a, married, type, p) {
+  const q = type === "qlac"; // a QLAC is a DIA whose premium leaves the IRA: same fields, same places
   const inc = a.inc || {},
     life = inc.lifeContingent !== false,
     joint = married && inc.jointAnnuitant === true,
     certain = Number(inc.certainYears) || 0;
-  return `${annPremium(ap, a, "Premium paid ($)", "Basis for the tax-free part")}
+  return `${q ? annNum("Premium (today's $)", ap + ".qlac.premium", annQlac(a).premium, { money: true, step: 5000 }) : annPremium(ap, a, "Premium paid ($)", "Basis for the tax-free part")}
     ${annNum("Annual payout at the first payment ($, as quoted)", ap + ".inc.amount", inc.amount || 0, { money: true, step: 500 })}
     ${annChange(ap + ".inc.esc", inc.esc || { mode: "fixed", value: 0 }, 3, "Payout change after the first payment", "Level (no increase)")}
     ${annAge(ap, a)}
@@ -117,8 +152,8 @@ function annIncomeFields(ap, a, married, type) {
     ${joint ? annSelect("Payout to the survivor", ap + ".inc.survivorPct", inc.survivorPct != null ? inc.survivorPct : 100, [[100, "100%"], [75, "75%"], [50, "50%"], [0, "None"]], "onAnnuityNumSelect") : ""}
     ${annSelect("Refund to heirs", ap + ".inc.refund", inc.refund || "none", [["none", "None"], ["cash", "Cash refund"], ["installment", "Installment refund"]])}
     ${certain > 0 || (inc.refund && inc.refund !== "none") ? annNum("Rate for the heirs' lump sum (%)", ap + ".inc.commuteRate", inc.commuteRate != null ? inc.commuteRate : 3, { max: 20, step: 0.25 }) : ""}
-    ${annFunding(ap, a)}
-    <div class="field full"><div class="item-note">${type === "dia" ? "Set the payout Start age to when the income begins; the premium is already paid." : "Set Start to Now if the payments have begun."} Enter what the insurer quotes. The payout continues for as long as the annuitant lives (there is no account value). With after-tax money the tax-free part is the premium ÷ the projected total payouts until the premium is recovered, then everything is taxable. What is still owed to heirs (the unpaid premium of a refund, the remaining guaranteed payments) is shown as the passing benefit, as a lump sum.</div></div>`;
+    ${q ? annQlacSource(ap, a, p) : annFunding(ap, a)}
+    <div class="field full">${q ? annQlacNote(a, p) : ""}${q ? "" : `<div class="item-note">${type === "dia" ? "Set the payout Start age to when the income begins; the premium is already paid." : "Set Start to Now if the payments have begun."} Enter what the insurer quotes. The payout continues for as long as the annuitant lives (there is no account value). With after-tax money the tax-free part is the premium ÷ the projected total payouts until the premium is recovered, then everything is taxable. What is still owed to heirs (the unpaid premium of a refund, the remaining guaranteed payments) is shown as the passing benefit, as a lump sum.</div>`}</div>`;
 }
 function buildAnnuityCard(pid, i, p, married) {
   const annuities = Array.isArray(p.annuities) ? p.annuities : [];
@@ -134,7 +169,7 @@ function buildAnnuityCard(pid, i, p, married) {
                 .map((a, ai) => {
                   const ap = pid + ".annuities." + ai,
                     type = ANN_TYPES.some(t => t[0] === a.type) ? a.type : "custom";
-                  const fields = type === "spia" || type === "dia" ? annIncomeFields(ap, a, married, type) : type === "myga" ? annMygaFields(ap, a, married) : annCustomFields(ap, a, married);
+                  const fields = type === "spia" || type === "dia" || type === "qlac" ? annIncomeFields(ap, a, married, type, p) : type === "myga" ? annMygaFields(ap, a, married) : annCustomFields(ap, a, married);
                   return `
           <div class="item annuity-card" style="margin:0;padding:10px 11px">
             ${cardHeader(`<span class="an-title" style="font-size:12px">${escHtml((a.name && a.name.trim()) || "Annuity " + (ai + 1))}</span>`, ap + ".enabled", a.enabled !== false, ap + ".hidden", !!a.hidden, `<button type="button" class="btn btn-danger" style="padding:2px 8px;font-size:10px" onclick="removeAnnuity(${i},${ai})">Remove</button>`)}

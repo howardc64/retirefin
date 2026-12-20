@@ -25,31 +25,48 @@
 // period; 'spia' / 'dia' = income annuities (premium → payout for life or a term, no account value). The rest of this file is the one shared year loop (docs/ANNUITY_DESIGN.md §6).
 // Payout tax treatment {mode, exPct}: Custom (or "set manually") uses `tax` / `exemptPct` as always; the other types derive it from `funding`:
 // after-tax money → exclusion ratio (income types) or LIFO (MYGA); IRA / 401(k) money → fully taxable; Roth → tax-exempt.
+// QLAC (contract type 'qlac' = a DIA bought later with pre-tax IRA money, docs/ANNUITY_DESIGN.md §13): its terms {buyMode, buyAge, premium, from} (missing fields defaulted), else null.
+// Every other part of a QLAC (payout, escalator, joint life, refund, Start age) is the DIA's, so the income-annuity code below treats the two types alike (isIncomeType).
+const isIncomeType = t => t === 'spia' || t === 'dia' || t === 'qlac';
+function qlacOf(a) {
+  return a && a.type === 'qlac' ? Object.assign({buyMode: 'now', buyAge: 70, premium: 0, from: 'ira'}, a.qlac || {}) : null;
+}
 function annuityTaxTreatment(a) {
+  if (qlacOf(a)) return {mode: 'taxable', exPct: 1}; // IRA money: every payout is ordinary income
   const manual = !a || (a.type || 'custom') === 'custom' || a.taxOverride === true;
   if (manual) return {mode: (a && a.tax) || 'lifo', exPct: clamp(Number(a && a.exemptPct != null ? a.exemptPct : 100) || 0, 0, 100) / 100};
   if (a.funding === 'ira') return {mode: 'taxable', exPct: 1};
   if (a.funding === 'roth') return {mode: 'exempt', exPct: 1};
-  return {mode: a.type === 'spia' || a.type === 'dia' ? 'exclusion' : 'lifo', exPct: 1};
+  return {mode: isIncomeType(a.type) ? 'exclusion' : 'lifo', exPct: 1};
 }
 // Does this contract produce anything? An income annuity needs a payout; the others need an account value.
 function annuityActive(a) {
   if (!a || a.enabled === false) return false;
-  return a.type === 'spia' || a.type === 'dia' ? Number(a.inc && a.inc.amount) > 0 : Number(a.value) > 0;
+  if (qlacOf(a)) return Number(a.inc && a.inc.amount) > 0 && Number(qlacOf(a).premium) > 0;
+  return isIncomeType(a.type) ? Number(a.inc && a.inc.amount) > 0 : Number(a.value) > 0;
 }
 function projAnnuities({inflation, married, people, curAges, passAges, yearsToProject}) {
-  function simulateAnnuity(a, i) {
+  // `opt` (QLAC only): {startK, scale, premNom} = the row the contract was bought in, the share of the requested premium actually paid (the quoted payout scales with it) and the nominal premium.
+  function simulateAnnuity(a, i, opt) {
     const none = {on: false, yr: []};
     if (!a || a.enabled === false) return none;
+    const q = qlacOf(a);
+    if (q && !opt) {
+      // Not bought yet: the contract appears when projQlacPurchases takes the premium out of the IRA (the amount actually paid is known only then).
+      if (!(Number(a.inc && a.inc.amount) > 0) || !(Number(q.premium) > 0)) return none;
+      const kP = q.buyMode === 'age' ? Math.max(0, Math.ceil((Number(q.buyAge) || 0) - curAges[i] - 1e-9)) : 0;
+      return {on: true, yr: [], mode: 'taxable', qlac: {state: 'pending', kP}};
+    }
+    const startK = q ? opt.startK : 0;
     const type = a.type || 'custom',
-      income = type === 'spia' || type === 'dia',
+      income = isIncomeType(type),
       inc = a.inc || {},
       acc = a.acc || {};
     const V0 = income ? 0 : Math.max(0, Number(a.value) || 0); // an income annuity has no account value: its premium is only the tax basis
-    const A = income ? Math.max(0, Number(inc.amount) || 0) : 0; // first payment, quoted nominal $ per year
+    const A = income ? Math.max(0, Number(inc.amount) || 0) * (q ? opt.scale : 1) : 0; // first payment, quoted nominal $ per year (a QLAC: scaled to the premium actually paid)
     if (income ? !(A > 0) : !(V0 > 0)) return none;
     const hasPrem = a.premium != null && a.premium !== '' && Number.isFinite(Number(a.premium));
-    const prem0 = Math.max(0, hasPrem ? Number(a.premium) : V0);
+    const prem0 = q ? opt.premNom : Math.max(0, hasPrem ? Number(a.premium) : V0);
     // Credited growth: constant (as always); a MYGA switches to its renewal rate after the guarantee period; a Custom contract that is Market-linked is an ordinary market asset (shocked through gk()).
     const g = realGrowth(a.growth, inflation),
       gRenew = type === 'myga' ? realGrowth(acc.renew || a.growth, inflation) : g,
@@ -81,7 +98,7 @@ function projAnnuities({inflation, married, people, curAges, passAges, yearsToPr
       paidNom = 0,
       paidCount = 0;
     const yr = [];
-    for (let k = 0; k <= yearsToProject; k++) {
+    for (let k = startK; k <= yearsToProject; k++) {
       const ownerAge = curAges[i] + k,
         ownerAlive = ownerAge < passAges[i];
       const spouseAlive = married && people.length === 2 && curAges[1 - i] + k < passAges[1 - i];
@@ -105,7 +122,8 @@ function projAnnuities({inflation, married, people, curAges, passAges, yearsToPr
       } // the contract ends with its owner unless it continues to the spouse
       const [sA, eA] = resolveAgeRange(a.ar, people[i]);
       const rangeAge = ownerAlive ? ownerAge : passAges[i] - 1;
-      const inWindow = rangeAge >= sA && rangeAge < eA;
+      // A QLAC pays from the first row after the purchase and must start by age 85 (QLAC_MAX_START_AGE): a later Start age is treated as 85.
+      const inWindow = rangeAge >= (q ? Math.min(sA, QLAC_MAX_START_AGE) : sA) && rangeAge < eA && (!q || k > startK);
       if (income) {
         let payout = 0;
         if (inWindow) {
@@ -205,8 +223,65 @@ function projAnnuities({inflation, married, people, curAges, passAges, yearsToPr
         yr[endK - 1].passing = {amount: bNom / nk, taxable: tax / nk, taxFree: free / nk, option: opt};
       }
     }
-    return {on: true, yr, mode};
+    return {on: true, yr, mode, qlac: q ? {state: 'bought', kP: startK} : undefined};
   }
   const annuityRun = people.map((p, i) => (p.annuities || []).map(a => simulateAnnuity(a, i)));
-  return {annuityRun};
+  // Lifetime QLAC premium already paid, per person, nominal $ (the limit applies to all of a person's QLACs together, and to each person separately).
+  const qlacUsed = people.map(() => 0);
+  // What the person may still pay into a QLAC in row k, in today's $: the limit in force that year (qlacLimitNominal) less the premiums already paid.
+  const qlacRoom = (i, k) => Math.max(0, qlacLimitNominal(THIS_YEAR + k, inflation) - qlacUsed[i]) / cpiAt(k, inflation);
+  // Start a QLAC bought in row k for `premReal` (today's $) of the `req` requested: the contract run replaces the placeholder.
+  const qlacStart = (i, ai, k, premReal, req) => {
+    qlacUsed[i] += premReal * cpiAt(k, inflation);
+    return simulateAnnuity(people[i].annuities[ai], i, {startK: k, scale: req > 0 ? premReal / req : 0, premNom: premReal * cpiAt(k, inflation)});
+  };
+  return {annuityRun, qlacStart, qlacUsed, qlacRoom};
+}
+// QLAC purchases, once per year after the IRA simulators have taken the year's RMD (so the RMD itself is never used for the premium): in the first year (the purchase year, or later when the
+// source is not there yet) the pre-tax IRA / inherited pre-tax IRA named by `qlac.from` is held by the owner with a balance, the premium (limited by what is left of the owner's QLAC limit (qlacLimitNominal)
+// and by the account balance) leaves that account, and the contract starts from the amount actually paid. The premium is a direct transfer: not income, no tax, no cash flow. It is gone from
+// the account before conversions and growth, so every later RMD (and the Roth-conversion room) is smaller. A person who reaches 85 (QLAC_MAX_START_AGE) before buying never buys.
+// Returns the premium paid per person; `iraSim[i].qlac` / `inhSim[i][ii].qlac` hold what left each account this year.
+function projQlacPurchases(c, k, alive) {
+  const {annuityRun, curAges, inhSim, iraSim, people, qlacStart, qlacUsed, qlacRoom} = c;
+  const paid = people.map(() => 0);
+  people.forEach((p, i) => {
+    iraSim[i].qlac = 0;
+    inhSim[i].forEach(sm => (sm.qlac = 0));
+  });
+  people.forEach((p, i) =>
+    (p.annuities || []).forEach((a, ai) => {
+      const q = qlacOf(a),
+        run = annuityRun[i][ai];
+      if (!q || !run || !run.qlac || run.qlac.state !== 'pending' || k < run.qlac.kP) return;
+      if (!alive[i] || curAges[i] + k >= QLAC_MAX_START_AGE) {
+        run.qlac.state = 'void';
+        return;
+      }
+      let src = null;
+      if (q.from && q.from !== 'ira') {
+        const ii = (p.inhIras || []).findIndex(x => x && x.id === q.from);
+        const sm = ii >= 0 ? inhSim[i][ii] : null;
+        if (!sm || sm.kind !== 'ira' || sm.done || !sm.on) {
+          run.qlac.state = 'void'; // the account is gone, never was, or is a Roth IRA (a QLAC is bought with pre-tax money): no purchase
+          return;
+        }
+        if (sm.open && sm.holder === i && sm.bal > 0) src = sm;
+      } else if (iraSim[i].open && iraSim[i].live && iraSim[i].bal > 0) src = iraSim[i];
+      if (!src) return; // not there yet: try again next year
+      const req = Math.max(0, Number(q.premium) || 0),
+        amt = Math.min(req, qlacRoom(i, k), src.bal);
+      if (!(amt > 0)) {
+        run.qlac.state = 'void';
+        return;
+      }
+      src.bal -= amt;
+      src.room = Math.min(src.room, src.bal);
+      src.fixed = Math.min(src.fixed, src.room);
+      src.qlac = (src.qlac || 0) + amt;
+      paid[i] += amt;
+      Object.assign(run, qlacStart(i, ai, k, amt, req));
+    })
+  );
+  return paid;
 }

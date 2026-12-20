@@ -114,6 +114,8 @@ function projYearAccounts(c, k, m, head) {
   // Roth cash income = the tax-free Roth money that becomes spendable household cash this year: the inherited Roth IRAs' 10-year-rule withdraw plus the Roth IRA card's
   // planned distribution. Both stay separate in the rows (own chart bands / Excel columns); every place that needs their sum uses this (rothCashOf(row) for a finished row).
   const rothCash = inhRothWd + rothDist;
+  // QLAC purchases (compute/annuitySim.js): the premium leaves the pre-tax IRA / inherited pre-tax IRA after this year's RMD and before conversions, growth and the expense draw.
+  const qlacByPerson = projQlacPurchases(c, k, alive);
   // Start-of-year balances (after the RMD) that could be sold to pay expenses if the portfolios run out. Captured now because post() below
   // advances the balances. A conversion leaves the pre-tax IRA and lands in the Roth IRA the same year, so it is netted/added in runWaterfall.
   const iraStart = people.map((p, i) => (iraSim[i].open ? Math.max(0, iraSim[i].bal) : 0));
@@ -138,7 +140,7 @@ function projYearAccounts(c, k, m, head) {
       })
     );
   }
-  return {aumIra, aumRoth, inhIraWdByPerson, inhRothWdByPerson, inhRothWd, inhIraWd, iraStart, rothStart, rothDistByPerson, rothDist, rothCash};
+  return {aumIra, aumRoth, inhIraWdByPerson, inhRothWdByPerson, inhRothWd, inhIraWd, iraStart, rothStart, rothDistByPerson, rothDist, rothCash, qlacByPerson};
 }
 
 // Roth cash income of a finished projection row (inherited Roth withdraw + planned Roth distribution; see projYearAccounts). The one place that adds the two.

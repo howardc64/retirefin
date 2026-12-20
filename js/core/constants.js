@@ -170,6 +170,20 @@ const NY_STD_SGL = 8000,
   NY_PENSION_EXCL = 20000;
 // Tax-benefit recapture ("supplemental tax", IT-201-I tax computation worksheets): once NY AGI is over $107,650 the benefit of the lower brackets is taken back, a
 // tier at a time, over $50,000 of NY AGI each (see nyTax in compute/tax.js).
+// Qualifying Longevity Annuity Contract (QLAC): a deferred income annuity bought with pre-tax IRA money. The premium leaves the IRA (so it drops out of the RMD base). Lifetime premium limit PER PERSON
+// (a married couple can each buy up to it): $210,000 in 2026 and $220,000 in 2027 (SECURE 2.0 removed the 25 % cap); after the last published year it is indexed with inflation in $10,000 steps
+// (qlacLimitNominal). The limit in force in the year of a purchase applies to all the premiums that person has paid so far. Payments must start by age 85.
+const QLAC_LIMITS = {2026: 210000, 2027: 220000},
+  QLAC_MAX_START_AGE = 85;
+// The per-person lifetime QLAC premium limit (nominal $) in `year`: the published figure, or the last published one grown with `inflation` and rounded down to $10,000.
+function qlacLimitNominal(year, inflation) {
+  const ys = Object.keys(QLAC_LIMITS).map(Number),
+    first = Math.min(...ys),
+    last = Math.max(...ys);
+  if (year <= first) return QLAC_LIMITS[first];
+  if (QLAC_LIMITS[year] != null) return QLAC_LIMITS[year];
+  return Math.floor((QLAC_LIMITS[last] * Math.pow(1 + inflation, year - last)) / 10000) * 10000;
+}
 const NY_RECAPTURE_START = 107650,
   NY_RECAPTURE_BAND = 50000;
 // New York City resident tax on the same New York taxable income (no recapture, no deduction of its own). Rates do not change with the 2025 state cut.

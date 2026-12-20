@@ -7,8 +7,9 @@ A browser-based retirement income and tax planner for a single person or a marri
 ## Features
 
 - **Household setup** for one person or a couple: inflation, living expenses, and optional assumptions (short-term capital loss carryforward, AUM fee, long-term care, spending guardrails, late-life medical shock).
-- **Income and assets** per person: Social Security, wages, pension, rentals, annuities, pre-tax IRA / 401(k), Roth IRA, brokerage portfolios (living-expense or IDGT) and real estate, with cost basis, dividends and distributed capital gains.
-- **Tax modeling**: federal brackets, taxable Social Security, long-term gains, NIIT, IRMAA, the enhanced senior deduction, and state income tax for California or Washington.
+- **Income and assets** per person: Social Security, wages (with pre-tax / Roth contributions and payroll tax), stock options (RSU / SAR grants), pension, rentals, annuities, pre-tax IRA / 401(k), Roth IRA, brokerage portfolios (living-expense or IDGT) and real estate, with cost basis, dividends and distributed capital gains.
+- **Tax modeling**: federal brackets, taxable Social Security, long-term gains, NIIT, IRMAA, the enhanced senior deduction, payroll tax, and state income tax for California, Washington, New York or New York City.
+- **Annuities** (SPIA, DIA, QLAC, MYGA, custom) with lifetime or period-certain payouts, escalators, joint-life survivor %, refunds to heirs, and **QLACs** bought later with pre-tax IRA money (own or inherited), within the per-person lifetime limit. **Annuities are implemented but untested with real usage**: the calculations are covered by unit tests and the Excel export was recalculated in LibreOffice, but no real contract or plan has been checked against an insurer quote or a tax professional's figures. Treat annuity results as estimates, and compare them with your contract before relying on them.
 - **Planning levers**: Roth conversions (fixed, or to a bracket / IRMAA limit, with several start triggers), RMDs, IRA stretch, and a configurable order for paying expenses from the accounts.
 - **Charts** in a draggable 2- or 3-column grid: annual expenses, income, MAGI, taxable ordinary and qualified income, total / ordinary / qualified tax, asset value, IRA, LTCG, inheritance income, Social Security, inflation and market returns. In the 3-column grid any chart can be **enlarged to 2×2 cells** with the other charts beside it. Hover popups show the detail behind each number.
 - **Monte Carlo simulation**: re-runs the scenario with random returns, a systemic-panic mode, lifespans, long-term care, inflation and inheritance, explains why trials fail, and loads any single trial into the charts.
@@ -43,6 +44,8 @@ Everything runs in your browser. Plans are autosaved to the browser's local stor
 | [`misc/Usage.md`](misc/Usage.md) | User guide: every panel, card, chart and button |
 | [`misc/Note4User.md`](misc/Note4User.md) | Planning observations (Social Security timing, Roth conversions, IRMAA, widow taxation) |
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | File-by-file spec: state schema, projection row schema, tax rules, load order, with diagrams |
+| [`docs/ANNUITY_DESIGN.md`](docs/ANNUITY_DESIGN.md) | Annuity contract types and the QLAC: design, phases, what is built |
+| [`docs/SCENARIO_STORE_DESIGN.md`](docs/SCENARIO_STORE_DESIGN.md) | The master scenario list and its tools |
 | [`docs/MONTE_CARLO.md`](docs/MONTE_CARLO.md) | Monte Carlo and stress-test design |
 | [`ChangeLog.md`](ChangeLog.md) | Numbered history of changes (entries 1–323 in `docs/ChangeLog_archive.md`) |
 | [`tests/README.md`](tests/README.md) | How the regression tests work |

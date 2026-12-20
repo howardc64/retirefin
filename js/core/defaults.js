@@ -136,7 +136,7 @@ function defaultAnnuity(n) {
     pb: 'value',
     pbFixed: 0,
     bene: false,
-    // Contract type (docs/ANNUITY_DESIGN.md): 'custom' (everything above, as always) | 'spia' / 'dia' (income annuity: premium → payout for life or a term; terms in `inc`) | 'myga' (fixed deferred: `growth` for `acc.guaranteeYears`, then `acc.renew`).
+    // Contract type (docs/ANNUITY_DESIGN.md): 'custom' (everything above, as always) | 'spia' / 'dia' / 'qlac' (income annuity: premium → payout for life or a term; terms in `inc`) | 'myga' (fixed deferred: `growth` for `acc.guaranteeYears`, then `acc.renew`).
     type: 'custom',
     marketLinked: false, // custom only: the account value follows the market scenario (stress test, market path, Monte Carlo) like any portfolio
     funding: 'aftertax', // non-custom types: 'aftertax' | 'ira' | 'roth' → the payout tax treatment (unless `taxOverride`: then the `tax` menu above is used)
@@ -151,7 +151,10 @@ function defaultAnnuity(n) {
       refund: 'none', // 'none' | 'cash' | 'installment': unpaid premium goes to the heirs
       commuteRate: 3 // % used to turn remaining certain payments into the lump sum paid to the heirs
     },
-    acc: {guaranteeYears: 5, renew: defaultChange('custom', 3)}
+    acc: {guaranteeYears: 5, renew: defaultChange('custom', 3)},
+    // QLAC terms (contract type 'qlac', a DIA bought later with pre-tax IRA money): `buyMode` 'now' | 'age' with `buyAge` (the owner's age when it is bought); `premium` (today's $) leaves the IRA named by `from`
+    // ('ira' = the owner's pre-tax IRA / 401(k), or the id of one of the owner's inherited pre-tax IRAs) in the first year the account is there. See compute/annuitySim.js projQlacPurchases.
+    qlac: {buyMode: 'now', buyAge: 70, premium: 100000, from: 'ira'}
   };
 }
 // One rental property: `amount` = TAXABLE (net, after depreciation) rental income, today's $; `depreciation` = annual non-cash

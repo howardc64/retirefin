@@ -198,7 +198,11 @@ function hydrateState(loaded) {
       if (!p.inheritance || !Array.isArray(p.inheritance.sources)) p.inheritance = {sources: []};
       if (typeof p.inheritance.hidden !== 'boolean') p.inheritance.hidden = true; // the Inheritance card starts collapsed (also for older saves)
       if (!Array.isArray(p.annuities)) p.annuities = [];
-      p.annuities = p.annuities.map(a => merge(a, defaultAnnuity(0)));
+      p.annuities = p.annuities.map(a => {
+        const m = merge(a, defaultAnnuity(0));
+        if (m.type === 'dia' && a.qlac && a.qlac.on === true) m.type = 'qlac'; // plans saved while the QLAC was a box on the DIA
+        return m;
+      });
       if (!p.stock || !Array.isArray(p.stock.grants)) p.stock = {enabled: false, hidden: true, grants: []};
       p.stock.grants = p.stock.grants.map(g => {
         const m = merge(migrateStockGrant(g), defaultStockGrant(0));
