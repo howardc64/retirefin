@@ -174,13 +174,19 @@ function projYearIncome(c, k, head) {
   const stockWageByPerson = people.map(() => 0),
     stockLtcgByPerson = people.map(() => 0),
     stockSharesByPerson = people.map(() => 0);
+  let stockBasisCash = 0; // an RSU's basis when the value is taxed as a capital gain (value − basis): cash, but not income
   people.forEach((p, i) => {
     if (!alive[i]) return;
     const rels = (c.stockRel && c.stockRel[i] && c.stockRel[i][k]) || [];
     rels.forEach(rel => {
-      const gain = stockGain(rel, cpiAt(k, inflation));
+      const cpi = cpiAt(k, inflation),
+        gain = stockGain(rel, cpi);
       if (rel.isWage) stockWageByPerson[i] += gain;
-      else stockLtcgByPerson[i] += gain;
+      else {
+        const basis = stockBasis(rel, cpi);
+        stockLtcgByPerson[i] += gain - basis;
+        stockBasisCash += basis;
+      }
       stockSharesByPerson[i] += rel.shares;
     });
   });
@@ -280,6 +286,7 @@ function projYearIncome(c, k, head) {
     stockLtcgByPerson,
     stockSharesByPerson,
     stockLtcg,
+    stockBasisCash,
     payrollBaseByPerson,
     payroll,
     ssByPerson,
@@ -558,7 +565,8 @@ function projYearPools(c, k, m, acct, income, pfv, aumG) {
   const teIncome = teByPerson.reduce((a, b) => a + b, 0);
   const cashBase =
     sumArr(wageByPerson) +
-    income.stockLtcg + // stock-option gains taxed as capital gains (cashless exercise: the gain is the cash)
+    income.stockLtcg + // stock-option gains taxed as capital gains (cashless exercise: the value is the cash)
+    income.stockBasisCash + // + an RSU's basis (untaxed) when its value is taxed as a capital gain
     totalSS +
     pension +
     rental +

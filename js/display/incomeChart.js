@@ -19,7 +19,7 @@ const CI_INCOME = [
   ],
   [
     /^Wage from stock options/,
-    "Gains from stock-option / RSU releases that count as wages (Stock options card): shares × (market price − grant price) in the release year. Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band.",
+    "Value of the RSU / SAR exercises that count as wages (Stock options card) in the exercise year: an RSU is worth shares × market price, a SAR shares × (market price − grant price). Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band.",
   ],
   [
     /^Wage/,

@@ -109,6 +109,7 @@ node tests/llm/openai_test.js         # OpenAI-compatible chat provider: endpoin
 PLANNER_ROOT=. node tests/scenarios/scenario_store_test.js   # store, producers (scenarios, stress, Monte Carlo, stress + MC), staleness, tombstones
 PLANNER_ROOT=. node tests/scenarios/scenario_tools_test.js   # list_scenarios / get_scenario / compare_scenarios / show_scenario / delete_scenario, reference lookup, scShow dispatch
 node tests/scenarios/e2e_browser.js                       # the real app in Chromium (needs playwright + a Chromium; Chart.js / xlsx replaced by stand-ins)
+node tests/stock/e2e_browser.js                           # the Stock options grant editor in Chromium: layout (one row, one height, aligned columns) and the edit handlers
 ```
 `rrEntries()` is built from the store; to check a change to it, dump `rrListRuns()` plus every `get_run` / the bundle before and after and diff (the refactor that introduced it produced zero differences).
 

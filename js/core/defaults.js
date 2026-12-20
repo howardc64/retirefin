@@ -204,28 +204,71 @@ function defaultInheritedIra() {
     inh: null
   };
 }
-// One stock option / RSU grant (Stock options card, per person, any number). Dates are (quarter 1–4, year); a quarter's vest and release happen on its last day.
-//   shares, grantPrice (strike, $/share, nominal — it erodes with inflation in today's $; 0 for an RSU), marketPrice ($/share, today's $, held flat in today's $)
-//   vestQ / vestY: first quarter shares vest; vestN: number of quarters (equal installments, one per quarter, the first at the end of the vest-start quarter)
-//   relQ / relY: the first release date; a first release delivers everything vested by then ("1st year"), then one release per quarter delivers what vested that quarter
-//   wage: the gain (market − grant price) × shares is wage income (ordinary income + payroll tax); unchecked, it is taxed as a long-term capital gain
-//   showAll: list every release (including those before today, which the projection skips)
+// One stock grant (Stock options card, per person, any number). Dates are (quarter 1–4, year); an event happens on the last day of its quarter.
+//   type: 'rsu' (Restricted Stock Unit grant: value = market price, grant price is the basis) or 'sar' (Stock Appreciation Right grant: value = market price − grant price)
+//   shares, grantPrice ($/share, nominal — it erodes with inflation in today's $), marketPrice ($/share; today's $ held flat, or a fixed nominal price when marketFuture)
+//   vestQ / vestY + vestIv: the vest start (quarter, year) and the vest intervals [{p, n, r}] — each interval is n vests, one every p quarters, each vesting r % of the grant. The first vest is
+//     p quarters after the start (or after the last vest of the previous interval). The rates should add up to 100 % (more is capped at the grant; less never vests).
+//   excSame: exercise on the vest schedule (each vest is exercised in its own quarter); otherwise
+//   excQ / excY + excIv: the exercise start and the exercise intervals [{p, n}], the same way. An exercise delivers every share that has vested and not yet been exercised.
+//   wage: the value is wage income (ordinary income + payroll tax); unchecked, it is taxed as a long-term capital gain (RSU: value − basis)
+//   showAll: list every exercise (including those before today, which the projection skips)
+function defaultStockInterval(p, n, r) {
+  return r === undefined ? {p: p || 1, n: n || 1} : {p: p || 1, n: n || 1, r};
+}
 function defaultStockGrant(n) {
   return {
     id: uid(),
     name: '',
+    type: 'rsu',
     shares: 0,
     grantPrice: 0,
     marketPrice: 0,
-    marketFuture: false, // market price is in today's $ (default) or in future $ (flat nominal price)
+    marketFuture: true, // market price is in future $ (default: a fixed nominal price) or in today's $ (held flat in real terms)
     vestQ: Math.ceil(THIS_MONTH / 3),
     vestY: THIS_YEAR,
-    vestN: 16,
-    relQ: Math.ceil(THIS_MONTH / 3),
-    relY: THIS_YEAR,
+    vestIv: [defaultStockInterval(1, 16, 6.25)],
+    excQ: Math.ceil(THIS_MONTH / 3),
+    excY: THIS_YEAR,
+    excSame: false, // true: every vest is exercised the quarter it vests (excQ / excY / excIv are then not used)
+    excIv: [defaultStockInterval(1, 16)],
     wage: true,
     showAll: false
   };
+}
+// A grant saved before the interval schedules (vestN quarterly installments from the vest-start quarter; releases from relQ/relY: a catch-up release, then one a quarter) becomes the
+// same dates under the new rules: the start moves back one quarter (the first event is one period after the start) and one interval of 1-quarter periods covers the old run.
+// Such a grant was a stock option, so it becomes a 'sar'; a price-level flag it never had was "today's $".
+function migrateStockGrant(g) {
+  if (!g || typeof g !== 'object') return g;
+  const out = Object.assign({}, g);
+  if (!Array.isArray(out.vestIv) && (out.vestN !== undefined || out.relQ !== undefined || out.relY !== undefined || out.vestQ !== undefined)) {
+    const qi = (q, y) => (Math.round(Number(y)) || 0) * 4 + ((Math.min(4, Math.max(1, Math.round(Number(q)) || 1)) || 1) - 1);
+    const back = (i, key) => {
+      const y = Math.floor(i / 4);
+      out[key + 'Q'] = i - y * 4 + 1;
+      out[key + 'Y'] = y;
+    };
+    const v0 = qi(out.vestQ, out.vestY),
+      r0 = qi(out.relQ !== undefined ? out.relQ : out.vestQ, out.relY !== undefined ? out.relY : out.vestY),
+      n = Math.max(1, Math.round(Number(out.vestN) || 16)),
+      last = Math.max(v0 + n - 1, r0);
+    back(v0 - 1, 'vest');
+    back(r0 - 1, 'exc');
+    out.vestIv = [defaultStockInterval(1, n, 100 / n)];
+    out.excIv = [defaultStockInterval(1, last - r0 + 1)];
+    if (out.type === undefined) out.type = 'sar';
+    delete out.vestN;
+    delete out.relQ;
+    delete out.relY;
+  }
+  // vest intervals saved before the rate existed vested in equal installments: r = 100 / (total number of vests)
+  if (Array.isArray(out.vestIv) && out.vestIv.some(iv => iv && iv.r === undefined)) {
+    const tot = out.vestIv.reduce((a, iv) => a + Math.max(1, Math.round(Number(iv && iv.n)) || 1), 0) || 1;
+    out.vestIv = out.vestIv.map(iv => Object.assign({}, iv, {r: iv && iv.r !== undefined ? iv.r : 100 / tot}));
+  }
+  if (out.marketFuture === undefined) out.marketFuture = false;
+  return out;
 }
 function defaultPerson(idx) {
   const by = THIS_YEAR - (idx === 0 ? 63 : 61);

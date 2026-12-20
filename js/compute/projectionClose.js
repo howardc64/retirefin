@@ -14,7 +14,7 @@ function projYearTaxResult(c, k, m, carry, income, taxInp, solved) {
   // independent of which account paid, so it is not distorted by planned withdraws or Roth conversions.
   let guard = null;
   if (G) {
-    const nonPf = wageTotal + income.stockLtcg + totalSS + pension + rental + rentalDep + annuity + annuityTE;
+    const nonPf = wageTotal + income.stockLtcg + income.stockBasisCash + totalSS + pension + rental + rentalDep + annuity + annuityTE;
     const draw = Math.max(0, expTotal - (G.excludeLtc ? m.expLtc : 0) - nonPf);
     const wr = m.gBal0 > 0 ? draw / m.gBal0 : draw > 0 ? Infinity : 0,
       band = Math.max(0, Number(G.band) || 0) / 100;
@@ -407,6 +407,8 @@ function projYearRow(c, k, m, carry, head, acct, income, aumG, pools, taxInp, re
     stockLtcgByPerson: income.stockLtcgByPerson,
     stockLtcgTotal: income.stockLtcg,
     stockSharesByPerson: income.stockSharesByPerson,
+    stockSharesTotal: income.stockSharesByPerson.reduce((a, b) => a + b, 0),
+    stockBasisCashTotal: income.stockBasisCash,
     payrollBaseByPerson: income.payrollBaseByPerson,
     payrollTax: income.payroll.total,
     payrollTaxByPerson: income.payroll.byPerson,

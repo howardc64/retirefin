@@ -87,7 +87,7 @@ function fpSecIncome() {
 
 <h2 id="g-conv">Conventions <a class="fp-top" href="#toc">↑ contents</a></h2>
 <h3 id="f-today">Today's-dollar convention <a class="fp-top" href="#toc">↑</a></h3>
-<p>Every figure in this app — inputs, intermediate values, and every chart — is expressed in today's dollars. An "Annual change" of <em>Fixed $ (no growth)</em> (worded <em>Fixed $ (no COLA)</em> on the Pension card) actually erodes in real terms by the inflation rate each year; <em>Tracks inflation</em> means 0% real growth; <em>Inflation ± X%</em> means a nominal rate of inflation + X%, so the real rate is X% ÷ (1 + inflation); <em>Custom annual %</em> is a nominal rate, so the real rate is (1 + rate) ÷ (1 + inflation) − 1.</p>
+<p>Every figure in this app — inputs, intermediate values, and every chart — is expressed in today's dollars. An "Annual change" of <em>Fixed $ (no growth)</em> (worded <em>Fixed $ (no COLA)</em> on the Pension card) actually erodes in real terms by the inflation rate each year; <em>Tracks inflation</em> means 0% real growth; <em>Inflation ± X%</em> means a nominal rate of inflation + X%, so the real rate is ${fpFr('X%', '1 + inflation')}; <em>Custom annual %</em> is a nominal rate, so the real rate is ${fpFr('1 + rate', '1 + inflation')} − 1.</p>
 
 <h3 id="f-filing">Filing status <a class="fp-top" href="#toc">↑</a></h3>
 <p>The moment either spouse has died, filing status becomes Single for every subsequent year — every bracket, the standard deduction, and every IRMAA/NIIT threshold for that year onward uses the Single tables.</p>
@@ -113,7 +113,7 @@ ${fpEq(`Survivor benefit = max( own benefit, deceased's benefit )`)}
 <p>Each person can hold any number of annuities (Add / Remove on the Annuity card). An annuity is simulated year by year in today\'s dollars, independently of the tax calculation. Let <em>V</em> be the start-of-year account value; it is the amount plotted on the Asset Value chart. The credited growth is entered net of all fees, so there is no separate fee.</p>
 <p><strong>Payout and account value.</strong> Inside the Start–End age range (a contract that is <em>Joint owned with spouse</em> is judged at the owner\'s last living age):</p>
 ${fpEq(
-  `Fixed $: Payout = min( fixed amount ÷ ( 1 + inflation )<sup>k</sup>, V ) &emsp;(a nominal amount with no inflation / COLA)`,
+  `Fixed $: Payout = min( ${fpFr('fixed amount', '( 1 + inflation )<sup>k</sup>')}, V ) &emsp;(a nominal amount with no inflation / COLA)`,
   `% of value: Payout = min( payout % × V, V )`,
   `V<sub>next</sub> = ( V − Payout ) × ( 1 + real credited growth )`
 )}
@@ -122,7 +122,7 @@ ${fpWhere("Payouts stop when the account is empty. The fixed amount is not adjus
 ${fpEq(
   `Qualified: Taxable = Payout`,
   `Non-qualified, withdrawals (LIFO): Taxable = min( Payout, max( 0, V − premium remaining ) ); Tax-free = the rest (premium returned)`,
-  `Non-qualified, annuitized: Exclusion ratio = min( 1, premium ÷ expected total payout ); Tax-free = min( ratio × Payout, premium remaining )`,
+  `Non-qualified, annuitized: Exclusion ratio = min( 1, ${fpFr('premium', 'expected total payout')} ); Tax-free = min( ratio × Payout, premium remaining )`,
   `Tax-exempt: Tax-free = Payout × tax-exempt %`
 )}
 ${fpWhere("Expected total payout is the sum of the projected payouts, in nominal dollars, up to the owner's passing age. Once the premium is fully recovered, the exclusion-ratio treatment makes every further payout fully taxable.")}
@@ -146,9 +146,21 @@ ${fpEq(
   `Taxable rental income = Σ rental amount<sub>property</sub>`,
   `Rental cash income = Σ ( rental amount + depreciation )<sub>property</sub>`,
   `Household income = wages + Social Security + pension + rental cash income + tax-exempt income + IRA RMD`,
-  `Depreciation<sub>year k</sub> = annual depreciation ÷ (1 + inflation)<sup>k</sup>`
+  `Depreciation<sub>year k</sub> = ${fpFr('annual depreciation', '(1 + inflation)<sup>k</sup>')}`
 )}
-${fpWhere("Depreciation uses the same age range, enable switch and survivor rule as the rental amount. Straight-line depreciation is a fixed dollar amount, so in today's dollars it shrinks with inflation (the same treatment as a fixed-dollar AUM fee). The Annual Household Income chart shows it as its own band, separate from taxable rental income, so the chart's taxable bands still add up to roughly AGI. Depreciation recapture on a sale and passive-loss limits are not modeled.")}`;
+${fpWhere("Depreciation uses the same age range, enable switch and survivor rule as the rental amount. Straight-line depreciation is a fixed dollar amount, so in today's dollars it shrinks with inflation (the same treatment as a fixed-dollar AUM fee). The Annual Household Income chart shows it as its own band, separate from taxable rental income, so the chart's taxable bands still add up to roughly AGI. Depreciation recapture on a sale and passive-loss limits are not modeled.")}<h3 id="f-stock">Stock grants (RSU and SAR) <a class="fp-top" href="#toc">↑</a></h3>
+<p><strong>Stock grants.</strong> A person can have any number of grants (Add grant on the Stock options card). Each is an <em>RSU</em> (Restricted Stock Unit Grant) or a <em>SAR</em> (Stock Appreciation Right Grant), with a vest schedule and an exercise schedule. A schedule is a start quarter and a list of intervals; interval <em>m</em> is n<sub>m</sub> events, one every p<sub>m</sub> quarters, so the events fall at start + p<sub>1</sub>, start + 2p<sub>1</sub>, … and each interval continues from the last event of the one before. A vest also has a rate r<sub>m</sub>, the percent of the grant vested at each of that interval's vests.</p>
+${fpEq(
+  `Shares vested at a vest = min( grant shares × ${fpFr('r<sub>m</sub>', '100')}, grant shares − shares already vested )`,
+  `Shares exercised at an exercise = shares vested by its quarter − shares already exercised`,
+  `RSU value = shares exercised × market price<sub>today's $</sub>`,
+  `SAR value = shares exercised × max( 0, market price<sub>today's $</sub> − grant price<sub>today's $</sub> )`,
+  `Market price<sub>today's $</sub> = market price (today's $ box checked)  or  ${fpFr('market price', '(1 + inflation)<sup>k</sup>')} (future $: a fixed nominal price)`,
+  `Grant price<sub>today's $</sub> = ${fpFr('grant price', '(1 + inflation)<sup>k</sup>')}`,
+  `RSU basis = min( value, shares exercised × grant price<sub>today's $</sub> )`
+)}
+${fpWhere("With <em>Exercise on the vest schedule</em> every vest is exercised in its own quarter. Rates above 100% in total are capped at the grant; rates below 100% leave shares that never vest, and shares that vest after the last exercise are never exercised. Vests and exercises are dated the last day of their quarter, and exercises dated before today are skipped. The exercise is cash-less: the value is the cash. With <em>counts as wage</em> (default) the whole value is wage: ordinary income plus payroll tax (Social Security, Medicare, Additional Medicare, FUTA and any CA / WA payroll tax). Unchecked, it is a long-term capital gain: for a SAR the whole value; for an RSU only value − basis is taxed, and the basis comes in as untaxed cash. The grant price is a fixed nominal amount, so in today's dollars it shrinks with inflation, like the other fixed-dollar amounts.")}
+`;
 }
 
 // Formulas: retirement accounts (IRA, Roth IRA, inheritance).
@@ -173,8 +185,8 @@ ${fpWhere('Both measures rise with <em>c</em>, but a bigger conversion also rais
 <h3 id="f-rothdist">Roth IRA distribution (10-year steady, annual %) <a class="fp-top" href="#toc">↑</a></h3>
 <p>The <em>Distribution</em> setting on the Roth IRA / 401(k) card takes planned money out of the account each year. It is tax-free, so it adds nothing to AGI or MAGI; it is household cash income (it pays expenses first, so portfolios and the last-resort IRA / Roth draws are used less, and any excess is treated like other excess income). It is taken from the start-of-year balance, before growth and before the last-resort draw. The 59&frac12; and 5-year rules are not modeled. It begins in the first year the owner reaches the <em>Distribution start</em> age (or this year for <em>Now</em>) with a balance, runs while the household holds the account (the owner, or the spouse after a <em>Inherited by spouse</em> passing) and is never taken during the IRA-stretch years.</p>
 ${fpEq(
-  `<em>10-year complete steady distribution</em>: Payment<sub>n</sub> = Balance<sub>n</sub> &times; ${fpFr('1 &minus; v', '1 &minus; v<sup>10 &minus; n</sup>')}&emsp;where v = 1 / ( 1 + real growth ), n = 0 … 9 (years since the start); in year 10 Payment = whatever balance is left`,
-  `<em>Annual withdraw %</em>: Payment = Balance &times; % / 100`
+  `<em>10-year complete steady distribution</em>: Payment<sub>n</sub> = Balance<sub>n</sub> &times; ${fpFr('1 &minus; v', '1 &minus; v<sup>10 &minus; n</sup>')}&emsp;where v = ${fpFr('1', '1 + real growth')}, n = 0 … 9 (years since the start); in year 10 Payment = whatever balance is left`,
+  `<em>Annual withdraw %</em>: Payment = Balance &times; ${fpFr('%', '100')}`
 )}
 ${fpWhere("The steady payment is the level amount that leaves exactly zero after the 10th year (growth is credited after each withdrawal, so each payment is an annuity-due). It is recalculated every year from the balance then left and the years remaining, so with no new money and the expected growth every payment is equal in today's $; a year of unexpected returns (Monte Carlo, stress tests) or money added later (Roth conversions, contributions) changes the later payments instead of leaving money behind, and the 10th year takes the rest. At 0% real growth it is 1/10 of the balance, then 1/9 of what is left, and so on. After the 10th year the steady distribution ends. The percentage mode takes the same share of whatever is left, so the account shrinks every year but never runs out on its own. The Roth IRA balance then rolls forward as: ( Balance &minus; Payment + Roth conversions and contributions &minus; Roth withdrawn for expenses ) &times; ( 1 + real growth ).")}
 <h3 id="f-inh">Inherited assets and the 10-year rule <a class="fp-top" href="#toc">↑</a></h3>
@@ -268,7 +280,7 @@ ${fpEq(
   `Bracket tax = &Sigma;<sub><em>k</em></sub> <em>r</em><sub><em>k</em></sub> × max( 0,&ensp;min( TI<sub>CA</sub>, <em>L</em><sub><em>k</em></sub> ) − <em>L</em><sub><em>k</em>−1</sub> )`,
   `Tax<sub>CA</sub> = max( 0,&ensp;Bracket tax &ensp;+&ensp; 1% × max( 0, TI<sub>CA</sub> − $1,000,000 × <em>f</em> ) &ensp;−&ensp; max( 0, ${fmt(CA_PERSONAL_CREDIT)} − <em>R</em> ) × <em>N</em> &ensp;−&ensp; max( 0, ${fmt(CA_SENIOR_CREDIT)} − <em>R</em> ) × <em>N</em><sub>65+</sub> )`
 )}
-${fpWhere("AGI<sub>CA</sub> is federal AGI less the taxable Social Security. Med is the medical itemized deduction, which here is the Long Term Care cost (LTC) above 7.5% of AGI<sub>CA</sub>; the larger of Med and the standard deduction (Std) is used. <em>r</em><sub><em>k</em></sub> and <em>L</em><sub><em>k</em></sub> are the rate and the upper limit of California bracket <em>k</em> in the table below (<em>L</em><sub>0</sub> = 0). The 1% term is the Mental Health Services surcharge; <em>f</em> = (1 + inflation)<sup>−years</sup> holds its un-indexed $1,000,000 threshold in today's dollars. <em>N</em> is the number of people alive that year and <em>N</em><sub>65+</sub> the number of them aged 65 or older (the $158 personal and senior exemption credits, 2026). <em>R</em> = $6 × <em>f</em> × ⌈(federal AGI − ${fmt(CA_CREDIT_PHASEOUT_SGL)}) ÷ ($2,500 × <em>f</em>)⌉ is the phase-out taken off each credit, and zero at or below the threshold (${fmt(CA_CREDIT_PHASEOUT_MFJ)} if married); federal AGI, not AGI<sub>CA</sub>, sets it. The thresholds are FTB's 2025 figures raised by the 2026 inflation rate (FTB publishes the official 2026 ones in late December); the $2,500 step and $6 are fixed in statute, so they shrink with <em>f</em>.")}
+${fpWhere("AGI<sub>CA</sub> is federal AGI less the taxable Social Security. Med is the medical itemized deduction, which here is the Long Term Care cost (LTC) above 7.5% of AGI<sub>CA</sub>; the larger of Med and the standard deduction (Std) is used. <em>r</em><sub><em>k</em></sub> and <em>L</em><sub><em>k</em></sub> are the rate and the upper limit of California bracket <em>k</em> in the table below (<em>L</em><sub>0</sub> = 0). The 1% term is the Mental Health Services surcharge; <em>f</em> = (1 + inflation)<sup>−years</sup> holds its un-indexed $1,000,000 threshold in today's dollars. <em>N</em> is the number of people alive that year and <em>N</em><sub>65+</sub> the number of them aged 65 or older (the $158 personal and senior exemption credits, 2026). <em>R</em> = $6 × <em>f</em> × ⌈" + fpFr('federal AGI − ' + fmt(CA_CREDIT_PHASEOUT_SGL), '$2,500 × <em>f</em>') + "⌉ is the phase-out taken off each credit, and zero at or below the threshold (" + fmt(CA_CREDIT_PHASEOUT_MFJ) + " if married); federal AGI, not AGI<sub>CA</sub>, sets it. The thresholds are FTB's 2025 figures raised by the 2026 inflation rate (FTB publishes the official 2026 ones in late December); the $2,500 step and $6 are fixed in statute, so they shrink with <em>f</em>.")}
 <p>California brackets, tax year 2026 (Single; Married limits are exactly double). Standard deduction $5,900 single / $11,800 married (FTB, 2026 indexing):</p>
 ${fpBracketTable(CA_ORD_SGL, true)}
 <p><em>Washington</em> has no income tax, only a capital-gains excise tax on realized long-term gains from portfolio sales (real estate and retirement accounts are exempt):</p>
@@ -410,7 +422,7 @@ ${fpWhere('Reinvested dividends and reinvested excess income are both after-tax 
 <p><strong>AUM fee.</strong> The AUM balance is the sum of the start-of-year balances of every enabled, funded brokerage portfolio (Living expense &amp; income or IDGT) inside its age range, and of every pre-tax IRA, Roth IRA and inherited IRA the household holds that year (an IRA is counted before that year\'s RMD or forced withdrawal), whose AUM box is checked (IDGT portfolios too, when their AUM box is checked). The fee is a percentage of it, or a fixed dollar amount:</p>
 ${fpEq(
   `AUM balance = Σ balance<sub>i</sub> &ensp;(AUM box checked; Living expense &amp; income portfolios, IRAs, Roth IRAs, inherited IRAs)`,
-  `AUM fee = AUM balance × fee %&emsp;or&emsp;Fixed $ ÷ (1 + inflation)<sup>k</sup>`,
+  `AUM fee = AUM balance × fee %&emsp;or&emsp;${fpFr('Fixed $', '(1 + inflation)<sup>k</sup>')}`,
   `share<sub>i</sub> = AUM fee × ${fpFr('balance<sub>i</sub>', 'AUM balance')}`
 )}
 <p>A fixed fee is entered in today\'s dollars for year 0 and held flat in nominal terms, so it shrinks in today\'s dollars as inflation compounds. The fee is split across the AUM accounts pro rata to balance, but it is one household expense: it is paid through the waterfall above, by the portfolios with <em>Pay expenses</em> checked — not by the account it is charged on unless that account also pays expenses (an IRA is never debited for it).</p>
@@ -458,7 +470,7 @@ ${fpEq(
   `basis<sub><em>t</em></sub> = ${fpFr('<em>B</em><sub><em>t</em></sub>', '( 1 + inflation )<sup><em>t</em></sup>')}`,
   `so one year later:&ensp;basis<sub><em>t</em>+1</sub> = ${fpFr('basis<sub><em>t</em></sub> − Basis removed + Basis added', '1 + inflation')}`
 )}
-${fpWhere("The balance, in contrast, grows at the <em>real</em> growth rate (nominal growth deflated by inflation), so a portfolio that only grows with inflation keeps its balance flat in today's dollars while its basis shrinks by 1 ÷ ( 1 + inflation ) each year. That is why the unrealized gain share of a portfolio tends to rise over time.")}
+${fpWhere("The balance, in contrast, grows at the <em>real</em> growth rate (nominal growth deflated by inflation), so a portfolio that only grows with inflation keeps its balance flat in today's dollars while its basis shrinks by " + fpFr('1', '1 + inflation') + " each year. That is why the unrealized gain share of a portfolio tends to rise over time.")}
 <p><em>Step-up at death.</em> At the start of the year, for a tracked portfolio that has not been stepped up before (it happens once):</p>
 ${fpPw('basis', [
   ['value', 'if the step-up applies'],
@@ -506,7 +518,7 @@ ${fpEq(
 <h3 id="f-re">Real estate <a class="fp-top" href="#toc">↑</a></h3>
 <p>Each person can hold any number of properties (Add / Remove on the Real estate card). A property is a passive asset: it has no dividends, tax-exempt income, foreign tax credit, AUM fee or portfolio type, is never sold to pay expenses unless the <em>Expense shortfall withdrawal order</em> assumption lists it, and so has no effect on income, expenses or tax until it is sold (the optional Sell setting, below, or a shortfall sale). Its value is entered in today's dollars; the app computes no tax on it unless it is sold. Let <em>V</em> be the start-of-year value, the amount plotted on the Asset Value chart:</p>
 ${fpEq(`V<sub>0</sub> = value entered`, `V<sub>next</sub> = V × ( 1 + real growth )`)}
-${fpWhere("Real growth follows the Annual change setting, in today's dollars: Tracks inflation = 0%; Inflation ± X% = X% ÷ ( 1 + inflation ); Custom annual % = ( 1 + X% ) ÷ ( 1 + inflation ) − 1; Fixed $ = 1 ÷ ( 1 + inflation ) − 1. The default is Tracks inflation, so the value stays flat in today's dollars.")}
+${fpWhere("Real growth follows the Annual change setting, in today's dollars: Tracks inflation = 0%; Inflation ± X% = " + fpFr('X%', '1 + inflation') + "; Custom annual % = " + fpFr('1 + X%', '1 + inflation') + " − 1; Fixed $ = " + fpFr('1', '1 + inflation') + " − 1. The default is Tracks inflation, so the value stays flat in today's dollars.")}
 <p><strong>Cost basis.</strong> The basis is entered in today's dollars (a blank basis is treated as no unrealized gain today, and a basis above the value is capped at the value). Like a portfolio's basis it is a fixed nominal amount, so it erodes with inflation, and the unrealized gain and the basis % shown in the Asset Value popup follow from it:</p>
 ${fpEq(
   `basis<sub>0</sub> = cost basis entered   (blank = <em>V</em><sub>0</sub>;&ensp;at most <em>V</em><sub>0</sub>)`,
@@ -521,7 +533,7 @@ ${fpEq(
   `2. Gain = max( 0,&ensp;V − exemption × owners alive − basis ) is realized LTCG that year;&ensp;Sale tax = (TT + state tax)<sub>with the gain</sub> − (TT + state tax)<sub>without it</sub>&ensp;(the state part is 0 unless State income tax is on; California taxes the gain as ordinary income, Washington\'s capital-gains tax excludes real estate, so it adds nothing there)`,
   `3. Forwarded to the designated portfolio: V − Sale tax, with a cost basis of the same amount (100%)`
 )}
-${fpWhere("V is the value at the sale. The exemption is the per-owner amount entered on the property (for example the $250,000 home-sale exclusion). It is a fixed nominal amount, so like the cost basis it erodes with inflation in today's dollars (the amount entered ÷ (1 + inflation)<sup>years</sup>), and it is counted for each owner alive that year: the owner, plus the spouse when the property is jointly owned. The gain goes through the household's tax like portfolio LTCG (SCGL shield first, then the qualified brackets, NIIT and the Social Security effect), so the sale tax is the extra tax it causes; that tax is paid out of the sale, not by household expenses. An age or LTC sale is made at the end of its year at that year's end value, so the portfolio has the money from the next year; a passing sale is at the start of the final year with no gain. The designated portfolio is the one chosen on the property, else the owner's first non-IDGT portfolio, then the spouse's (if none can receive it, the property is kept). A jointly owned property is sold only while the owner or the spouse is alive.")}
+${fpWhere("V is the value at the sale. The exemption is the per-owner amount entered on the property (for example the $250,000 home-sale exclusion). It is a fixed nominal amount, so like the cost basis it erodes with inflation in today's dollars (" + fpFr('the amount entered', '(1 + inflation)<sup>years</sup>') + "), and it is counted for each owner alive that year: the owner, plus the spouse when the property is jointly owned. The gain goes through the household's tax like portfolio LTCG (SCGL shield first, then the qualified brackets, NIIT and the Social Security effect), so the sale tax is the extra tax it causes; that tax is paid out of the sale, not by household expenses. An age or LTC sale is made at the end of its year at that year's end value, so the portfolio has the money from the next year; a passing sale is at the start of the final year with no gain. The designated portfolio is the one chosen on the property, else the owner's first non-IDGT portfolio, then the spouse's (if none can receive it, the property is kept). A jointly owned property is sold only while the owner or the spouse is alive.")}
 <p><strong>Asset Value chart.</strong> Real estate is stacked above the brokerage portfolios and below the IRAs. It is not reduced by either withdraw cost slider. The dotted cost-basis line inside each property's band plots at:</p>
 ${fpEq(`line height = top of everything stacked below the band + basis`)}
 <p>so it sits at the basis % of the way up the band, and the part of the band above it is the unrealized gain.</p>
@@ -542,19 +554,19 @@ ${fpWhere("The sum runs over the years j in that window that have a value and ar
 <p>The Monte Carlo card re-runs the whole projection many times on a private copy of the scenario. Every trial is derived from the seed and the trial number, so the same seed gives the same trials; a part switched off uses the scenario\'s own figure. With every part off a trial equals the scenario exactly. Nothing here changes the scenario\'s own calculations.</p>
 <p><strong>Returns.</strong> Every growth rate is multiplied each year by a lognormal factor whose average is exactly 1, so the average return is the one entered and only the spread is added.</p>
 ${fpEq(
-  `factor = exp( σ × z − σ² ÷ 2 )`,
+  `factor = exp( σ × z − ${fpFr('σ²', '2')} )`,
   `z = √ρ × z<sub>market</sub> + √( 1 − ρ ) × z<sub>own</sub>&emsp;(equity-like assets);&emsp;z = z<sub>real estate</sub>&emsp;(property)`
 )}
 ${fpWhere('σ is the equity volatility (or the real estate volatility for property), ρ the correlation of each portfolio with the market shock, and each z an independent standard normal draw per year.')}
 <p><strong>Lifespans.</strong> Each person\'s passing age is drawn from a Gompertz survival curve conditional on being alive today, capped at 110; it replaces the "passes at age" setting.</p>
-${fpEq(`P( alive at age t | alive at age a ) = exp( − e<sup>(a − m) ÷ b</sup> × ( e<sup>(t − a) ÷ b</sup> − 1 ) )`)}
+${fpEq(`P( alive at age t | alive at age a ) = exp( − e<sup>${fpFr('a − m', 'b')}</sup> × ( e<sup>${fpFr('t − a', 'b')}</sup> − 1 ) )`)}
 ${fpWhere('m is the modal age at death and b the spread (years), both set in the card.')}
 <p><strong>Long Term Care.</strong> A person needs care with the entered probability, not before 65 and only if they live past the start. Years of care are lognormal around the entered median and end at passing; the annual cost is the scenario\'s cost times a mean-1 lognormal factor. This replaces every LTC card, including an inheritance source\'s.</p>
 <p><strong>Inflation.</strong> Yearly inflation follows an AR(1) process around the scenario\'s rate, limited to the range −2% to 12%:</p>
 ${fpEq(`inflation<sub>k</sub> = scenario rate + φ × ( inflation<sub>k−1</sub> − scenario rate ) + σ<sub>π</sub> × z<sub>k</sub>`)}
 ${fpWhere('φ is the persistence and σ<sub>π</sub> the yearly volatility (percentage points). Because the projection is in today\'s dollars and Social Security COLA and indexed brackets follow inflation, this moves only what is fixed in nominal dollars: a pension without COLA, un-indexed tax thresholds, cost basis, depreciation, a home-sale exclusion and any growth entered as a fixed or custom nominal rate. Growth entered as "inflation ± X%" keeps its real rate.')}
-<p><strong>Inheritance.</strong> Each source plan gets its own lifespan, care and the household\'s market shocks, using the table of that plan\'s asset values stored at import. The asset arrives in the year that plan\'s last person passes, scaled by (value from the table ÷ the plan\'s own value), then reduced by the haircut %.</p>
-<p><strong>Result.</strong> A trial <em>stays funded</em> when no year has more than $1 of unpaid expenses (the same condition as the UNFUNDED tag). Success rate = trials that stayed funded ÷ all trials. Each failure is given one main cause, by a fixed order of priority, and the risk-factor table compares the failure rate with and without each factor. Not random: Social Security and pension amounts, and tax law.</p>
+<p><strong>Inheritance.</strong> Each source plan gets its own lifespan, care and the household\'s market shocks, using the table of that plan\'s asset values stored at import. The asset arrives in the year that plan\'s last person passes, scaled by (${fpFr('value from the table', 'the plan\'s own value')}), then reduced by the haircut %.</p>
+<p><strong>Result.</strong> A trial <em>stays funded</em> when no year has more than $1 of unpaid expenses (the same condition as the UNFUNDED tag). Success rate = ${fpFr('trials that stayed funded', 'all trials')}. Each failure is given one main cause, by a fixed order of priority, and the risk-factor table compares the failure rate with and without each factor. Not random: Social Security and pension amounts, and tax law.</p>
 
 <h3 id="f-panic">Systemic panic (correlation convergence) <a class="fp-top" href="#toc">↑</a></h3>
 <p><strong>Systemic panic</strong> (optional). In a <em>panic year</em> the correlation between assets rises. A year is a panic year when its market shock is below the trigger t (for example −1.5), or when one of the previous H − 1 years was (H is how long the panic lasts):</p>
@@ -566,9 +578,9 @@ ${fpWhere('With the option set, property uses ρ<sub>re</sub> instead of 0 in a 
 <p>Because ρ now depends on the market shock, z is no longer a standard normal and the factor above would no longer average 1. The factor is therefore divided by its exact average, so the average return stays the one entered:</p>
 ${fpEq(
   `factor = ${fpFr('exp( σ × z )', 'M<sub>k</sub>')}`,
-  `M<sub>k</sub> = e<sup>σ² ÷ 2</sup> × [ u × ( Φ( t − σ√ρ<sub>panic</sub> ) + 1 − Φ( t − σ√ρ ) ) + ( 1 − u ) ]`
+  `M<sub>k</sub> = e<sup>${fpFr('σ²', '2')}</sup> × [ u × ( Φ( t − σ√ρ<sub>panic</sub> ) + 1 − Φ( t − σ√ρ ) ) + ( 1 − u ) ]`
 )}
-${fpWhere('Φ is the standard normal distribution function and u = ( 1 − Φ(t) )<sup>min( k, H − 1 )</sup> the chance that no earlier year of the window was a panic year. With the option off, M = e<sup>σ² ÷ 2</sup> and the factor is the one above.')}
+${fpWhere('Φ is the standard normal distribution function and u = ( 1 − Φ(t) )<sup>min( k, H − 1 )</sup> the chance that no earlier year of the window was a panic year. With the option off, M = e<sup>' + fpFr("σ²", "2") + '</sup> and the factor is the one above.')}
 
 <h2 id="g-chat">Chat what-if scenarios <a class="fp-top" href="#toc">↑ contents</a></h2>
 <h3 id="f-chatrun">How a scenario is run <a class="fp-top" href="#toc">↑</a></h3>
@@ -576,7 +588,7 @@ ${fpWhere('Φ is the standard normal distribution function and u = ( 1 − Φ(t)
 <h3 id="f-chatlev">How the levers change the scenario <a class="fp-top" href="#toc">↑</a></h3>
 <p>Each lever sets every field the planner needs together, so it cannot be silently ignored. The arithmetic ones:</p>
 ${fpEq(
-  `living<sub>new</sub> = living × ( 1 + p ÷ 100 ) &ensp;(a percent change p)`,
+  `living<sub>new</sub> = living × ( 1 + ${fpFr('p', '100')} ) &ensp;(a percent change p)`,
   `growth<sub>new</sub> = growth + Δ &ensp;(returns lever, Δ in percentage points)`
 )}
 ${fpWhere('The returns lever adds Δ to each enabled asset\'s growth setting: "inflation" becomes "inflation + Δ", "inflation ± x" becomes "inflation ± ( x + Δ )", "custom" x % becomes ( x + Δ ) %, and a flat setting becomes Δ %. All assets are shifted unless the lever names a type.')}

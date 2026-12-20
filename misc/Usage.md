@@ -257,7 +257,7 @@ The page follows the system's light / dark setting by itself (macOS, Windows, iO
 
 The four charts are the same size, in a 2 × 2 grid.
 
-- **Annual Household Income:** income by source. The pre-tax IRA's annual withdraw is drawn as two bands: **Roth conversion (taxed as ordinary income)** and the plain **Pre-tax IRA withdraw**. Inherited IRA withdrawals have their own bands (the Roth one is untaxed and not in MAGI). Stock-option gains that count as wages are their own red band, **Wage from stock options**, just above **Wage** (which is the salary only); hover for each person's share, and Popup Details adds the shares released that year. Gains set to count as capital gains are in the Long-term gains band.
+- **Annual Household Income:** income by source. The pre-tax IRA's annual withdraw is drawn as two bands: **Roth conversion (taxed as ordinary income)** and the plain **Pre-tax IRA withdraw**. Inherited IRA withdrawals have their own bands (the Roth one is untaxed and not in MAGI). Stock-option gains that count as wages are their own red band, **Wage from stock options**, just above **Wage** (which is the salary only); hover for each person's share, and Popup Details adds the shares exercised that year. Gains set to count as capital gains are in the Long-term gains band.
 - **MAGI chart** (top right):
   - Your MAGI, stacked in the same colors (Social Security counts only its taxable part).
   - Thin solid lines at the IRMAA brackets, each labeled with the bracket's income and the extra Medicare Part B cost over the standard premium (for example `$218k +40%`).

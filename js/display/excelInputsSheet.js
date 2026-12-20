@@ -189,6 +189,21 @@ function xlsxInputsSheet(proj, trial) {
     const w = p.wage || {};
     put('Wage income', yn(w.enabled));
     put('  amount / yr', Number(w.amount) || 0, {fmt: XLSX_MONEY});
+    const stk = p.stock || {};
+    put('Stock options', yn(stk.enabled));
+    const qtxt = (q, y) => `Q${q} ${y}`,
+      ivTxt = (ivs, rate) =>
+        (ivs || []).map(iv => `every ${iv.p} quarter(s) for ${iv.n} ${rate ? 'vests at ' + iv.r + '% of the grant each' : 'exercises'}`).join('; ');
+    (stk.grants || []).forEach((g, gi) => {
+      put(`  grant ${gi + 1}: ${(g.name && g.name.trim()) || 'Grant ' + (gi + 1)}`, g.type === 'sar' ? 'SAR (Stock Appreciation Right Grant)' : 'RSU (Restricted Stock Unit Grant)');
+      put('    shares', Number(g.shares) || 0, {fmt: '#,##0.00'});
+      put('    grant price / share (nominal $)', Number(g.grantPrice) || 0, {fmt: '#,##0.00', note: g.type === 'sar' ? 'SAR value = market price − grant price' : 'RSU: the basis'});
+      put('    market price / share', Number(g.marketPrice) || 0, {fmt: '#,##0.00', note: g.marketFuture ? 'future $: a fixed nominal price' : "today's $: held flat in today's dollars"});
+      put('    vest start', qtxt(g.vestQ, g.vestY));
+      put('    vest intervals', ivTxt(g.vestIv, true));
+      put('    exercise', g.excSame ? 'on the vest schedule' : `start ${qtxt(g.excQ, g.excY)}: ${ivTxt(g.excIv, false)}`);
+      put('    value counts as', g.wage !== false ? 'wage (ordinary income + payroll tax)' : g.type === 'sar' ? 'long-term capital gain' : 'long-term capital gain of value − basis');
+    });
     const s = p.ss || {};
     put('Social Security', yn(s.enabled));
     put('  PIA / month', Number(s.pia) || 0, {fmt: XLSX_MONEY});

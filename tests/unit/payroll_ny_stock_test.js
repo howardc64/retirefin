@@ -12,8 +12,8 @@ ok('NY no recapture at NY AGI 100k', near(J('nyTax(100000,100000,false)'), J('ca
 // payroll
 const pr = JSON.parse(J('JSON.stringify(computePayrollTax([250000,0],"single",1))'));
 ok('payroll SS+Medicare+Addl+FUTA', near(pr.ss, 11439) && near(pr.med, 3625) && near(pr.addlMedicare, 450) && near(pr.futa, 42));
-// stock schedule: 1600 shares, 16 quarters from Q1 2025, release from Q1 2026 -> first release 5 installments
-const s = JSON.parse(J('JSON.stringify(stockSchedule({shares:1600,vestQ:1,vestY:2025,vestN:16,relQ:1,relY:2026},new Date(2026,9,25)))'));
+// stock schedule (a grant saved in the old format, migrated): 1600 shares, 16 quarters from Q1 2025, release from Q1 2026 -> first release 5 installments
+const s = JSON.parse(J('JSON.stringify(stockSchedule(migrateStockGrant({shares:1600,vestQ:1,vestY:2025,vestN:16,relQ:1,relY:2026}),new Date(2026,9,25)))'));
 ok('first release = 5 installments', s[0].shares === 500 && s.reduce((a, r) => a + r.shares, 0) === 1600);
 ok('releases before today flagged', s.filter(r => r.past).length === 3 && !s[3].past);
 // projection
@@ -35,18 +35,18 @@ J(`state.stateTax={enabled:true,state:'NYC'}`);
 const nyc = JSON.parse(J('JSON.stringify(computeProjection().rows[1])')).stateTax;
 ok('NYC tax > NY tax > 0', ny > 5000 && nyc > ny * 1.3);
 // stock options: wage vs capital gain
-J(`state.stateTax={enabled:false,state:'CA'}; const g=defaultStockGrant(); g.shares=400;g.marketPrice=50;g.grantPrice=0;g.vestY=THIS_YEAR+1;g.vestQ=1;g.vestN=4;g.relY=THIS_YEAR+1;g.relQ=1;
+J(`state.stateTax={enabled:false,state:'CA'}; const g=defaultStockGrant(); g.shares=400;g.marketPrice=50;g.grantPrice=0;g.marketFuture=false;g.vestY=THIS_YEAR;g.vestQ=4;g.vestIv=[{p:1,n:4,r:25}];g.excY=THIS_YEAR;g.excQ=4;g.excIv=[{p:1,n:4}];
  state.people[0].stock={enabled:true,hidden:false,grants:[g]};`);
 let r1 = JSON.parse(J('JSON.stringify(computeProjection().rows[1])'));
 ok('stock gain counts as wage (checked)', near(r1.stockWageTotal, 20000, 0.5) && r1.stockLtcgTotal === 0);
 J('state.people[0].stock.grants[0].wage=false');
 r1 = JSON.parse(J('JSON.stringify(computeProjection().rows[1])'));
 ok('stock gain as capital gain (unchecked)', r1.stockWageTotal === 0 && near(r1.stockLtcgTotal, 20000, 0.5) && r1.ltcg >= 20000);
-J('state.people[0].stock.grants[0].vestY=2020; state.people[0].stock.grants[0].relY=2020');
+J('state.people[0].stock.grants[0].vestY=2020; state.people[0].stock.grants[0].excY=2020');
 ok('releases before today skipped', JSON.parse(J('JSON.stringify(computeProjection().rows.reduce((a,r)=>a+r.stockWageTotal+r.stockLtcgTotal,0))')) === 0);
 // save / load keeps grants and fills fields
 J(`state=hydrateState(JSON.parse(JSON.stringify(Object.assign(defaultState(),{people:[Object.assign(defaultPerson(0),{stock:{enabled:true,hidden:false,grants:[{name:'x',shares:5}]}}),defaultPerson(1)]}))))`);
-ok('hydrate fills grant fields', J('state.people[0].stock.grants[0].wage') === true && J('state.people[0].stock.grants[0].vestN') === 16);
+ok('hydrate fills grant fields', J('state.people[0].stock.grants[0].wage') === true && J('state.people[0].stock.grants[0].vestIv[0].n') === 16 && J('state.people[0].stock.grants[0].type') === 'rsu');
 ok('income card order has stock after wage', J('normalizeIncomeOrder(["wage","ss"]).slice(0,3).join()') === 'wage,stock,ss');
 
 // payroll tax is not deductible: income tax is computed on the wage after the pre-tax contribution, not on the wage after payroll tax
@@ -70,6 +70,64 @@ ok('no state payroll tax while State income tax is off', off.stateTotal === 0);
 // stock: market price in future $ is a fixed nominal price
 ok('stockGain today\'s $ default', near(J('stockGain({shares:100,market:50,grant:0},1.5)'), 5000));
 ok('stockGain future $ divides by price level', near(J('stockGain({shares:100,market:50,grant:0,marketFuture:true},1.25)'), 4000));
-ok('new grant defaults to today\'s $', J('defaultStockGrant(1).marketFuture') === false);
+ok('new grant defaults to future $', J('defaultStockGrant(1).marketFuture') === true);
+
+// ── grant types, interval schedules, migration, basis ──
+const SCH = (g, extra) => JSON.parse(J(`(()=>{const g=Object.assign(defaultStockGrant(),${g});const s=stockSchedule(g,new Date(2000,0,1));return JSON.stringify({rows:s.map(r=>[r.y,r.q,Math.round(r.shares*100)/100,Math.round(r.vestedTotal*100)/100,Math.round(r.exercisedTotal*100)/100]),un:Math.round(s.unexercised*100)/100})})()`));
+// 1-year cliff (1 vest after 4 quarters), then 12 quarterly vests; exercise once a year, 3 times, starting a year after the grant
+let sc = SCH(`{shares:1000,vestQ:1,vestY:2030,vestIv:[{p:4,n:1,r:10},{p:1,n:12,r:7.5}],excQ:1,excY:2030,excIv:[{p:4,n:3}]}`);
+ok('cliff: first exercise 4 quarters after start delivers the cliff vest (10%)', sc.rows[0][0] === 2031 && sc.rows[0][1] === 1 && sc.rows[0][2] === 100 && sc.rows[0][3] === 100);
+ok('yearly exercise 2 = 4 quarterly vests', sc.rows[1][0] === 2032 && sc.rows[1][2] === 300 && sc.rows[1][4] === 400);
+ok('exercise 3 takes the next 4; the rest never exercised', sc.rows.length === 3 && sc.rows[2][4] === 700 && sc.un === 300);
+// the same quarter twice (period never below 1) and an exercise before anything vests
+sc = SCH(`{shares:100,vestQ:1,vestY:2030,vestIv:[{p:1,n:4,r:25}],excQ:1,excY:2030,excIv:[{p:1,n:6}]}`);
+ok('exercises from the first vest on, extra exercises with nothing new are dropped', sc.rows.length === 4 && sc.rows.every(r => r[2] === 25) && sc.un === 0);
+// intervals: periods stack from the last event of the previous interval
+ok('stockEventIndexes stacks intervals', J('stockEventIndexes(1,2030,[{p:4,n:1},{p:2,n:2}]).map(i=>i-2030*4).join()') === '4,6,8');
+// types
+ok('RSU value = market price', near(J('stockGain({type:"rsu",shares:100,market:50,grant:20},1)'), 5000));
+ok('SAR value = market − grant price', near(J('stockGain({type:"sar",shares:100,market:50,grant:20},1)'), 3000));
+ok('SAR underwater is worth 0', J('stockGain({type:"sar",shares:100,market:10,grant:20},1)') === 0);
+ok('RSU basis = grant price (nominal, deflated)', near(J('stockBasis({type:"rsu",shares:100,market:50,grant:20},1.25)'), 1600) && J('stockBasis({type:"sar",shares:100,market:50,grant:20},1)') === 0);
+ok('a rel without a type is a SAR (old behaviour)', near(J('stockGain({shares:100,market:50,grant:20},1)'), 3000));
+// RSU through the projection: wage = whole value; capital gain = value − basis, the basis is cash
+J(`state=defaultState(); state.filingStatus='single'; state.stateTax={enabled:false,state:'CA'}; state.inflation=0;
+ const g2=defaultStockGrant(); g2.type='rsu'; g2.shares=400;g2.marketPrice=50;g2.grantPrice=10;g2.marketFuture=false;
+ g2.vestY=THIS_YEAR;g2.vestQ=4;g2.vestIv=[{p:1,n:4,r:25}];g2.excY=THIS_YEAR;g2.excQ=4;g2.excIv=[{p:1,n:4}];
+ state.people[0].stock={enabled:true,hidden:false,grants:[g2]};`);
+let q1 = JSON.parse(J('JSON.stringify(computeProjection().rows[1])'));
+ok('RSU wage = shares × market price (grant price not subtracted)', near(q1.stockWageTotal, 20000, 0.5) && q1.stockLtcgTotal === 0);
+J('state.people[0].stock.grants[0].wage=false');
+q1 = JSON.parse(J('JSON.stringify(computeProjection().rows[1])'));
+ok('RSU as capital gain: taxable = value − basis', q1.stockWageTotal === 0 && near(q1.stockLtcgTotal, 16000, 0.5));
+J('state.people[0].stock.grants[0].type="sar"');
+q1 = JSON.parse(J('JSON.stringify(computeProjection().rows[1])'));
+ok('SAR as capital gain: gain = market − grant', near(q1.stockLtcgTotal, 16000, 0.5));
+J('state.people[0].stock.grants[0].type="sar"; state.people[0].stock.grants[0].wage=true');
+q1 = JSON.parse(J('JSON.stringify(computeProjection().rows[1])'));
+ok('SAR as wage: market − grant', near(q1.stockWageTotal, 16000, 0.5));
+// migration of a grant saved before the interval schedules: the same dates
+const mg = JSON.parse(J(`JSON.stringify(migrateStockGrant({name:'old',shares:160,grantPrice:1,marketPrice:5,vestQ:2,vestY:2030,vestN:16,relQ:3,relY:2031,wage:true,showAll:false}))`));
+ok('migration → sar, today\'s $, one 1-quarter interval each', mg.type === 'sar' && mg.marketFuture === false && mg.vestIv.length === 1 && mg.vestIv[0].p === 1 && mg.vestIv[0].n === 16 && mg.vestN === undefined && mg.relQ === undefined);
+const oldRel = JSON.parse(J(`(()=>{ // the old rules, written out: installment j at the end of quarter v0+j; first release catches up, then one a quarter
+  const v0=2030*4+1,r0=2031*4+2,n=16,per=10,out=[];const last=Math.max(v0+n-1,r0);
+  out.push([r0,per*Math.max(0,Math.min(n,r0-v0+1))]);for(let q=r0+1;q<=last;q++)if(q>=v0&&q<v0+n)out.push([q,per]);return JSON.stringify(out)})()`));
+const newRel = JSON.parse(J(`(()=>{const g=migrateStockGrant({shares:160,vestQ:2,vestY:2030,vestN:16,relQ:3,relY:2031});return JSON.stringify(stockSchedule(g,new Date(2000,0,1)).map(r=>[r.qi,r.shares]))})()`));
+ok('migrated schedule has the old dates and shares', JSON.stringify(oldRel) === JSON.stringify(newRel) && newRel.length > 5);
+const hy = JSON.parse(J(`JSON.stringify(hydrateState(JSON.parse(JSON.stringify(Object.assign(defaultState(),{people:[Object.assign(defaultPerson(0),{stock:{enabled:true,hidden:false,grants:[{name:'old',shares:8,vestQ:1,vestY:2030,vestN:8,relQ:1,relY:2030}]}}),defaultPerson(1)]})))).people[0].stock.grants[0])`));
+ok('hydrate migrates an old grant', hy.type === 'sar' && hy.marketFuture === false && hy.vestIv[0].n === 8 && hy.excIv.length === 1);
+// vest rate (% of the grant per vest): unequal rates, a total over 100 % is capped, under 100 % leaves shares unvested
+sc = SCH(`{shares:200,vestQ:1,vestY:2030,vestIv:[{p:1,n:1,r:50},{p:1,n:2,r:20}],excQ:1,excY:2030,excIv:[{p:1,n:4}]}`);
+ok('unequal vest rates', sc.rows.length === 3 && sc.rows[0][2] === 100 && sc.rows[1][2] === 40 && sc.rows[2][4] === 180 && sc.un === 0);
+sc = SCH(`{shares:200,vestQ:1,vestY:2030,vestIv:[{p:1,n:3,r:50}],excQ:1,excY:2030,excIv:[{p:1,n:4}]}`);
+ok('rates over 100% are capped at the grant', sc.rows[sc.rows.length - 1][4] === 200 && sc.rows.length === 2);
+ok('stockSchedule reports the rate total', J('stockSchedule(Object.assign(defaultStockGrant(),{shares:10}),new Date()).ratePct') === 100);
+const fmt = JSON.parse(J(`JSON.stringify(migrateStockGrant({shares:8,vestQ:1,vestY:2030,vestIv:[{p:4,n:1},{p:1,n:3}],excQ:1,excY:2030,excIv:[{p:1,n:2}],type:'rsu',marketFuture:true}).vestIv)`));
+ok('intervals saved without a rate get equal installments', fmt.length === 2 && fmt.every(iv => iv.r === 25));
+ok('migrated old grant has rate 100/n', J('migrateStockGrant({shares:8,vestQ:1,vestY:2030,vestN:8}).vestIv[0].r') === 12.5);
+ok('new vest interval default 6.25 x 16', J('defaultStockGrant().vestIv[0].r') === 6.25);
+// exercise on the vest schedule
+sc = SCH(`{shares:100,vestQ:1,vestY:2030,vestIv:[{p:4,n:1,r:40},{p:2,n:2,r:30}],excSame:true,excQ:1,excY:2000,excIv:[{p:1,n:1}]}`);
+ok('excSame: one exercise per vest, same dates and shares', sc.rows.length === 3 && sc.rows.map(r => r[2]).join() === '40,30,30' && sc.rows[0][0] === 2031 && sc.rows[1][1] === 3 && sc.un === 0);
 console.log(bad ? bad + ' FAILED' : 'all passed');
 process.exit(bad ? 1 : 0);

@@ -1906,7 +1906,7 @@
         null
        ],
        "fill": true,
-       "info": "Gains from stock-option / RSU releases that count as wages (Stock options card): shares × (market price − grant price) in the release year. Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band.",
+       "info": "Value of the RSU / SAR exercises that count as wages (Stock options card) in the exercise year: an RSU is worth shares × market price, a SAR shares × (market price − grant price). Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band.",
        "label": "Wage from stock options",
        "pointRadius": 0,
        "spanGaps": false,
@@ -3489,7 +3489,7 @@
         null
        ],
        "fill": true,
-       "info": "Gains from stock-option / RSU releases that count as wages (Stock options card): shares × (market price − grant price) in the release year. Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band. This band is the part of this income source that goes into modified adjusted gross income (MAGI). Medicare IRMAA surcharges are set by the MAGI of two years earlier; the thin solid IRMAA lines mark where each surcharge tier starts.",
+       "info": "Value of the RSU / SAR exercises that count as wages (Stock options card) in the exercise year: an RSU is worth shares × market price, a SAR shares × (market price − grant price). Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band. This band is the part of this income source that goes into modified adjusted gross income (MAGI). Medicare IRMAA surcharges are set by the MAGI of two years earlier; the thin solid IRMAA lines mark where each surcharge tier starts.",
        "label": "Wage from stock options",
        "pointRadius": 0,
        "spanGaps": false,
@@ -4686,7 +4686,7 @@
         null
        ],
        "fill": true,
-       "info": "Gains from stock-option / RSU releases that count as wages (Stock options card): shares × (market price − grant price) in the release year. Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band. This band is the part of this source that is taxable ordinary income after the deduction was taken off the bottom of the stack. The thin solid dark lines are the ordinary tax-bracket limits, labeled with the rate that applies above each line.",
+       "info": "Value of the RSU / SAR exercises that count as wages (Stock options card) in the exercise year: an RSU is worth shares × market price, a SAR shares × (market price − grant price). Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band. This band is the part of this source that is taxable ordinary income after the deduction was taken off the bottom of the stack. The thin solid dark lines are the ordinary tax-bracket limits, labeled with the rate that applies above each line.",
        "label": "Wage from stock options",
        "order": 3,
        "pointRadius": 0,
@@ -12612,6 +12612,7 @@
    "stateTax": 0,
    "std": 32200,
    "stdDeduction": 32200,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -12621,6 +12622,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -12959,6 +12961,7 @@
    "stateTax": 0,
    "std": 32200,
    "stdDeduction": 32200,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -12968,6 +12971,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -13306,6 +13310,7 @@
    "stateTax": 0,
    "std": 33850,
    "stdDeduction": 33850,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -13315,6 +13320,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -13653,6 +13659,7 @@
    "stateTax": 0,
    "std": 33850,
    "stdDeduction": 33850,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -13662,6 +13669,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -14000,6 +14008,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -14009,6 +14018,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -14347,6 +14357,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -14356,6 +14367,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -14694,6 +14706,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -14703,6 +14716,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -15041,6 +15055,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -15050,6 +15065,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -15388,6 +15404,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -15397,6 +15414,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -15735,6 +15753,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -15744,6 +15763,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -16082,6 +16102,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -16091,6 +16112,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -16429,6 +16451,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -16438,6 +16461,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -16776,6 +16800,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -16785,6 +16810,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -17123,6 +17149,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -17132,6 +17159,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -17470,6 +17498,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -17479,6 +17508,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -17817,6 +17847,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -17826,6 +17857,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -18164,6 +18196,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -18173,6 +18206,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -18511,6 +18545,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -18520,6 +18555,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -18858,6 +18894,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -18867,6 +18904,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -19205,6 +19243,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -19214,6 +19253,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -19552,6 +19592,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -19561,6 +19602,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -19899,6 +19941,7 @@
    "stateTax": 0,
    "std": 35500,
    "stdDeduction": 35500,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -19908,6 +19951,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -20243,6 +20287,7 @@
    "stateTax": 0,
    "std": 18150,
    "stdDeduction": 18150,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -20252,6 +20297,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -20587,6 +20633,7 @@
    "stateTax": 0,
    "std": 18150,
    "stdDeduction": 18150,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -20596,6 +20643,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -20931,6 +20979,7 @@
    "stateTax": 0,
    "std": 18150,
    "stdDeduction": 18150,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -20940,6 +20989,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -21275,6 +21325,7 @@
    "stateTax": 0,
    "std": 18150,
    "stdDeduction": 18150,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -21284,6 +21335,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -21619,6 +21671,7 @@
    "stateTax": 0,
    "std": 18150,
    "stdDeduction": 18150,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -21628,6 +21681,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -21963,6 +22017,7 @@
    "stateTax": 0,
    "std": 18150,
    "stdDeduction": 18150,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -21972,6 +22027,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -22307,6 +22363,7 @@
    "stateTax": 0,
    "std": 18150,
    "stdDeduction": 18150,
+   "stockBasisCashTotal": 0,
    "stockLtcgByPerson": [
     0,
     0
@@ -22316,6 +22373,7 @@
     0,
     0
    ],
+   "stockSharesTotal": 0,
    "stockWageByPerson": [
     0,
     0
@@ -24055,7 +24113,7 @@
         null
        ],
        "fill": true,
-       "info": "Gains from stock-option / RSU releases that count as wages (Stock options card): shares × (market price − grant price) in the release year. Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band.",
+       "info": "Value of the RSU / SAR exercises that count as wages (Stock options card) in the exercise year: an RSU is worth shares × market price, a SAR shares × (market price − grant price). Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band.",
        "label": "Wage from stock options",
        "pointRadius": 0,
        "spanGaps": false,
@@ -25298,7 +25356,7 @@
         null
        ],
        "fill": true,
-       "info": "Gains from stock-option / RSU releases that count as wages (Stock options card): shares × (market price − grant price) in the release year. Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band. This band is the part of this income source that goes into modified adjusted gross income (MAGI). Medicare IRMAA surcharges are set by the MAGI of two years earlier; the thin solid IRMAA lines mark where each surcharge tier starts.",
+       "info": "Value of the RSU / SAR exercises that count as wages (Stock options card) in the exercise year: an RSU is worth shares × market price, a SAR shares × (market price − grant price). Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band. This band is the part of this income source that goes into modified adjusted gross income (MAGI). Medicare IRMAA surcharges are set by the MAGI of two years earlier; the thin solid IRMAA lines mark where each surcharge tier starts.",
        "label": "Wage from stock options",
        "pointRadius": 0,
        "spanGaps": false,
@@ -26214,7 +26272,7 @@
         null
        ],
        "fill": true,
-       "info": "Gains from stock-option / RSU releases that count as wages (Stock options card): shares × (market price − grant price) in the release year. Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band. This band is the part of this source that is taxable ordinary income after the deduction was taken off the bottom of the stack. The thin solid dark lines are the ordinary tax-bracket limits, labeled with the rate that applies above each line.",
+       "info": "Value of the RSU / SAR exercises that count as wages (Stock options card) in the exercise year: an RSU is worth shares × market price, a SAR shares × (market price − grant price). Taxed as ordinary income and subject to payroll tax (a household expense), like the salary wage. Gains set to count as long-term capital gains are not here; they appear in the Long-term gains band. This band is the part of this source that is taxable ordinary income after the deduction was taken off the bottom of the stack. The thin solid dark lines are the ordinary tax-bracket limits, labeled with the rate that applies above each line.",
        "label": "Wage from stock options",
        "order": 3,
        "pointRadius": 0,

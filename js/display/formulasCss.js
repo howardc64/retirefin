@@ -19,6 +19,8 @@ function fpCss() {
   .fp-fr{display:inline-block;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.35;}
   .fp-fr .fp-n{display:block;padding:0 5px 2px;border-bottom:1px solid #1c1c1c;}
   .fp-fr .fp-d{display:block;padding:2px 5px 0;}
+  sup .fp-fr{font-size:.72em;margin:0 1px;line-height:1.15;vertical-align:middle;} sup .fp-fr .fp-n{padding:0 2px 1px;} sup .fp-fr .fp-d{padding:1px 2px 0;}
+  p .fp-fr,.fp-where .fp-fr{font-size:.95em;margin:0 2px;}
   .fp-brace{display:inline-block;vertical-align:middle;width:9px;height:4.6em;margin:0 6px 0 2px;border:1.5px solid #1c1c1c;border-right:none;border-radius:9px 0 0 9px;}
   .fp-pw{display:inline-table;vertical-align:middle;border-collapse:collapse;margin:0;width:auto;font-size:inherit;}
   .fp-pw td{border:none;padding:0 0 0 0;text-align:left;line-height:1.7;}

@@ -59,8 +59,17 @@ function xlsxMainColumns(proj, acctSheets, T) {
   );
   V('wageGross', 'Gross wage (before the pre-tax contribution and payroll tax; app value)', r => v(r.grossWageTotal));
   V('wagePretax', 'Pre-tax IRA/401(k) contribution (app value)', r => v(r.pretaxContribTotal));
-  V('wageStock', 'Stock-option gains counted as wage (app value)', r => v(r.stockWageTotal));
-  V('wageTaxable', 'Wage taxed as ordinary income (gross − pre-tax contribution + stock wage; payroll tax is not deducted; app value)', r => v(r.wageTaxableTotal));
+  V('stockShares', 'Stock grants: shares exercised this year (app value)', r => v(r.stockSharesTotal), '#,##0.00');
+  V('wageStock', 'Stock grants: value counted as wage (RSU: shares × market price; SAR: shares × (market − grant price); app value)', r => v(r.stockWageTotal));
+  V('stockLtcg', 'Stock grants: gain taxed as long-term capital gain (RSU: value − basis; included in LTCG realized below; app value)', r => v(r.stockLtcgTotal));
+  V('stockBasis', "Stock grants: RSU basis received as untaxed cash when the value is taxed as a capital gain (app value)", r => v(r.stockBasisCashTotal));
+  F(
+    'stockVal',
+    "Stock grants: value of this year's exercises (today's $)",
+    r => v(r.stockWageTotal) + v(r.stockLtcgTotal) + v(r.stockBasisCashTotal),
+    X => `${X('wageStock')}+${X('stockLtcg')}+${X('stockBasis')}`
+  );
+  V('wageTaxable', 'Wage taxed as ordinary income (gross − pre-tax contribution + stock grant wage; payroll tax is not deducted; app value)', r => v(r.wageTaxableTotal));
   V('payrollTax', 'Payroll tax: FICA + Additional Medicare + FUTA + CA SDI / WA PFML + WA Cares (paid as an expense, app value)', r => v(r.payrollTax));
   per('ssByPerson', 'Social Security (SS)', 'ss');
   F(

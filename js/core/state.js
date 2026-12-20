@@ -200,7 +200,18 @@ function hydrateState(loaded) {
       if (!Array.isArray(p.annuities)) p.annuities = [];
       p.annuities = p.annuities.map(a => merge(a, defaultAnnuity(0)));
       if (!p.stock || !Array.isArray(p.stock.grants)) p.stock = {enabled: false, hidden: true, grants: []};
-      p.stock.grants = p.stock.grants.map(g => merge(g, defaultStockGrant(0))); // fill fields an older save lacks (a grant has no default entry in the base shape)
+      p.stock.grants = p.stock.grants.map(g => {
+        const m = merge(migrateStockGrant(g), defaultStockGrant(0));
+        m.type = m.type === 'sar' ? 'sar' : 'rsu';
+        ['vestIv', 'excIv'].forEach(k => {
+          m[k] = (Array.isArray(m[k]) ? m[k] : []).map(iv => {
+            const o = {p: Math.max(1, Math.round(Number(iv && iv.p)) || 1), n: Math.max(1, Math.round(Number(iv && iv.n)) || 1)};
+            if (k === 'vestIv') o.r = Math.max(0, Number(iv && iv.r) || 0);
+            return o;
+          });
+        });
+        return m;
+      }); // fill fields an older save lacks (a grant has no default entry in the base shape)
       if (!Array.isArray(p.realEstate)) p.realEstate = [];
       p.realEstate = p.realEstate.map(r => {
         // Older real estate saves held the basis as a % of value (`basisPct`): convert to dollars.

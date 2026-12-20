@@ -648,3 +648,35 @@ select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3.
   .chat-assistant code{background:rgba(255,255,255,.10);}
   .inh-changed{color:var(--text) !important;}
 }
+
+/* Stock options: the complete schedule fits the card (scrolls sideways if it must) */
+.stk-table{width:100%;border-collapse:collapse;font-size:11px}
+.stk-table th,.stk-table td{padding:3px 5px;text-align:right;white-space:nowrap}
+.stk-table th:first-child,.stk-table td:first-child{text-align:left}
+.stk-table small{opacity:.7}
+.stk-table tr.stk-past td{opacity:.5}
+
+/* Stock options: one grant editor (js/input/stock.js). Controls are compact (3px 4px, like the other small inputs).
+   The column widths are variables because the name box is as wide as the Shares + Grant columns and the gap between them,
+   so the Type menu sits above Market. */
+.stk-grant{--stk-gap:8px;--stk-w-shares:84px;--stk-w-grant:96px;--stk-w-market:104px;--stk-w-type:84px;margin:0 0 8px;padding:10px 11px}
+.stk-grant .ttl{font-size:12px}
+.stk-grant .stk-btn{padding:2px 8px;font-size:10px}
+.stk-grant .stk-row{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:var(--stk-gap)}
+.stk-grant .stk-col{flex:0 0 var(--stk-w);min-width:0;margin:0}
+.stk-grant .stk-col label{white-space:nowrap}
+.stk-grant .field input[type=text],.stk-grant .field input[type=number],.stk-grant .field select{padding:3px 4px}
+.stk-grant .stk-col input[type=number]{text-align:right}
+.stk-grant .stk-col input,.stk-grant .stk-col select{width:var(--stk-w)}
+.stk-grant .field .stk-name{width:calc(var(--stk-w-shares) + var(--stk-w-grant) + var(--stk-gap))}
+.stk-grant .field .stk-y{width:76px;flex:0 0 76px;text-align:right}
+.stk-grant .field .stk-q{width:62px;flex:0 0 62px}
+.stk-grant .stk-ivs{margin-top:6px}
+.stk-grant .stk-iv{display:flex;align-items:center;gap:5px;flex-wrap:nowrap;margin:0 0 4px;white-space:nowrap}
+.stk-grant .stk-iv input{flex:none;padding:3px 4px;text-align:right}
+.stk-grant .stk-iv .stk-iv-p{width:44px}
+.stk-grant .stk-iv .stk-iv-n{width:52px}
+.stk-grant .stk-iv .stk-iv-r{width:62px}
+.stk-grant .stk-iv .stk-btn{padding:1px 7px;margin-left:auto}
+.stk-grant .stk-sum{display:block;max-height:none;overflow:visible}
+.stk-grant .stk-sched{min-width:0;overflow-x:auto}
