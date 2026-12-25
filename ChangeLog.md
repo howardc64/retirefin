@@ -352,3 +352,6 @@ New `docs/ANNUITY_DESIGN.md` (proposal, nothing built; market shocks reach a con
 - **First year is the whole tax year**: stock exercises already past this year are counted (only earlier years are skipped). Balances should be entered as of January 1.
 - Results differ from earlier versions; saved files load unchanged. `tests/baseline.json` and `tests/projection_golden.json` regenerated.
 
+## 392 — Stock options: market price per schedule entry
+- The complete schedule has an editable **Market $/share** for every exercise that is not skipped. It defaults to the grant's market price; a changed price is highlighted, used by the projection, saved with the plan and listed in the Excel inputs sheet. **Reset all to grant's market price** clears the changes.
+- Docs: a Stock options section in `misc/Usage.md`, the override rule in the design spec, and `ARCHITECTURE.md`.

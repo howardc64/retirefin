@@ -80,6 +80,11 @@ function stockSchedule(g, today) {
   out.unexercised = Math.max(0, vests.reduce((a, v) => a + v.shares, 0) - done);
   return out;
 }
+// The market price of the exercise in quarter `qi`: the price typed for that entry in the schedule (g.marketAdj[qi]), else the grant's market price. Same $ basis as the grant (marketFuture).
+function stockMarketAt(g, qi) {
+  const a = g && g.marketAdj && g.marketAdj[qi];
+  return Math.max(0, Number(a === undefined || a === null || a === '' ? g.marketPrice : a) || 0);
+}
 // What the projection counts for one person: byRow[k] = list of {type, shares, market, grant, isWage, marketFuture, name} for the exercises in calendar year THIS_YEAR + k of this tax year and later (this year's earlier exercises are included).
 // Exercises of a grant with no shares or a disabled card are not included.
 function stockReleasesByRow(person, today) {
@@ -95,7 +100,7 @@ function stockReleasesByRow(person, today) {
       (byRow[k] || (byRow[k] = [])).push({
         type: g.type === 'sar' ? 'sar' : 'rsu',
         shares: r.shares,
-        market: Math.max(0, Number(g.marketPrice) || 0),
+        market: stockMarketAt(g, r.qi),
         grant: Math.max(0, Number(g.grantPrice) || 0),
         isWage: g.wage !== false,
         marketFuture: !!g.marketFuture,

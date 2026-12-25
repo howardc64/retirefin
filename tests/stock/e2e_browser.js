@@ -78,6 +78,15 @@ const XLSX_STUB = "window.XLSX={utils:{},write(){},writeFile(){}};";
   await page.evaluate(() => stkIvSet(0, 0, "vest", 0, "r", 25)); // the interval left after the Remove above has a 0% rate (the rest of the grant), so give it one: an empty schedule has no table
   await page.click(G + ' label:has-text("Show the complete schedule") input');
   ok((await page.locator(G + " .stk-table").count()) === 1, "Show the complete schedule shows the table");
+  await page.evaluate(() => { const g = state.people[0].stock.grants[0]; g.vestY = g.excY = THIS_YEAR + 1; stkUpdateText(0, 0); });
+  const mkt = page.locator(G + " .stk-mkt").first();
+  const before = await page.locator(G + " [data-stk-val]").first().textContent();
+  await mkt.fill("");
+  await mkt.pressSequentially("321.5");
+  ok(Object.values((await grant0()).marketAdj)[0] === 321.5, "typing a schedule market price stores it for that entry");
+  ok((await mkt.evaluate((e) => e === document.activeElement)) && (await page.locator(G + " [data-stk-val]").first().textContent()) !== before, "the field keeps focus and the row value updates");
+  await page.locator(G + " .stk-reset").click();
+  ok(Object.keys((await grant0()).marketAdj).length === 0, "Reset all clears the adjustments");
   await page.click(G + ' button:has-text("Delete")');
   ok((await page.evaluate(() => state.people[0].stock.grants.length)) === 0, "Delete removes the grant");
   ok(errors.length === 0, "no script errors" + (errors.length ? ": " + errors.slice(0, 3).join(" | ") : ""));

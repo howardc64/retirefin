@@ -150,6 +150,27 @@ Each *Living expense & income* portfolio has a **Sales** list (not shown for IDG
 - The sale realizes long-term capital gain on the gain share of the balance (from the cost basis) and removes basis, so it is taxed like any asset sale.
 - It only happens while the portfolio is inside its age range. It combines with *Portfolio withdraw* (Tax & Optimizations): that one sells what room is left.
 
+### Stock options
+
+Each person has a **Stock options** card. Use **＋ Add grant** for each grant.
+
+- **Type:** an *RSU* is worth the market price per share (the grant price is its basis). A *SAR* is worth market price − grant price.
+- **Grant fields:** shares, **Grant ($/share)**, **Market ($/share)** and **Market $ in** (*Today's $*, held flat in today's dollars, or *Future $*, a fixed nominal price).
+- **Vesting and exercise:** each has a start (year, quarter) and one or more intervals. Vest rates should add up to 100%. Or tick **Exercise on the vest schedule**.
+- **Tax:** the value counts as wage by default. Unchecked, it is a long-term capital gain (for an RSU, value − basis).
+- Every exercise of this calendar year counts, including ones already past. Earlier years are skipped.
+
+#### Adjusting the market price of single entries
+
+Tick **Show the complete schedule**. Every entry that is not *skipped (past)* has its own **Market $/share** field.
+
+- It starts at the grant's **Market ($/share)** and follows it until you change it.
+- A changed price is highlighted and is used in the value, the summary and the projection.
+- Empty the field to restore one entry, or use **Reset all to grant's market price**.
+- A changed price is read in the same dollars as **Market $ in**, so switching that menu changes what it means.
+- Changes belong to the quarter. If a schedule edit removes that quarter, the price is kept and applies again if the quarter returns.
+- Changes are saved with the plan and listed in the Excel export's inputs.
+
 ### Hiding one person's column
 
 - In a married scenario every person's Income & Assets column has a **Hide** button at the top right. Hiding John collapses his column to a thin tab (his name, reading *John ▸ show*) and gives Jane's column the whole width of the input area; click the tab to bring him back. Hide Jane instead and John gets the width.

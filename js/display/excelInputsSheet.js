@@ -199,6 +199,11 @@ function xlsxInputsSheet(proj, trial) {
       put('    shares', Number(g.shares) || 0, {fmt: '#,##0.00'});
       put('    grant price / share (nominal $)', Number(g.grantPrice) || 0, {fmt: '#,##0.00', note: g.type === 'sar' ? 'SAR value = market price − grant price' : 'RSU: the basis'});
       put('    market price / share', Number(g.marketPrice) || 0, {fmt: '#,##0.00', note: g.marketFuture ? 'future $: a fixed nominal price' : "today's $: held flat in today's dollars"});
+      const adjTxt = stockSchedule(g, stockToday())
+        .filter(r => !r.past && g.marketAdj && g.marketAdj[r.qi] !== undefined)
+        .map(r => `Q${r.q} ${r.y}: ${stockMarketAt(g, r.qi)}`)
+        .join('; ');
+      if (adjTxt) put('    market price adjustments', adjTxt);
       put('    vest start', qtxt(g.vestQ, g.vestY));
       put('    vest intervals', ivTxt(g.vestIv, true));
       put('    exercise', g.excSame ? 'on the vest schedule' : `start ${qtxt(g.excQ, g.excY)}: ${ivTxt(g.excIv, false)}`);

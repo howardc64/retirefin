@@ -207,6 +207,11 @@ function hydrateState(loaded) {
       p.stock.grants = p.stock.grants.map(g => {
         const m = merge(migrateStockGrant(g), defaultStockGrant(0));
         m.type = m.type === 'sar' ? 'sar' : 'rsu';
+        const adj = g && g.marketAdj; // copied from the save itself: the default is empty, so keep every saved quarter
+        m.marketAdj = {};
+        Object.keys(adj || {}).forEach(q => {
+          if (Number.isFinite(Number(adj[q]))) m.marketAdj[q] = Math.max(0, Number(adj[q]));
+        });
         ['vestIv', 'excIv'].forEach(k => {
           m[k] = (Array.isArray(m[k]) ? m[k] : []).map(iv => {
             const o = {p: Math.max(1, Math.round(Number(iv && iv.p)) || 1), n: Math.max(1, Math.round(Number(iv && iv.n)) || 1)};

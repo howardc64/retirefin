@@ -243,6 +243,7 @@ function defaultStockGrant(n) {
     shares: 0,
     grantPrice: 0,
     marketPrice: 0,
+    marketAdj: {}, // market price typed for single exercises in the schedule, keyed by quarter index; others use marketPrice
     marketFuture: true, // market price is in future $ (default: a fixed nominal price) or in today's $ (held flat in real terms)
     vestQ: Math.ceil(THIS_MONTH / 3),
     vestY: THIS_YEAR,

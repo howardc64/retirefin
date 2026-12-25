@@ -50,6 +50,12 @@ r1 = JSON.parse(J('JSON.stringify(computeProjection().rows[1])'));
 ok('stock gain as capital gain (unchecked)', r1.stockWageTotal === 0 && near(r1.stockLtcgTotal, 20000, 0.5) && r1.ltcg >= 20000);
 J('state.people[0].stock.grants[0].vestY=2020; state.people[0].stock.grants[0].excY=2020');
 ok('releases before today skipped', JSON.parse(J('JSON.stringify(computeProjection().rows.reduce((a,r)=>a+r.stockWageTotal+r.stockLtcgTotal,0))')) === 0);
+// market price adjusted on single schedule entries
+J('const s0=state.people[0].stock.grants[0]; s0.vestY=THIS_YEAR; s0.excY=THIS_YEAR; s0.wage=true');
+J('const s1=state.people[0].stock.grants[0]; stockSchedule(s1).forEach(r=>{ if(r.y===THIS_YEAR+1) s1.marketAdj[r.qi]=80; })');
+r1 = JSON.parse(J('JSON.stringify(computeProjection().rows[1])'));
+ok('adjusted entry prices used by the projection', near(r1.stockWageTotal, 32000, 0.5));
+ok('adjustments survive save / load', J('JSON.stringify(hydrateState(JSON.parse(JSON.stringify(state))).people[0].stock.grants[0].marketAdj)===JSON.stringify(state.people[0].stock.grants[0].marketAdj)'));
 // save / load keeps grants and fills fields
 J(`state=hydrateState(JSON.parse(JSON.stringify(Object.assign(defaultState(),{people:[Object.assign(defaultPerson(0),{stock:{enabled:true,hidden:false,grants:[{name:'x',shares:5}]}}),defaultPerson(1)]}))))`);
 ok('hydrate fills grant fields', J('state.people[0].stock.grants[0].wage') === true && J('state.people[0].stock.grants[0].vestIv[0].n') === 16 && J('state.people[0].stock.grants[0].type') === 'rsu');

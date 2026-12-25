@@ -1622,3 +1622,7 @@ I also treated the tax references as **authoritative-source categories rather th
 
 Each projection year is a calendar tax year. The first is the whole of the current year, so balances are entered as of January 1. A person's age in a year is that year minus the birth year (the age on 12/31). The Social Security claim year is prorated from the birth month. Stock exercises of the current year all count, including past ones.
 
+## Stock grant market price
+
+A stock grant has one market price. Each exercise that is not skipped may override it; an exercise without an override follows the grant's price. An override uses the same dollar basis (today's or future) as the grant's price, is keyed by the exercise quarter, is saved with the plan and is used wherever the exercise is valued.
+

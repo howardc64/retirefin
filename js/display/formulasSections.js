@@ -178,6 +178,7 @@ ${fpWhere("Depreciation uses the same age range, enable switch and survivor rule
 ${fpEq(
   `Shares vested at a vest = min( grant shares × ${fpFr('r<sub>m</sub>', '100')}, grant shares − shares already vested )`,
   `Shares exercised at an exercise = shares vested by its quarter − shares already exercised`,
+  `Market price of an exercise = the price typed for it in the schedule, otherwise the grant's market price`,
   `RSU value = shares exercised × market price<sub>today's $</sub>`,
   `SAR value = shares exercised × max( 0, market price<sub>today's $</sub> − grant price<sub>today's $</sub> )`,
   `Market price<sub>today's $</sub> = market price (today's $ box checked)  or  ${fpFr('market price', '(1 + inflation)<sup>k</sup>')} (future $: a fixed nominal price)`,

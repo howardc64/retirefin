@@ -656,6 +656,9 @@ select:focus-visible{outline:none;border-color:var(--accent);box-shadow:0 0 0 3.
 .stk-table th:first-child,.stk-table td:first-child{text-align:left}
 .stk-table small{opacity:.7}
 .stk-table tr.stk-past td{opacity:.5}
+.stk-grant .field .stk-table input.stk-mkt{width:76px;padding:2px 4px;font-size:11px;text-align:right}
+.stk-grant .field .stk-table input.stk-adj{border-color:var(--accent);font-weight:700}
+.stk-grant .stk-reset{margin:0 0 4px}
 
 /* Stock options: one grant editor (js/input/stock.js). Controls are compact (3px 4px, like the other small inputs).
    The column widths are variables because the name box is as wide as the Shares + Grant columns and the gap between them,

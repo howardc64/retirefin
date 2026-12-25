@@ -15,11 +15,11 @@ function stkQ(r) {
   return "Q" + r.q + " " + r.y;
 }
 // The release fields stockGain / stockBasis read, for one grant.
-function stkRel(g, shares) {
+function stkRel(g, shares, qi) {
   return {
     type: g.type === "sar" ? "sar" : "rsu",
     shares,
-    market: Math.max(0, +g.marketPrice || 0),
+    market: stockMarketAt(g, qi),
     grant: Math.max(0, +g.grantPrice || 0),
     marketFuture: !!g.marketFuture,
   };
@@ -32,7 +32,7 @@ function stkSummary(g) {
   const sched = stockSchedule(g, stockToday());
   const live = sched.filter((r) => !r.past);
   if (!sched.length) return "No exercises yet: enter the number of shares, and at least one vest and one exercise.";
-  const value = live.reduce((a, r) => a + stockGain(stkRel(g, r.shares), stkCpi(r)), 0);
+  const value = live.reduce((a, r) => a + stockGain(stkRel(g, r.shares, r.qi), stkCpi(r)), 0);
   const sh = live.reduce((a, r) => a + r.shares, 0);
   const skipped = sched.length - live.length;
   const wage = g.wage !== false;
@@ -65,16 +65,21 @@ function stkSummary(g) {
         : "Counted as a long-term capital gain of value − basis.")
   );
 }
-function stkScheduleHtml(g) {
+function stkScheduleHtml(g, i, gi) {
   const sched = stockSchedule(g, stockToday());
   if (!sched.length) return "";
   const rows = sched
     .map((r) => {
-      const gain = stockGain(stkRel(g, r.shares), stkCpi(r));
-      return `<tr class="${r.past ? "stk-past" : ""}"><td>${stkQ(r)}<br><small>${r.date.toLocaleDateString("en-US")}</small></td><td>${stkShares(r.shares)}</td><td>${stkShares(r.vestedTotal)}</td><td>${stkShares(r.exercisedTotal)}</td><td>${r.past ? "skipped (past)" : stkMoney(gain)}</td></tr>`;
+      const gain = stockGain(stkRel(g, r.shares, r.qi), stkCpi(r));
+      const adj = g.marketAdj && g.marketAdj[r.qi] !== undefined;
+      const price = r.past
+        ? "—"
+        : `<input type="number" class="stk-mkt${adj ? " stk-adj" : ""}" min="0" step="0.01" value="${stockMarketAt(g, r.qi)}" aria-label="Market price per share, ${stkQ(r)}" oninput="stkMktSet(${i},${gi},${r.qi},this)" onchange="stkMktDone(${i},${gi},${r.qi},this)">`;
+      return `<tr class="${r.past ? "stk-past" : ""}"><td>${stkQ(r)}<br><small>${r.date.toLocaleDateString("en-US")}</small></td><td>${stkShares(r.shares)}</td><td>${stkShares(r.vestedTotal)}</td><td>${stkShares(r.exercisedTotal)}</td><td>${price}</td><td${r.past ? "" : ` data-stk-val="${r.qi}"`}>${r.past ? "skipped (past)" : stkMoney(gain)}</td></tr>`;
     })
     .join("");
-  return `<table class="stk-table"><thead><tr><th>Exercise</th><th>Shares</th><th>Vested</th><th>Exercised</th><th>Value (today's $)</th></tr></thead><tbody>${rows}</tbody></table>`;
+  const reset = `<button type="button" class="btn stk-btn stk-reset" onclick="stkMktReset(${i},${gi})">Reset all to grant's market price</button>`;
+  return `${reset}<table class="stk-table"><thead><tr><th>Exercise</th><th>Shares</th><th>Vested</th><th>Exercised</th><th>Market $/share</th><th>Value (today's $)</th></tr></thead><tbody>${rows}</tbody></table>`;
 }
 // Markup helpers. Layout lives in css/styles.css (.stk-*); the column widths there keep the name box over the Shares + Grant columns, so Type sits above Market.
 const stkOn = (cond) => (cond ? "selected" : "");
@@ -155,11 +160,11 @@ function stkGrantHtml(i, gi, g) {
       ${checkField(g.wage !== false, wageLabel, { onchange: `stkToggle(${i},${gi},'wage',this.checked)` })}
       ${checkField(g.showAll, "Show the complete schedule", { onchange: `stkShowAll(${i},${gi},this.checked)` })}
       <div class="field full"><div class="item-note stk-sum" data-stk-sum="${id}">${escHtml(stkSummary(g))}</div></div>
-      <div class="field full stk-sched" data-stk-sched="${id}">${g.showAll ? stkScheduleHtml(g) : ""}</div>
+      <div class="field full stk-sched" data-stk-sched="${id}">${g.showAll ? stkScheduleHtml(g, i, gi) : ""}</div>
     </div></div>`;
 }
 const STK_NOTE =
-  "A grant is an RSU (value = market price per share; the grant price is its basis) or a SAR (value = market price − grant price). Each has a vest start and an exercise start (year, quarter), and any number of intervals (or tick \"Exercise on the vest schedule\" to exercise each vest the quarter it vests): each interval is a number of vests (or exercises), one every so many quarters; the first one is that many quarters after the start, and the next interval continues from the last one. Each vest releases its interval's rate (% of the grant); the rates should add up to 100%. An exercise delivers every share that has vested and not yet been exercised (shares vesting after the last exercise are never exercised). The market price is in future $ (a fixed nominal price) or today's $ (held flat in today's dollars), as chosen in the menu; the grant price is a fixed nominal amount, so it shrinks with inflation. Every exercise of this calendar year counts, including ones already past; earlier years are skipped. Cash-less exercise is assumed: the value is the cash. An RSU's value is wage by default; counted as a capital gain instead, only value − basis is taxed.";
+  "A grant is an RSU (value = market price per share; the grant price is its basis) or a SAR (value = market price − grant price). Each has a vest start and an exercise start (year, quarter), and any number of intervals (or tick \"Exercise on the vest schedule\" to exercise each vest the quarter it vests): each interval is a number of vests (or exercises), one every so many quarters; the first one is that many quarters after the start, and the next interval continues from the last one. Each vest releases its interval's rate (% of the grant); the rates should add up to 100%. An exercise delivers every share that has vested and not yet been exercised (shares vesting after the last exercise are never exercised). The market price is in future $ (a fixed nominal price) or today's $ (held flat in today's dollars), as chosen in the menu; the grant price is a fixed nominal amount, so it shrinks with inflation. In the complete schedule, each exercise that is not skipped has its own market price: it starts at the grant's market price and follows it until you change it (changed prices are highlighted; empty the field to go back). Every exercise of this calendar year counts, including ones already past; earlier years are skipped. Cash-less exercise is assumed: the value is the cash. An RSU's value is wage by default; counted as a capital gain instead, only value − basis is taxed.";
 function buildStockCard(pid, i, p, married) {
   const st = p.stock || { enabled: false, hidden: true, grants: [] };
   return `<div class="item">
@@ -204,7 +209,7 @@ function stkUpdateText(i, gi) {
     sch = document.querySelector(`[data-stk-sched="${id}"]`),
     ttl = document.getElementById("stk_title_" + id);
   if (sum) sum.textContent = stkSummary(g);
-  if (sch) sch.innerHTML = g.showAll ? stkScheduleHtml(g) : "";
+  if (sch) sch.innerHTML = g.showAll ? stkScheduleHtml(g, i, gi) : "";
   if (ttl) ttl.textContent = stkTitle(g, gi);
 }
 function stkChanged(i, gi, now) {
@@ -223,6 +228,32 @@ function stkSet(i, gi, field, val) {
   else g[field] = Math.round(+val) || 0;
   if (field === "vestQ" || field === "excQ") g[field] = Math.min(4, Math.max(1, g[field]));
   stkChanged(i, gi, false);
+}
+// A market price typed in the schedule. Only that row's value and the summary are rewritten, so the field keeps focus. An empty field, or the grant's own price, clears the adjustment.
+function stkMktSet(i, gi, qi, el) {
+  const g = stkGrant(i, gi);
+  if (!g) return;
+  if (!g.marketAdj) g.marketAdj = {};
+  const v = Math.max(0, +el.value || 0);
+  if (el.value === "" || v === Math.max(0, +g.marketPrice || 0)) delete g.marketAdj[qi];
+  else g.marketAdj[qi] = v;
+  el.classList.toggle("stk-adj", g.marketAdj[qi] !== undefined);
+  const id = i + "_" + gi,
+    r = stockSchedule(g, stockToday()).find((x) => x.qi === qi),
+    cell = document.querySelector(`[data-stk-sched="${id}"] [data-stk-val="${qi}"]`),
+    sum = document.querySelector(`[data-stk-sum="${id}"]`);
+  if (r && cell) cell.textContent = stkMoney(stockGain(stkRel(g, r.shares, qi), stkCpi(r)));
+  if (sum) sum.textContent = stkSummary(g);
+  recomputeDebounced();
+  saveDebounced();
+}
+// Leaving the field: show the price actually in use (e.g. the grant's price after the field was emptied).
+function stkMktDone(i, gi, qi, el) {
+  const g = stkGrant(i, gi);
+  if (g) el.value = stockMarketAt(g, qi);
+}
+function stkMktReset(i, gi) {
+  stkEdit(i, gi, (g) => void (g.marketAdj = {}));
 }
 // Apply `fn(grant)` to one grant, optionally redraw that grant, then recompute and save. fn may return false to cancel.
 function stkEdit(i, gi, fn, redraw) {
