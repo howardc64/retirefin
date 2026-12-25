@@ -2,7 +2,7 @@
 // ═══════════════════════════════════════════════════════════════
 // INPUT / STOCK OPTIONS — "Stock options" card: any number of grants per person (name, type RSU / SAR, shares, grant price, market price, vest start + vest intervals,
 // exercise start + exercise intervals, "gains count as wage", optional complete schedule). The schedule and value rules are in compute/stockOptions.js; the projection counts only
-// exercises dated today or later. Edits that only change numbers or text rewrite the summary and schedule in place (focus and scroll position stay); adding / removing an interval or
+// exercises of this calendar year and later. Edits that only change numbers or text rewrite the summary and schedule in place (focus and scroll position stay); adding / removing an interval or
 // changing the type redraws just that grant.
 // ═══════════════════════════════════════════════════════════════
 function stkMoney(v) {
@@ -27,7 +27,7 @@ function stkRel(g, shares) {
 function stkCpi(r) {
   return Math.pow(1 + state.inflation, Math.max(0, r.y - THIS_YEAR));
 }
-// Summary of a grant's exercises from today on (value in today's $).
+// Summary of a grant's exercises from this tax year on (value in today's $).
 function stkSummary(g) {
   const sched = stockSchedule(g, stockToday());
   const live = sched.filter((r) => !r.past);
@@ -40,7 +40,7 @@ function stkSummary(g) {
     live.length +
     " exercise" +
     (live.length === 1 ? "" : "s") +
-    " from today (" +
+    " from " + THIS_YEAR + " on (" +
     stkShares(sh) +
     " shares), value " +
     stkMoney(value) +
@@ -49,7 +49,7 @@ function stkSummary(g) {
       ? ", first " + stkQ(live[0]) + ", last " + stkQ(live[live.length - 1])
       : "") +
     (skipped
-      ? "; " + skipped + " earlier exercise" + (skipped === 1 ? "" : "s") + " skipped (dated before today)"
+      ? "; " + skipped + " earlier exercise" + (skipped === 1 ? "" : "s") + " skipped (before " + THIS_YEAR + ")"
       : "") +
     (Math.abs((sched.ratePct || 0) - 100) > 0.005
       ? "; WARNING: the vest rates add up to " + stkShares(sched.ratePct || 0) + "% of the grant, not 100%"
@@ -159,7 +159,7 @@ function stkGrantHtml(i, gi, g) {
     </div></div>`;
 }
 const STK_NOTE =
-  "A grant is an RSU (value = market price per share; the grant price is its basis) or a SAR (value = market price − grant price). Each has a vest start and an exercise start (year, quarter), and any number of intervals (or tick \"Exercise on the vest schedule\" to exercise each vest the quarter it vests): each interval is a number of vests (or exercises), one every so many quarters; the first one is that many quarters after the start, and the next interval continues from the last one. Each vest releases its interval's rate (% of the grant); the rates should add up to 100%. An exercise delivers every share that has vested and not yet been exercised (shares vesting after the last exercise are never exercised). The market price is in future $ (a fixed nominal price) or today's $ (held flat in today's dollars), as chosen in the menu; the grant price is a fixed nominal amount, so it shrinks with inflation. Exercises dated before today are skipped. Cash-less exercise is assumed: the value is the cash. An RSU's value is wage by default; counted as a capital gain instead, only value − basis is taxed.";
+  "A grant is an RSU (value = market price per share; the grant price is its basis) or a SAR (value = market price − grant price). Each has a vest start and an exercise start (year, quarter), and any number of intervals (or tick \"Exercise on the vest schedule\" to exercise each vest the quarter it vests): each interval is a number of vests (or exercises), one every so many quarters; the first one is that many quarters after the start, and the next interval continues from the last one. Each vest releases its interval's rate (% of the grant); the rates should add up to 100%. An exercise delivers every share that has vested and not yet been exercised (shares vesting after the last exercise are never exercised). The market price is in future $ (a fixed nominal price) or today's $ (held flat in today's dollars), as chosen in the menu; the grant price is a fixed nominal amount, so it shrinks with inflation. Every exercise of this calendar year counts, including ones already past; earlier years are skipped. Cash-less exercise is assumed: the value is the cash. An RSU's value is wage by default; counted as a capital gain instead, only value − basis is taxed.";
 function buildStockCard(pid, i, p, married) {
   const st = p.stock || { enabled: false, hidden: true, grants: [] };
   return `<div class="item">

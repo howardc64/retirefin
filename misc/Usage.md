@@ -53,8 +53,9 @@ Everything is entered in **today's dollars**, and the charts are drawn in today'
 ### General panel
 
 - **Filing status:** *Single / widowed* or *Married*.
-- **Each person's setup:** birth date and passing age.
+- **Each person's setup:** birth year and month, and passing age. *Age at 12/31* is this year minus the birth year.
 - **Inflation rate:** also used as the Social Security COLA.
+- **Tax years.** Each year is a calendar tax year, and the first is **all of this year**, including stock exercises already past. Enter balances as of **January 1**; balances from later in the year already reflect income and spending that the plan counts again. Every age is the age on 12/31. In the year Social Security is claimed, only the months from the birth month on are paid.
 - This panel has one **Hide** box for the whole panel.
 
 ### Expenses panel
@@ -249,7 +250,7 @@ The page follows the system's light / dark setting by itself (macOS, Windows, iO
 
 ### The age axis, passing lines and the care bar
 
-- **X axis.** Every time-based chart (including the Social Security start-age chart) runs along the **older** person's age. The numbers change with who is alive: the older person's age in **black** while they are alive; once they have passed, the **younger** person's age in **dark blue**; once both have passed, the last two digits of the calendar **year** in **red** (62 = 2062). The younger person's age is white on a dark-blue pill. The axis title names the people the same way: the older name in black, the younger name white on a dark-blue pill, then "age" (for example *Robert,* (Susan) *age* with Susan in the pill).
+- **X axis.** Every time-based chart (including the Social Security start-age chart) runs along the **older** person's age on 12/31 of each year. The numbers change with who is alive: the older person's age in **black** while they are alive; once they have passed, the **younger** person's age in **dark blue**; once both have passed, the last two digits of the calendar **year** in **red** (62 = 2062). The younger person's age is white on a dark-blue pill. The axis title names the people the same way: the older name in black, the younger name white on a dark-blue pill, then "age at 12/31" (for example *Robert,* (Susan) *age at 12/31* with Susan in the pill).
 - **Passing lines.** A thin vertical line marks the year each person passes: black for the older person, dark blue for the younger one. They are drawn on every chart with this axis (a passing beyond the right end of the axis is drawn at the edge), including a Monte Carlo trial or stress scenario (which have their own passing ages).
 - **Long Term Care bar** (above the plot). **Grey** = the older person (or a single person) is on LTC, **light blue** = the younger person is, **dark blue** = both at once. The red **stretch IRA** bar on the Asset Value chart covers just the 10 years after the last passing, in the scenario and in every scenario.
 
@@ -300,7 +301,7 @@ The four charts are the same size, in a 2 × 2 grid.
 
 | Control | What it does |
 |---|---|
-| **Age range** boxes (left of the Grid button): *start* to *end* | The first and last age shown on every chart. Start: default and minimum is the current age; it can be at most one year before the end. End: default and maximum is the age of the last passing plus the IRA stretch years; a blank or larger entry uses that. The chart scales (and the scale boxes) are fitted to the years shown only; changing the range refits them. Display only: the Excel export and the projection are unchanged. Each scenario keeps its own range (switching scenarios shows that scenario's), saved with the plan. |
+| **Age range** boxes (left of the Grid button): *start* to *end* | The first and last age shown on every chart. Start: default and minimum is the age on 12/31 of this year; it can be at most one year before the end. End: default and maximum is the age of the last passing plus the IRA stretch years; a blank or larger entry uses that. The chart scales (and the scale boxes) are fitted to the years shown only; changing the range refits them. Display only: the Excel export and the projection are unchanged. Each scenario keeps its own range (switching scenarios shows that scenario's), saved with the plan. |
 | **Grid** button (right of the Age range boxes) | Switches between a **2×N** and a **3×N** grid; each size remembers its own arrangement. |
 | **Hide** box on a panel | Hides the chart; a hidden panel keeps its place as a title bar. On a fresh start (first visit, *Start fresh*, *Reset to defaults*) every chart starts hidden and rows that hold nothing are closed; a loaded file or autosave keeps its own Hide boxes. |
 | **↕ Rescale** | Refits only that chart's vertical scale, at once; the other charts keep theirs. |

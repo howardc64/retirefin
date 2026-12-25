@@ -84,7 +84,7 @@ function buildChatSnapshot(includeNames) {
         if (!includeNames) c.name = 'Property';
         return c;
       });
-    out.push(`${label(i)} (current age ${currentAge(p).toFixed(1)}):`);
+    out.push(`${label(i)} (age at 12/31: ${currentAge(p)}):`);
     out.push(
       JSON.stringify({
         enabled,

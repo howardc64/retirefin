@@ -15,7 +15,13 @@ ok('payroll SS+Medicare+Addl+FUTA', near(pr.ss, 11439) && near(pr.med, 3625) && 
 // stock schedule (a grant saved in the old format, migrated): 1600 shares, 16 quarters from Q1 2025, release from Q1 2026 -> first release 5 installments
 const s = JSON.parse(J('JSON.stringify(stockSchedule(migrateStockGrant({shares:1600,vestQ:1,vestY:2025,vestN:16,relQ:1,relY:2026}),new Date(2026,9,25)))'));
 ok('first release = 5 installments', s[0].shares === 500 && s.reduce((a, r) => a + r.shares, 0) === 1600);
-ok('releases before today flagged', s.filter(r => r.past).length === 3 && !s[3].past);
+ok('earlier quarters of this tax year are not past', s.every(r => !r.past));
+const s27 = JSON.parse(J('JSON.stringify(stockSchedule(migrateStockGrant({shares:1600,vestQ:1,vestY:2025,vestN:16,relQ:1,relY:2026}),new Date(2027,0,2)))'));
+ok('earlier years are past', s27.filter(r => r.past).length === s27.filter(r => r.y < 2027).length && s27.some(r => r.past));
+// tax-year ages and Social Security claim year
+ok('age is the age on 12/31, whatever the birth month', J('currentAge({birthYear:THIS_YEAR-73,birthMonth:12})') === 73);
+const mo = (bm, age) => J(`ssMonthsInYear({birthMonth:${bm},ss:{claimAge:67,started:false}},${age})`);
+ok('SS claim year is prorated by birth month', mo(1,66) === 0 && mo(1,67) === 12 && mo(9,67) === 4 && mo(12,67) === 1 && mo(12,68) === 12);
 // projection
 J(`state=defaultState(); state.filingStatus='single'; state.living=60000;
  const a=state.people[0]; a.birthYear=THIS_YEAR-45; state.passing={p1:80,p2:80};

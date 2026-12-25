@@ -172,7 +172,7 @@ function projYearIncome(c, k, head) {
       ? Math.min(Math.max(0, Number(p.wage.roth) || 0), grossWageByPerson[i] - pretaxByPerson[i])
       : 0
   );
-  // Stock options: this year's releases (those dated before today are already left out, see stockReleasesByRow). A gain flagged as wage is payroll wage; the others are long-term capital gains.
+  // Stock options: this year's releases (those of earlier years are already left out, see stockReleasesByRow). A gain flagged as wage is payroll wage; the others are long-term capital gains.
   const stockWageByPerson = people.map(() => 0),
     stockLtcgByPerson = people.map(() => 0),
     stockSharesByPerson = people.map(() => 0);
@@ -204,7 +204,8 @@ function projYearIncome(c, k, head) {
   // social security (with survivor switch-over)
   const ssByPerson = people.map((p, i) => {
     if (!alive[i] || !p.ss.enabled) return 0;
-    if (ages[i] < ssMonthly[i].claimAgeEff) return 0;
+    const months = ssMonthsInYear(p, ages[i]);
+    if (!months) return 0;
     let amt = ssMonthly[i].own * 12;
     if (married && people.length === 2) {
       const other = 1 - i;
@@ -213,7 +214,7 @@ function projYearIncome(c, k, head) {
         amt = Math.max(amt, deceasedAmt);
       }
     }
-    return amt;
+    return (amt * months) / 12;
   });
   const totalSS = ssByPerson.reduce((a, b) => a + b, 0);
 

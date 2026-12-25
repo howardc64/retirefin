@@ -15,7 +15,7 @@ function renderPeopleSetup() {
   let html = "";
   for (let i = 0; i < n; i++) {
     const p = state.people[i];
-    const age = currentAge(p).toFixed(1);
+    const age = currentAge(p);
     html += `<div class="person-col"><h3 id="personSetupHeader_${i}">${escHtml(p.name || "Person " + (i + 1))}</h3><div class="setup-grid">
     <div class="field"><label>Name</label>
       <input type="text" value="${escAttr(p.name)}" data-field="people.${i}.name" oninput="onFieldInput('people.${i}.name', this.value); relabel();"></div>
@@ -23,7 +23,7 @@ function renderPeopleSetup() {
       <input type="number" min="1920" max="${THIS_YEAR}" value="${p.birthYear}" oninput="onBirthYearChange(${i}, this.value);" onchange="onBirthCommit(${i}, 'birthYear', this)"></div>
     <div class="field"><label>Birth month</label>
       <input type="number" min="1" max="12" value="${p.birthMonth}" oninput="onBirthMonthChange(${i}, this.value);" onchange="onBirthCommit(${i}, 'birthMonth', this)"></div>
-    <div class="field"><label>Current age</label>
+    <div class="field"><label>Age at 12/31</label>
       <input type="text" id="ageDisplay_${i}" value="${age}" disabled style="opacity:.65"></div>
     </div></div>`;
   }
@@ -46,7 +46,7 @@ function refreshAgeDependentUI() {
   for (let i = 0; i < n; i++) {
     const p = state.people[i];
     const ageEl = document.getElementById("ageDisplay_" + i);
-    if (ageEl) ageEl.value = currentAge(p).toFixed(1);
+    if (ageEl) ageEl.value = currentAge(p);
     const key = "p" + (i + 1);
     const minAge = Math.min(100, Math.max(30, Math.ceil(currentAge(p))));
     const slider = document.getElementById("passSlider_" + key);

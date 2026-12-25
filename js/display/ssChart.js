@@ -105,7 +105,7 @@ function buildSSSection() {
       const ageLines = r
         ? Array.from({length: n}, (_, i) => {
             const nm = displayPersonName(lastProjection.people[i], i);
-            const a = r.alive && r.alive[i] && Number.isFinite(r.ages[i]) ? r.ages[i].toFixed(1) : null;
+            const a = r.alive && r.alive[i] && Number.isFinite(r.ages[i]) ? r.ages[i].toFixed(0) : null;
             return lrow(nm, a !== null ? 'Age ' + a + ' · Living' : 'Passed');
           })
         : [];

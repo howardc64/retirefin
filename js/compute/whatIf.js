@@ -6,7 +6,7 @@
 // ═══════════════════════════════════════════════════════════════
 function pickIdxP0FromState(s) {
   if (s.filingStatus !== 'married') return 0;
-  return currentAge(s.people[0]) >= currentAge(s.people[1]) ? 0 : 1;
+  return olderOfTwo(s.people);
 }
 // The ONE place the engine's input is swapped. The engine (and everything it calls) reads the global `state`, so a what-if, a Monte Carlo trial, a stress test, another plan's
 // projection … runs fn() with `state` replaced and always puts the real one back, even when fn throws. `st` is cloned first (a private copy nothing can leak out of) unless
@@ -49,7 +49,8 @@ function computeSSScenario(p0ClaimAge) {
         ages.push(r.age0);
         cumulative.push(cum);
         perYear.push(r.totalSS);
-        ssByAge[Math.round(r.age0)] = r.ssByPerson.map(v => v / 12);
+        // monthly rate: the claim year holds only part of a year
+        ssByAge[Math.round(r.age0)] = r.ssByPerson.map((v, i) => (v ? v / ssMonthsInYear(proj.people[i], r.ages[i]) : 0));
       });
       const p0 = proj.people[proj.idxP0];
       const monthly = p0.ss.started ? p0.ss.pia : p0.ss.pia * ssOwnFactor(p0ClaimAge, p0.ss.fra);

@@ -344,3 +344,11 @@ New `docs/ANNUITY_DESIGN.md` (proposal, nothing built; market shocks reach a con
 
 ## 391 — QLAC: the source menu is readable at the premium-field width
 - The *Premium paid from* menu (own pre-tax IRA / 401(k) and each inherited pre-tax IRA, unchanged) is the width of the premium field, so long inherited-IRA names were cut off in the closed menu. Now the own entry is the shorter *Own IRA / 401(k)*, the closed menu has the full name as a tooltip, and the QLAC note starts with the account the premium leaves, by name ("The premium leaves Inherited Pre-tax IRA (Margaret) (inherited in 2036: the QLAC is bought then, not before)"); if the own IRA is not enabled it says that nothing is bought. `annQlacSources` is shared by the menu and the note. Test: `tests/annuity/e2e_browser.js`.
+
+## 332 — Calendar tax years throughout
+- **Ages are ages on 12/31** (`currentAge` = this year − birth year, compute/dates.js). RMD, claim, LTC, passing, Medicare, start / end ages and the chart axis no longer depend on the month the plan is run in. The axis title ends "age at 12/31"; the General card shows "Age at 12/31".
+- **Social Security claim year** is prorated from the birth month (`ssMonthsInYear`); a benefit already being paid is a full year.
+- **New York 59½**: reached in the year of the 59th birthday for January–June births, else the year after.
+- **First year is the whole tax year**: stock exercises already past this year are counted (only earlier years are skipped). Balances should be entered as of January 1.
+- Results differ from earlier versions; saved files load unchanged. `tests/baseline.json` and `tests/projection_golden.json` regenerated.
+

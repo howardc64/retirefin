@@ -21,7 +21,8 @@ function projYearTaxModel(c, k, m, carry, head, acct, income, pools, taxInp, res
       nAl = alive.filter(Boolean).length;
     let tot = 0;
     people.forEach((p, i) => {
-      if (!alive[i] || !(head.ages[i] >= 59.5)) return;
+      // 59½ is reached in the year of the 59th birthday for January–June births, otherwise the year after
+      if (!alive[i] || !(head.ages[i] >= 60 || (head.ages[i] >= 59 && (p.birthMonth || 1) <= 6))) return;
       const share = bal > 0 ? iraStart[i] / bal : nAl > 0 ? 1 / nAl : 0;
       const ret = (income.pensionByPerson[i] || 0) + (income.annuityByPerson[i] || 0) + (taxInp.iraByPerson[i] || 0) + extra * share;
       tot += Math.min(ret, NY_PENSION_EXCL * ssThresholdFactor);

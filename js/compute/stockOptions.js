@@ -8,7 +8,7 @@
 // last vest of the one before it); a vest is dated the last day of its quarter, and vests r % of the grant (the rates should add up to 100: more is capped at the grant, less never vests).
 // Exercise: the same start + intervals, or (excSame) one exercise in each vest's quarter. An exercise delivers every share that has vested by its date and has not been exercised yet; shares that vest after the last exercise are never exercised.
 // The value of an exercise is in today's $ (the market price is held flat in today's $, or flat in nominal $ when the grant's "future $" box is checked; the grant price is a fixed nominal
-// amount, so it shrinks with inflation — projection.js). The projection skips every exercise dated before today.
+// amount, so it shrinks with inflation — projection.js). The projection counts whole tax years: it skips only exercises of earlier years.
 // Taxes (projectionYear.js): wage → the whole value is wage; otherwise a long-term capital gain of value − basis (RSU; basis = shares × grant price, capped at the value), the basis being untaxed cash.
 // ═══════════════════════════════════════════════════════════════
 function stockQuarterIndex(q, y) {
@@ -54,7 +54,7 @@ function stockVests(g) {
   });
   return out;
 }
-// Every exercise of one grant, in date order: [{qi, q, y, date, shares, vestedTotal, exercisedTotal, past}]. `today` (a Date) marks the exercises that are already past (dated before it).
+// Every exercise of one grant, in date order: [{qi, q, y, date, shares, vestedTotal, exercisedTotal, past}]. `today` (a Date) marks the exercises that are past: those of earlier calendar years.
 // An exercise takes what has vested and not yet been exercised; `unexercised` on the returned array is the number of shares never exercised (they vest after the last exercise).
 function stockSchedule(g, today) {
   const out = [];
@@ -75,12 +75,12 @@ function stockSchedule(g, today) {
     const y = Math.floor(qi / 4),
       date = stockQuarterEnd(qi);
     done += sh;
-    out.push({qi, q: qi - y * 4 + 1, y, date, shares: sh, vestedTotal: vested, exercisedTotal: done, past: date < t0});
+    out.push({qi, q: qi - y * 4 + 1, y, date, shares: sh, vestedTotal: vested, exercisedTotal: done, past: y < t0.getFullYear()});
   });
   out.unexercised = Math.max(0, vests.reduce((a, v) => a + v.shares, 0) - done);
   return out;
 }
-// What the projection counts for one person: byRow[k] = list of {type, shares, market, grant, isWage, marketFuture, name} for the exercises in calendar year THIS_YEAR + k that are not dated before today.
+// What the projection counts for one person: byRow[k] = list of {type, shares, market, grant, isWage, marketFuture, name} for the exercises in calendar year THIS_YEAR + k of this tax year and later (this year's earlier exercises are included).
 // Exercises of a grant with no shares or a disabled card are not included.
 function stockReleasesByRow(person, today) {
   const byRow = {};

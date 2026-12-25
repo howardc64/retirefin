@@ -203,7 +203,7 @@ state = {
     niitSingle: number,           // today's $
     niitMarried: number           // today's $
   },
-  ageRange: { min: number | null, max: number | null },   // Age range boxes above the charts, PER SCENARIO: first / last age shown (null = the current age / last passing + IRA stretch; display only, §6.1). Top level (not in `ui`, which is shared by every scenario); ignored by `scStateKey` (fingerprint), `scnFlatten` / `scFlatten` (differences) and the LLM state view. Files from before it kept `ui.minAge` / `ui.maxAge`: `hydrateState` moves them into `ageRange`
+  ageRange: { min: number | null, max: number | null },   // Age range boxes above the charts, PER SCENARIO: first / last age shown (null = this year's age / last passing + IRA stretch; display only, §6.1). Top level (not in `ui`, which is shared by every scenario); ignored by `scStateKey` (fingerprint), `scnFlatten` / `scFlatten` (differences) and the LLM state view. Files from before it kept `ui.minAge` / `ui.maxAge`: `hydrateState` moves them into `ageRange`
   chartYMax: { [chartKey]: number | null },   // each chart's locked Y-axis maximum, PER SCENARIO (null = fit on the next draw), saved/restored with the plan. Top level (not in `ui`, which is shared by every scenario); ignored by `scStateKey`, `scnFlatten` / `scFlatten` and the LLM state view. Written by `captureChartYMax()` after every render (and when a scenario is left), read by `restoreChartYMax()` in `renderAll()`, so showing a scenario brings back its own scales. The three scale boxes (§6.1a) and each **Rescale** button change it. Files from before it kept `ui.chartYMax` (one set for every scenario): the scenario that carried that `ui` takes it
   ui: {                           // display-only flags that are nevertheless saved, autosaved, restored and reset with the plan
     chartHidden: { expense, incomeMagi, income, incomeOrd, incomeQual, tax, taxOrd, taxQual, asset, idgt, ira, ltcg, inhIncome, ss, tss: boolean }  // each chart panel's **Hide** checkbox (§6.1a). true = collapsed to its title bar. Default: true for `CHART_DEFAULT_HIDE_KEYS` = expense, income, tax, asset, idgt, ira, ltcg; false (shown) for every other chart (`defaultChartHidden`, `core/state.js`)
@@ -333,6 +333,7 @@ Nothing in this part touches the DOM. Every function here is a pure function of 
 |---|---|
 | `fraForBirthYear(y)` | SSA's Full Retirement Age table (65 → 67 by birth year) |
 | `ssOwnFactor(claimAge, fra)` | Early claim: −5/9%/mo for first 36 months early, −5/12%/mo beyond; delayed claim: +8%/yr up to age 70 |
+| `ssMonthsInYear(person, age)` | Months paid in the year the person is `age` on 12/31: 0 before the claim, `13 − birthMonth` in the claim year, then 12 (always 12 if already started) |
 | `ssSpousalFactor(claimAge, fra)` | Same shape, different statutory rate for a spousal benefit: −25/36%/mo first 36 months, −5/12%/mo beyond; no delayed credit past FRA |
 
 ### 4.2 `rmd.js`
@@ -361,8 +362,8 @@ Total Tax there, not folded into any of these functions.
 ### 4.4 `dates.js`
 | Export | Rule |
 |---|---|
-| `currentAge(person)` | From `birthYear`/`birthMonth` and `THIS_YEAR`/`THIS_MONTH` |
-| `olderPersonIndex()` | Which person is P0 — married households only; anchors every chart's X axis |
+| `currentAge(person)` | `THIS_YEAR − birthYear`: the age on 12/31. Row `k` age = `currentAge + k`, so every age test is on the calendar tax year. Row 0 is the whole of `THIS_YEAR` (no proration) |
+| `olderPersonIndex()` | Which person is P0 (the older by birth year and month, `olderOfTwo`) — married households only; anchors every chart's X axis |
 
 ### 4.4a `stockOptions.js`
 Pure functions behind the Stock options card (loaded after `dates.js`; used by `projectionYear.js`, the Excel export and the Formulas page).
@@ -370,13 +371,13 @@ Pure functions behind the Stock options card (loaded after `dates.js`; used by `
 | Export | Rule |
 |---|---|
 | `stockVests(g)` / `stockSchedule(g, today)` | The vest dates and amounts of a grant (start quarter + intervals `{p, n, r}`: n vests, one every p quarters, each r % of the grant, the first p quarters after the start; each dated the last day of its quarter) and the exercises (the same start + intervals, or `excSame`: each vest exercised in its own quarter). An exercise delivers every share vested and not yet exercised |
-| `stockReleasesByRow(person, today)` | The exercises per projection row; those dated before today are skipped |
+| `stockReleasesByRow(person, today)` | The exercises per projection row; those of earlier calendar years are skipped |
 | `stockGain(rel, cpi)` / `stockBasis(rel, cpi)` | Value of an exercise in today's $: RSU = shares × market price, SAR = shares × max(0, market − grant price). The market price is flat in today's $, or flat in nominal $ when `marketFuture` (÷ price level); the grant price is a fixed nominal amount. An RSU's basis is shares × grant price (capped at the value). `projectionYear.js` counts a gain flagged `wage` as wage (ordinary income + payroll tax); otherwise it is a long-term capital gain of value − basis |
 
 ### 4.5 `ageRange.js`
 | Export | Rule |
 |---|---|
-| `resolveAgeRange(ar, person)` | `startMode`: `'now'`→current age, `'rmd'`→`rmdAgeForBirthYear(birthYear, birthMonth)`, `'custom'`→`startVal`. `endMode`: `'passing'`→that person's passing age, `'custom'`→`endVal`. Returns `[startAge, endAge]` |
+| `resolveAgeRange(ar, person)` | `startMode`: `'now'`→`currentAge` (age on 12/31 of this year), `'rmd'`→`rmdAgeForBirthYear(birthYear, birthMonth)`, `'custom'`→`startVal`. `endMode`: `'passing'`→that person's passing age, `'custom'`→`endVal`. Returns `[startAge, endAge]` |
 
 ### 4.6 `projection.js`
 
@@ -432,7 +433,7 @@ flowchart LR
 1. Compute each living person's age this year; stop the whole loop once nobody is alive.
 2. Wages, per person, gated by their age range.
 3. Social Security per person: own benefit (with early/delayed factor) or spousal benefit if higher,
-   gated by claim age; on a spouse's death, the survivor gets the larger of the two amounts (SSSBR).
+   gated by claim age (the claim year prorated, `ssMonthsInYear`); on a spouse's death, the survivor gets the larger of the two amounts (SSSBR).
 4. Pension / rentals (summed over every rental property), per person, via the shared `personAgedItemActive()` — respects survivor-benefit
    continuation using the *deceased's last living year's* age range, so a `passing`-mode end age
    doesn't cut a survivor benefit off immediately.
@@ -451,8 +452,8 @@ flowchart LR
    headroom is within $0.005. If the slack is already negative at `c = 0` nothing converts that year; if the whole balance fits it all converts. Row field `convTrials` counts the trial solves.
 6. Pre-tax IRA: RMD (or voluntary early withdrawal) via `rmdDivisor`, plus a separate **Roth
    conversion withdrawal** (`rothConvByPerson`/`rothConvTotal`) — a real withdrawal on top of the RMD,
-   taxed exactly like the RMD, continuing until the balance hits $0. Begins at the later of the owner's current age
-   and the conversion start (`ira.convStartMode`: `rmd` (default) = the IRA `ar` Start age as resolved by `resolveAgeRange`, `now`, or `custom` = `ira.convStart`; effective start = max(current age, that age); or a **trigger** — `bracket` (household `ordTI` with no conversion ≤ the start of the `ira.convStartBracket` % bracket, `convOrdTop`, slider over `CONV_START_BRACKET_STOPS`), `itemized` (`itemized` with no conversion > `ira.convStartItemized`, today's $) or `ltc` (`ltcStarted ≥ 1`) — evaluated in the year loop just before the conversion solve against `solveTax(0)`; the first year it is met sets `iraSim[i].started` and that IRA converts every later year, like `now`; the no-conversion `ordTI` / `itemized` and the year each trigger fires are exported on the row as `noConvOrdTI`, `noConvItemized`, `convTriggerStartedByPerson`); before that age the conversion is $0 (RMDs are unaffected). Requires the matching Roth IRA
+   taxed exactly like the RMD, continuing until the balance hits $0. Begins at the later of the owner's age this year
+   and the conversion start (`ira.convStartMode`: `rmd` (default) = the IRA `ar` Start age as resolved by `resolveAgeRange`, `now`, or `custom` = `ira.convStart`; effective start = max(age this year, that age); or a **trigger** — `bracket` (household `ordTI` with no conversion ≤ the start of the `ira.convStartBracket` % bracket, `convOrdTop`, slider over `CONV_START_BRACKET_STOPS`), `itemized` (`itemized` with no conversion > `ira.convStartItemized`, today's $) or `ltc` (`ltcStarted ≥ 1`) — evaluated in the year loop just before the conversion solve against `solveTax(0)`; the first year it is met sets `iraSim[i].started` and that IRA converts every later year, like `now`; the no-conversion `ordTI` / `itemized` and the year each trigger fires are exported on the row as `noConvOrdTI`, `noConvItemized`, `convTriggerStartedByPerson`); before that age the conversion is $0 (RMDs are unaffected). Requires the matching Roth IRA
    to be enabled. On the owner's death, conversions stop; RMDs continue to a surviving spouse if the
    IRA is marked to continue. **Two conversion modes** (`ira.convMode`): `fixed` = the flat today's-$ `conv` (capped at the balance left after the RMD);
    `bracket` = the largest amount that fits under **both** entered limits (AND — the stricter wins) — ordinary taxable income (`ordTI`) ≤ the start of the `convOrdPct` bracket (`convOrdTop`) and MAGI < the IRMAA
@@ -686,7 +687,7 @@ default or a label — all real computation happens in Compute (§4).
 | `onHideToggle(path, checked, itemEl)` | Sets `hidden`, then toggles that item's `.item-body`'s `open` class directly (no recompute — hiding is purely visual, so there's nothing to recompute) |
 | *(chart Hide handling moved to `display/chartPanels.js`, §6.1a; `controls.js` no longer owns section Hide or the Asset Value devalue sliders, both removed)* | |
 | `pairHtml(id, path, min, max, step, value, bounds?, moneyCls?)` / `onPair(id, path, val, src)` / `setPair(id, v)` | **Paired slider + number input** that always track each other (ids `<id>_r` range, `<id>_n` number), writing `path` via `setPath`. Dragging the slider sets `window.liveDrag` for that recompute so charts redraw without animation (§6.1); typing uses the debounced recompute. Used for the IRA **Annual Roth conversion** and **Conversion start age** (§5.4) and the LTC start ages (§5.3) |
-| `personAgeBounds(i)` / `pairBounds(el)` / `refreshPairBounds()` | Dynamic slider limits. A range tagged `bounds={kind:'person',i}` runs from the person's current age (rounded up) to their passing age; `{kind:'ira',i}` runs 0 → 4 × that person's IRA balance. `refreshPairBounds()` re-applies them to every tagged slider; it is called when birth date, passing age or (for the IRA range) balance change |
+| `personAgeBounds(i)` / `pairBounds(el)` / `refreshPairBounds()` | Dynamic slider limits. A range tagged `bounds={kind:'person',i}` runs from the person's age this year to their passing age; `{kind:'ira',i}` runs 0 → 4 × that person's IRA balance. `refreshPairBounds()` re-applies them to every tagged slider; it is called when birth date, passing age or (for the IRA range) balance change |
 | `agedItemCard(pid, key, title, item, checkboxPath)` | Shared card builder for the two income types that are just "amount + age range + change + survivor benefit": Pension and Rental. Calls `cardHeader` internally. |
 
 **Rule:** any new income-type field that needs an age range, an annual-change mode, or an
@@ -694,10 +695,10 @@ enable/hide header uses these — don't hand-roll a new version of any of them. 
 (visible) whenever `!item.hidden`, full stop — never conditioned on `enabled`.
 
 ### 5.2 `household.js`
-Renders: filing status radios, per-person name/birth year/birth month, read-only current-age display,
+Renders: filing status radios, per-person name/birth year/birth month, read-only age-at-12/31 display,
 passing-age sliders (30–100, default 85/90), inflation slider (default 3%). `relabel()` pushes a name
 change into every place a person's name appears (including the LTC panel headers) without a full re-render (so typing doesn't lose
-focus). Birth year / month are applied only when they are a real value (year 1920–this year, month 1–12) — partial keystrokes such as "196" are ignored, and `onBirthCommit` restores the last valid value if the field is left invalid. `refreshAgeDependentUI()` updates the read-only age, raises any passing-age slider below the person's current age, and calls `refreshPairBounds()` (§5.1).
+focus). Birth year / month are applied only when they are a real value (year 1920–this year, month 1–12) — partial keystrokes such as "196" are ignored, and `onBirthCommit` restores the last valid value if the field is left invalid. `refreshAgeDependentUI()` updates the read-only age, raises any passing-age slider below the person's age this year, and calls `refreshPairBounds()` (§5.1).
 
 ### 5.3 `assumptions.js` (+ the General / Expenses / Tax & Optimizations panels in `index.html`)
 **Expense shortfall withdrawal order** (`#withdrawPanel`, Expenses card, below Long Term Care; `renderWithdrawOrderPanel()`). Enable = `state.withdrawOrder.enabled`; the first time it is switched on with no steps it is seeded with the built-in order (`defaultWithdrawKeys()`). Each step is a drop-down over the asset list (`withdrawAssets()`: every portfolio, each person's pre-tax IRA and Roth IRA, and every property marked "(sell)" — spouse assets only when married; assets already used in another step are disabled), with ▲ / ▼ (`moveWithdrawStep`), ✕ (`removeWithdrawStep`), and a one-line note of how that asset is taxed or why it would be skipped (disabled asset, IDGT portfolio). **＋ Add step** (`addWithdrawStep`) adds the first unused asset; **Reset to built-in order** (`resetWithdrawSteps`). The card is re-drawn after every recompute (`refreshWithdrawOrderPanel`, skipped while focus is inside it) and after the income forms are rebuilt, so asset names stay current. Compute rules: §4.6.
@@ -706,7 +707,7 @@ focus). Birth year / month are applied only when they are a real value (year 192
 
 The panels in `index.html` hold two household fields, in this order below the passing-age sliders: **Living expenses** (`state.living`, `#livingInput`, $/yr in today's $, `onNumberInput('living', …)`) directly **above** the **SCGL** input (`state.scgl`), followed **below SCGL** by the **AUM fee** (`state.aumFee`): a mode select (`#aumFeeMode`: **% AUM balance** / **Fixed $ / yr**, `onAumFeeMode` resets the value because the units change) and a value input (`#aumFeeValue`, `onNumberInput('aumFee.value', …)`); `renderAumFee()` (in `assumptions.js`) writes both from `state`. AUM balance = sum of the balances of portfolios with their **AUM** box checked (§4.6). `renderAll()` writes both from `state`. The General panel holds the inflation and passing-age sliders. Typing in Living expenses goes through `onLivingInput`, which also updates the **1st LTC living expenses** box while `ltc.living1` is still `null` (i.e. the user has not set it).
 
-**Long Term Care panel** (`#ltcPanel`, between the AUM fee note and the future-tax panel; `renderLtcPanel()` / `onLtcToggle()`): an **LTC** checkbox (`state.ltc.enabled`). When on it shows, per person (one block when single; the person's name is the block header and is kept live by `relabel()`): **LTC start age** (paired slider/number, `pairHtml`, range = current age → passing age, written to `ltc.people.i.startAge`) and **LTC cost** ($/yr, today's $, `ltc.people.i.cost`). Below those: **1st LTC living expenses** (`ltc.living1`; labelled just "LTC living expenses" when single) and, when married, **2nd LTC living expenses** (`ltc.living2`). Compute rules are in §4.6.
+**Long Term Care panel** (`#ltcPanel`, between the AUM fee note and the future-tax panel; `renderLtcPanel()` / `onLtcToggle()`): an **LTC** checkbox (`state.ltc.enabled`). When on it shows, per person (one block when single; the person's name is the block header and is kept live by `relabel()`): **LTC start age** (paired slider/number, `pairHtml`, range = age this year → passing age, written to `ltc.people.i.startAge`) and **LTC cost** ($/yr, today's $, `ltc.people.i.cost`). Below those: **1st LTC living expenses** (`ltc.living1`; labelled just "LTC living expenses" when single) and, when married, **2nd LTC living expenses** (`ltc.living2`). Compute rules are in §4.6.
 
 Renders the speculative future-tax-threshold panel: a checkbox that, when on, reveals `niitStartYear`
 + `niitSingle`/`niitMarried` (today's $) fields feeding `state.futureTax` (§2), consumed by
@@ -807,7 +808,7 @@ keeps working.
 - **Containers are named.** The input column is `container: col`, every `.item` card is `container: card`, the General panel's `.person-col` is `pcol` (inline-size containers). Queries must name theirs (`@container col (max-width:560px)`, `@container card (…)`): an unnamed query matches the *nearest* container of any name.
 - **Nothing leaves its card.** `cardHeader` wraps the title in `<span class="ttl">` (flex-shrink, ellipsis) so a long name never pushes Remove / Hide out; `.btn` never wraps; the Hide box has room for its focus ring and the ring shows for keyboard focus only (`:focus-visible`).
 - **Input sizes.** Money ≤ 10.5em, other numbers ≤ 9.5em, number inputs with a placeholder ≤ 11em; `.field.inline` = label left, 128px input right (single-number fields: living expenses, LTC cost, SCGL, swap years); `.field.align-end` keeps paired fields whose labels wrap differently on one input line; Custom % / Custom age sit beside their select (`.arow` does not wrap).
-- **Narrow cards.** `@container card (max-width:330px)`: the 2-column field grid becomes one column; `(max-width:420px)`: the two bracket sliders (`.conv-sliders`) stack. General panel person box ≥ 430px: Name · Birth year · Birth month · Current age on one row.
+- **Narrow cards.** `@container card (max-width:330px)`: the 2-column field grid becomes one column; `(max-width:420px)`: the two bracket sliders (`.conv-sliders`) stack. General panel person box ≥ 430px: Name · Birth year · Birth month · Age at 12/31 on one row.
 - **"not used".** An unchecked enable box prints "not used" after the card title (`:has()` rule on the title label), so an empty partner card is explained; the two-partner rows stay aligned (subgrid) — cards are never sized independently.
 - **Long notes.** `.item-note` / `.cn` text of 170+ characters is clamped to two lines with a More / Less button (`clampNotes`, one `MutationObserver` over `perPersonIncome`, `assumpGeneral`, `assumpExpenses`, `assumpTax` started by `initNoteClamp()` in `app.js`); printing shows the full text.
 - **Inheritance card.** Each asset row: name and % box on one line (styled like the other fields), its detail on a muted line below (`.inh-asset` grid).
@@ -827,7 +828,7 @@ presentation is fine; new financial logic is not).
 
 **Chart panels:** every chart is in its own panel on a 2- or 3-column grid (§6.1a) with its own **Hide** checkbox, **Rescale** button and drag handle. There are no legends, notes or explanatory text anywhere in the chart area (`legendItem`/`hasValue` and every `#…Legend` / `#…Note` element are gone); the only text besides the panel title is the red *unfunded expenses* alert inside the Annual expenses panel. All charts use the compact axis labeling (≤7 age labels, ≤5 $ labels in $k / $M, `yAxisTicks`) and the external HTML popup (`externalTooltip`), since every panel is at most half of the chart area wide.
 
-**Age range boxes.** `#ageStartInput` and `#ageRangeInput`, left of `#gridToggle` in `#scaleBar`: `onAgeRangeInput(val, commit, which)` stores `state.ageRange.min` (start; null = current age, never before it, at most end − 1; `chartMinAge`) or `state.ageRange.max` (end; null = default) and calls `renderCharts()`; `syncAgeRangeInput` shows the effective value. Not used by the Excel export.
+**Age range boxes.** `#ageStartInput` and `#ageRangeInput`, left of `#gridToggle` in `#scaleBar`: `onAgeRangeInput(val, commit, which)` stores `state.ageRange.min` (start; null = this year's age, never before it, at most end − 1; `chartMinAge`) or `state.ageRange.max` (end; null = default) and calls `renderCharts()`; `syncAgeRangeInput` shows the effective value. Not used by the Excel export.
 
 **Grid size toggle (2×N / 3×N).** `#gridToggle`, a two-state button at the right end of `#scaleBar` (label `Grid: 2×N` / `Grid: 3×N` = the size on screen; `syncGridButton`), calls `toggleGridCols()`: it flips `state.ui.gridCols` between 2 and 3 and swaps `state.ui.chartPos` with `state.ui.chartPosAlt`, so each size keeps its own arrangement (including dragged charts). `layoutChartGrid()` sets the CSS variable `--cols` on `#chartGrid` (`grid-template-columns: repeat(var(--cols,2), …)`, also used by the print layout) and fills the free cells of that many columns with blank drop targets; `chartCols()` is the one place that reads the size. Default layouts (`CHART_DEFAULT_POS_BY_COLS`, `core/state.js`) — **2×N**: expense · income / IRA · LTCG / total tax · asset / taxable ordinary · taxable qualified / MAGI · (blank) / ordinary income tax · QDIV/LTCG/NIIT tax / IDGT · (blank) / cumulative household SS · SS tax. **3×N**: expense · (blank) · MAGI / income · taxable ordinary · taxable qualified / (blank) · IRA · LTCG / total tax · ordinary income tax · QDIV/LTCG/NIIT tax / asset · IDGT · (blank) / cumulative household SS · SS tax. Default Hide: checked for Annual expenses, Annual income, Total tax, Asset value, IDGT value, IRA and LTCG; unchecked (shown) for every other chart.
 | Export | Contract |
@@ -836,8 +837,8 @@ presentation is fine; new financial logic is not).
 | `chartTipOff` | Global flag set by the header's Chart Tooltip menu (`#chartTipSelect`) when it is on None; `externalTooltip` and the `chartInfoGate` plugin draw nothing. `showDetails` is true in Complete mode, `chartInfo` in Components mode (`setChartTip`, `chartInfo.js`). |
 | `showDetails` / `viewIrmaaAsTax` / `OVERLAY_COLOR` | The `show_details` flag, the Total Income Tax "view IRMAA as tax" flag, and the single (black) color of every dashed reference line — read live by the charts' tooltips/plugins |
 | `mrow`, `tipLines`, `tipPad`, `justifyTip`, `TIP_STYLE` | Tooltip layout: label left-justified, value right-justified |
-| `CHART_BASE`, `ageXAxis`, `yAxisTicks`, `fmtAxisK`, `AXIS_COLOR`, `AXIS_TICKS`, `axisTitle` | Shared Chart.js base config — every panel is 1:1; X axis = P0's age from `chartMinAge` (current age by default) to `chartMaxAge` (the Age range box `state.ui.maxAge`, default and cap = last passing + IRA stretch, `chartDefaultMaxAge`; display only) (≤7 labels); Y ticks ≤5, `$k` / `$M` |
-| `chartMaxAge()` / `chartMinAge()` / `rowInAgeRange(proj, r)` | The X-axis upper bound described above; the lower bound (`state.ageRange.min`, default and floor = the current age, at most `chartMaxAge − 1`); whether a projection row's year is inside the shown range — the Y-max computations of the charts that scan `rows` (incomeOrd, incomeQual, inhIncome, ira, ltcg) skip rows outside it, so the locked scales and the scale boxes follow the Age range |
+| `CHART_BASE`, `ageXAxis`, `yAxisTicks`, `fmtAxisK`, `AXIS_COLOR`, `AXIS_TICKS`, `axisTitle` | Shared Chart.js base config — every panel is 1:1; X axis = P0's age from `chartMinAge` (this year's age by default) to `chartMaxAge` (the Age range box `state.ui.maxAge`, default and cap = last passing + IRA stretch, `chartDefaultMaxAge`; display only) (≤7 labels); Y ticks ≤5, `$k` / `$M` |
+| `chartMaxAge()` / `chartMinAge()` / `rowInAgeRange(proj, r)` | The X-axis upper bound described above; the lower bound (`state.ageRange.min`, default and floor = this year's age, at most `chartMaxAge − 1`); whether a projection row's year is inside the shown range — the Y-max computations of the charts that scan `rows` (incomeOrd, incomeQual, inhIncome, ira, ltcg) skip rows outside it, so the locked scales and the scale boxes follow the Age range |
 | `ageAxisInfo(proj)` / `ageAxisTick(proj,label)` / `passingYears(proj)`, `AGE_C_OLD/YOUNG/YEAR`, `ageXAxis(text, plain)` | **Age-axis model.** The axis stays the older person's age (category labels), but each tick is drawn by `ageAxisTick`: older alive → their age, black; else younger alive → the younger's age (`ages[iy]` at that calendar offset), dark blue; else the last two digits of `THIS_YEAR + k`, red. Offsets come from the first row each person is no longer `alive` (rows end at the last passing, so later years are extrapolated). The callbacks read `lastProjection`, so a loaded Monte Carlo trial / stress scenario uses its own passing ages. `ageXAxis(text,true)` gives plain grey ticks (no chart uses it now; the Social Security chart also has the new axis). `passingYears` feeds the `passLines` plugin |
 | `centeredAvg(vals,n)`, `AVG_W` | 5-year centred moving average (window shrinks at the ends, null stays null) used by the Market return and Inflation charts; thick line, same colour as the yearly line |
 | `charts` / `allCharts()` | **Chart registry**: one live Chart.js instance per key (`ss`, `income`, `incomeMagi`, `incomeOrd`, `incomeQual`, `tss`, `tax`, `taxOrd`, `taxQual`, `expense`, `asset`, `idgt`, `ira`, `ltcg`), `null` until first drawn. Chart files never declare their own chart variable; destroy/resize walk the registry, so adding a chart means adding a key here, not editing hand-written lists |
@@ -1141,7 +1142,7 @@ is free text with per-provider suggestions (`models`), because vendors rename an
 **Privacy rules (don't weaken):** the panel says every message sends the scenario to the selected provider; for Gemini it also
 states that on Google's free tier prompts/replies may be used to improve Google's products (paid tier: not) — that text is
 `CHAT_PROVIDERS.gemini.privacy`; **Preview exactly what is sent** shows the full system prompt; names are withheld
-("Person 1/2", portfolio names generic) and birth year/month are never sent (only current age) unless **Send names** is
+("Person 1/2", portfolio names generic) and birth year/month are never sent (only the age at 12/31) unless **Send names** is
 ticked. **Adding a projection field the model should see** = add a column in `buildChatSnapshot` (header, the row array,
 and the "Columns:" line) — the model only knows what the snapshot contains.
 

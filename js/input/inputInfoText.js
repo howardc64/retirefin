@@ -26,17 +26,17 @@ const II_FIELDS = [
   [
     /^Birth year$/,
     "n",
-    "Used to work out current age, the Social Security full retirement age and the RMD start age.",
+    "Used to work out the age on 12/31, the Social Security full retirement age and the RMD start age.",
   ],
   [
     /^Birth month$/,
     "n",
-    "Used with the birth year for current age (to a fraction of a year) and for age-based start and end dates.",
+    "Used with the birth year for the RMD start age, the Social Security claim year (part of a year of benefit) and age 59½.",
   ],
   [
-    /^Current age$/,
+    /^Age at 12\/31$/,
     "n",
-    "Calculated from birth year and month and today's date. Read-only.",
+    'This year minus the birth year: the age on 12/31. Read-only.',
   ],
   // ── General / Expenses / Tax & Optimizations panels
   [
@@ -475,7 +475,7 @@ const II_FIELDS = [
     "Fixed dollar amount paid to heirs at passing. Not adjusted for inflation.",
   ],
   // ── IRA / Roth
-  [/^Current balance/, "n", "Current account balance, in today's dollars."],
+  [/^Current balance/, "n", "Account balance as of January 1 of this year, in today's dollars."],
   [
     /^Annual withdraw$/,
     "s",

@@ -112,7 +112,7 @@ function computeProjection() {
   const people = married ? state.people : [state.people[0]];
   const curAges = people.map(p => currentAge(p));
   const passAges = people.map(p => (state.passing[p.id] != null ? state.passing[p.id] : 95));
-  const idxP0 = married ? (curAges[0] >= curAges[1] ? 0 : 1) : 0;
+  const idxP0 = married ? olderOfTwo(people) : 0;
   const yearsToProject = Math.max(1, Math.ceil(Math.max(...people.map((p, i) => passAges[i] - curAges[i]))));
 
   // ── Social Security: own/spousal amount at claim, per person (monthly, today's $) ──
@@ -148,7 +148,7 @@ function computeProjection() {
   const {woSteps} = projWithdrawOrder({people});
 
   const sumArr = a => a.reduce((x, y) => x + y, 0);
-  // Stock option releases still to come (those dated before today are dropped), per person and year row: see compute/stockOptions.js.
+  // Stock option releases still to come (those of earlier years are dropped), per person and year row: see compute/stockOptions.js.
   const stockToday0 = stockToday();
   const stockRel = people.map(p => stockReleasesByRow(p, stockToday0));
   const rows = [];

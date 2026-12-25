@@ -176,7 +176,7 @@ function buildInhIncomeChart() {
           const rr = rowByAge[labels[idx]];
           per.forEach(z => {
             const i = z.a.personIdx;
-            const age = rr && rr.alive && rr.alive[i] && rr.ages && Number.isFinite(rr.ages[i]) ? ' \u00b7 age ' + rr.ages[i].toFixed(1) : '';
+            const age = rr && rr.alive && rr.alive[i] && rr.ages && Number.isFinite(rr.ages[i]) ? ' \u00b7 age ' + rr.ages[i].toFixed(0) : '';
             out.push(mrow('  ' + z.a.name + age, fmt(z.t) + '/yr'));
           });
         }

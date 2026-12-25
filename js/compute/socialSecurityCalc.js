@@ -30,3 +30,10 @@ function ssSpousalFactor(claimAge, fra) {
   const rest = Math.max(moEarly - 36, 0) * (5 / 12 / 100);
   return Math.max(0, 1 - (first36 + rest));
 }
+// Months of benefit in the calendar year the person is `age` on 12/31: 12 once claimed, part of a year in the claim year (from the birth month the claim
+// age is reached in), 0 before. A benefit already being paid (`started`) is always a full year.
+function ssMonthsInYear(person, age) {
+  const s = person.ss;
+  if (s.started) return 12;
+  return Math.max(0, Math.min(12, Math.round((age - s.claimAge) * 12) + 13 - (person.birthMonth || 1)));
+}

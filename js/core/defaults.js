@@ -231,7 +231,7 @@ function defaultInheritedIra() {
 //   excSame: exercise on the vest schedule (each vest is exercised in its own quarter); otherwise
 //   excQ / excY + excIv: the exercise start and the exercise intervals [{p, n}], the same way. An exercise delivers every share that has vested and not yet been exercised.
 //   wage: the value is wage income (ordinary income + payroll tax); unchecked, it is taxed as a long-term capital gain (RSU: value − basis)
-//   showAll: list every exercise (including those before today, which the projection skips)
+//   showAll: list every exercise (including those of earlier years, which the projection skips)
 function defaultStockInterval(p, n, r) {
   return r === undefined ? {p: p || 1, n: n || 1} : {p: p || 1, n: n || 1, r};
 }

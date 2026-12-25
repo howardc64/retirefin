@@ -349,7 +349,7 @@ function mcChartOpts(extra) {
     ),
     scales: {
       x: {
-        title: {display: true, text: ageAxisLabel(lastProjection)},
+        title: {display: true, text: ageAxisLabel(lastProjection) + ' at 12/31'},
         ticks: {maxRotation: 0, autoSkip: true, maxTicksLimit: 12},
         grid: {display: false}
       }

@@ -580,7 +580,7 @@ const ageAxisTitlePlugin = {
       parts.push({s: nm, pill: i > 0});
       if (i < names.length - 1) parts.push({s: ', '});
     });
-    parts.push({s: ' age'});
+    parts.push({s: ' age at 12/31'});
     const PADX = 5,
       wOf = p => ctx.measureText(p.s).width + (p.pill ? 2 * PADX : 0),
       w = parts.reduce((a, p) => a + wOf(p), 0);
