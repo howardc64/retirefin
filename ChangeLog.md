@@ -355,3 +355,6 @@ New `docs/ANNUITY_DESIGN.md` (proposal, nothing built; market shocks reach a con
 ## 392 — Stock options: market price per schedule entry
 - The complete schedule has an editable **Market $/share** for every exercise that is not skipped. It defaults to the grant's market price; a changed price is highlighted, used by the projection, saved with the plan and listed in the Excel inputs sheet. **Reset all to grant's market price** clears the changes.
 - Docs: a Stock options section in `misc/Usage.md`, the override rule in the design spec, and `ARCHITECTURE.md`.
+
+## 393 — Tips: IRMAA note updated
+- `misc/Note4User.md`: the IRMAA paragraph is expanded (maximum surcharge, weighing tier-reduction moves against their cost, comparison with private insurance), with wording fixes.
